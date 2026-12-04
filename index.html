@@ -358,9 +358,12 @@ document.getElementById('exp').innerHTML=expl.map(e=>`<span class="rv">${e}</spa
 /* Voz: se prefieren voces latinas (México y EE. UU.) y se evita la de España */
 const latin=/paulina|juan|dalia|jorge|sabina|ra[uú]l|renata|gerardo|camila|valentina|español de estados unidos|spanish \(united states\)|spanish \(mexico\)/i;
 function pick(lang){try{const v=speechSynthesis.getVoices();if(lang==='en')return v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;
- const la=v.filter(x=>/^es[-_](MX|US|419|CO|AR|CL|PE)/i.test(x.lang));
- return la.find(x=>latin.test(x.name)&&/natural|neural|online|premium|enhanced/i.test(x.name))||la.find(x=>latin.test(x.name))||la.find(x=>/^es[-_]MX/i.test(x.lang))||la[0]||v.find(x=>/^es/i.test(x.lang)&&!/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){return null}}
-function utter(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l==='es'?'es-MX':'en-US';const v=pick(l);if(v)u.voice=v;u.rate=l==='es'?0.97:0.9;return u}
+ const mx=v.filter(x=>/^es[-_]MX/i.test(x.lang));
+ const fem=/dalia|renata|beatriz|candela|carlota|larissa|marina|nuria|yolanda|paulina|sabina|ximena|mónica mx|female|mujer/i;
+ const male=/jorge|gerardo|cecilio|libertad|liberto|luciano|pelayo|yago|juan|diego|raul|male\b/i;
+ return mx.find(x=>fem.test(x.name)&&/natural|neural|online|premium|enhanced/i.test(x.name))||mx.find(x=>fem.test(x.name))||mx.find(x=>/google/i.test(x.name))||mx.find(x=>!male.test(x.name))
+  ||v.find(x=>/^es[-_](US|419)/i.test(x.lang)&&!male.test(x.name))||mx[0]||v.find(x=>/^es/i.test(x.lang)&&!/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){return null}}
+function utter(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l==='es'?'es-MX':'en-US';const v=pick(l);if(v)u.voice=v;u.rate=l==='es'?0.96:0.9;u.pitch=l==='es'?1.05:1;return u}
 const intro=document.getElementById('intro');
 const lines=[['es','Bienvenidos a PiconT Digital.'],['en',"Don't stop believin'."],['es','No dejes de creer. Somos una agencia de estrategia y producción de contenido, con más de veinte años de experiencia en periodismo, video, fotografía y dron. Y ahora, con asistentes virtuales que atienden a tu comunidad las veinticuatro horas, por chat, por WhatsApp y por teléfono.'],['es','Conoce el Pack Voice, nuestra promoción de fin de año: el mejor regalo de Navidad para tu institución o tu negocio. Aprovecha los descuentos... y vámonos.']];
 let voiceOn=false;const vbtn=document.getElementById('vbtn');
