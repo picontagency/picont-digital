@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" stroke="#4fd8ff"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="150" y="30" width="100" height="150" rx="50" stroke-width="6"/>
+<path d="M150 82h100M150 108h100M150 134h100M176 30v150M200 30v150M224 30v150" stroke-width="2"/>
+<rect x="138" y="182" width="124" height="64" rx="10" stroke-width="6"/>
+<text x="200" y="224" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" stroke="none" fill="#4fd8ff">PRENSA</text>
+<path d="M178 246l10 136h24l10-136" stroke-width="6"/>
+<rect x="290" y="250" width="92" height="118" rx="6" stroke-width="5"/><path d="M290 268h92M304 292h62M304 312h62M304 332h44" stroke-width="3"/>
+<path d="M306 250v-12M326 250v-12M346 250v-12M366 250v-12" stroke-width="4"/>
+<path d="M392 236l-60 120l-6 18l14-12l60-120z" stroke-width="4"/>
+</g></svg>
