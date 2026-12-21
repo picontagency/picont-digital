@@ -171,13 +171,33 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <style>
-#viaje{display:none;position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 20%,#1b2a6b,#030616 70%);place-items:center}
-#viaje.on{display:grid}
-.env{font-size:80px;animation:fly 2.2s ease-in forwards;filter:drop-shadow(0 0 30px var(--gold))}
-@keyframes fly{0%{transform:translate(0,30vh) scale(1) rotate(-8deg)}60%{transform:translate(0,-10vh) scale(.7) rotate(8deg)}100%{transform:translate(0,-55vh) scale(.1);opacity:0}}
-#viaje p{position:absolute;bottom:18%;font:800 22px Cinzel,serif;color:var(--gold2);text-align:center;padding:0 20px}
+#viaje{display:none;position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 15%,#1b2a6b,#030616 70%);overflow:hidden}
+#viaje.on{display:block}
+#viaje .vstar{position:absolute;top:6%;left:50%;width:70px;margin-left:-35px;filter:drop-shadow(0 0 24px var(--gold));animation:pulse 1.5s infinite}
+#viaje p{position:absolute;left:0;right:0;bottom:9%;font:800 clamp(18px,3vw,26px) Cinzel,serif;color:var(--gold2);text-align:center;padding:0 20px;margin:0}
+.nm{font:900 15px Nunito,sans-serif;fill:#fff}
+/* globo */
+.g-wrap{position:absolute;left:50%;bottom:-260px;width:150px;margin-left:-75px;animation:gUp 3.6s cubic-bezier(.4,0,.6,1) forwards}
+.g-wrap svg{width:100%;animation:sway 1.2s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes gUp{0%{transform:translate(0,0) scale(1)}60%{transform:translate(-40px,-62vh) scale(.8)}100%{transform:translate(0,-92vh) scale(.15);opacity:0}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* zapato */
+.z-win{position:absolute;left:50%;bottom:16%;width:min(420px,86vw);transform:translateX(-50%)}
+.z-beam{position:absolute;left:50%;top:9%;width:120px;height:0;margin-left:-60px;background:linear-gradient(#ffe39acc,#ffe39a22);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:beam 1.2s .3s ease-out forwards}
+@keyframes beam{to{height:62%}}
+.z-let{position:absolute;left:50%;bottom:30%;width:96px;margin-left:-48px;animation:zUp 2.4s 1.3s ease-in forwards}
+@keyframes zUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-70vh) rotate(-12deg) scale(.15);opacity:0}}
+/* buzón */
+.b-box{position:absolute;right:12%;bottom:14%;width:150px}
+.b-let{position:absolute;left:-140px;top:60%;width:110px}
+@keyframes bFly{0%{offset-distance:0%;transform:rotate(0)}100%{offset-distance:100%;transform:rotate(25deg) scale(.6)}}
+.b-let.alt{animation:bFly2 2.6s ease-in-out forwards}
+@keyframes bFly2{0%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(55vw,-35vh) rotate(15deg)}100%{transform:translate(calc(88vw - 160px),8vh) rotate(25deg) scale(.6)}}
+.b-flag{transform-origin:20% 90%;animation:flag .4s 2.4s forwards}
+@keyframes flag{to{transform:rotate(-80deg)}}
+.spark2{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px 4px var(--gold);animation:fall 3s linear infinite;opacity:0}
 </style>
-<div id="viaje"><div class="env">✉️</div><p>Siguiendo la estrella hacia Oriente…</p></div>
+<div id="viaje"><div id="vstage"></div><p id="vtxt"></p></div>
 
 <style>
 #obs{display:none;background:radial-gradient(ellipse at 50% 0%,#1b2a6b,#070c22 70%);padding:60px 0 40px}
@@ -398,11 +418,9 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  err.textContent='';
  D={papa:$('papa').value.trim(),mail:$('mail').value.trim(),news:$('news').checked,nick,via:(document.querySelector('input[name=via]:checked')||{}).value||'globo',gusto:$('gusto').value.trim(),premio:$('logro').value==='premio'?$('premio').value.trim():'',logro:$('logro').value,lang:$('lang').value,intencion:$('intencion').checked};
  if(!mOn)musicOn();
- const V={globo:['🎈','Tu globo sube hacia la estrella…'],zapato:['👞','La estrella recoge la carta del zapato…'],buzon:['📮','Los pajes reales llevan tu carta a Oriente…']}[D.via];
- document.querySelector('#viaje .env').textContent=V[0];document.querySelector('#viaje p').textContent=V[1];
- const env=document.querySelector('#viaje .env');env.style.animation='none';void env.offsetWidth;env.style.animation='';
+ buildTrip(D);
  $('viaje').classList.add('on');
- setTimeout(()=>{$('viaje').classList.remove('on');show()},2300)});
+ setTimeout(()=>{$('viaje').classList.remove('on');show()},4200)});
 
 function show(){const es=D.lang!=='en';
  $('bigName').textContent=D.nick;$('bigSub').textContent=es?'Verificada por los tres Reyes ✓':'Verified by the three Kings ✓';
@@ -425,6 +443,22 @@ const MG=[['Melchor','melchor.jpg','Le ofreció oro','La tradición lo pinta com
  ['Baltasar','baltasar.jpg','Le ofreció mirra','La mirra se usaba para ungir a los difuntos. Anunciaba que Jesús, verdadero hombre, daría su vida por nosotros.']];
 $('mg').innerHTML=MG.map(m=>`<button type="button" aria-expanded="false"><img src="${m[1]}" alt="${m[0]}" loading="lazy"><div class="t"><strong>${m[0]}</strong><em>${m[2]}</em><div class="more">${m[3]}</div><span class="hint">Conocer más ›</span></div></button>`).join('');
 $('mg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.querySelector('.hint').textContent=o?'Conocer más ›':'Cerrar'});
+
+const STAR='<svg class="vstar" viewBox="0 0 100 100"><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44Z" fill="#fff8dc"/></svg>';
+const LETTER=n=>`<svg viewBox="0 0 120 80"><rect x="2" y="2" width="116" height="76" rx="8" fill="#fff6dc" stroke="#e8cf8f" stroke-width="3"/><path d="M4 6 L60 46 L116 6" fill="none" stroke="#e8cf8f" stroke-width="3"/><circle cx="60" cy="46" r="10" fill="#c8361d"/><text x="60" y="72" text-anchor="middle" style="font:900 13px Nunito,sans-serif;fill:#7a4a00">${n}</text></svg>`;
+function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
+ let sp='';for(let i=0;i<18;i++)sp+=`<span class="spark2" style="left:${Math.random()*100}%;top:${Math.random()*40}%;animation-delay:${(Math.random()*3).toFixed(1)}s"></span>`;
+ if(d.via==='zapato'){
+  html+=`<div class="z-beam"></div><svg class="z-win" viewBox="0 0 420 260"><rect x="60" y="0" width="300" height="190" rx="10" fill="#0d1a4a" stroke="#8a6a3a" stroke-width="10"/><line x1="210" y1="0" x2="210" y2="190" stroke="#8a6a3a" stroke-width="8"/><line x1="60" y1="95" x2="360" y2="95" stroke="#8a6a3a" stroke-width="8"/><rect x="20" y="190" width="380" height="22" rx="6" fill="#a07c46"/><path d="M110 250 Q110 205 150 200 L205 200 Q215 200 222 215 L300 228 Q330 234 330 250 Z" fill="#7a3b1c"/><path d="M110 250 L330 250" stroke="#3a1a0a" stroke-width="8"/><text x="220" y="243" text-anchor="middle" class="nm" style="fill:#ffe39a">${n}</text></svg><div class="z-let">${LETTER(n)}</div>`;
+  t='La estrella recoge la carta del zapato de '+d.nick+'…';
+ }else if(d.via==='buzon'){
+  html+=`<svg class="b-box" viewBox="0 0 150 230"><rect x="62" y="120" width="26" height="110" fill="#6b4a2a"/><path d="M10 60 Q10 10 75 10 Q140 10 140 60 L140 130 L10 130 Z" fill="#b22a2a" stroke="#ffd34f" stroke-width="4"/><rect x="35" y="55" width="80" height="10" rx="5" fill="#2a0a0a"/><text x="75" y="105" text-anchor="middle" style="font:800 15px Cinzel,serif;fill:#ffe39a">REYES</text><g class="b-flag"><rect x="138" y="40" width="6" height="50" fill="#ffd34f"/><rect x="138" y="40" width="26" height="16" fill="#ffd34f"/></g></svg><div class="b-let alt">${LETTER(n)}</div>`;
+  t='La carta de '+d.nick+' vuela al buzón de los Reyes…';
+ }else{
+  html+=`<div class="g-wrap"><svg viewBox="0 0 150 300"><defs><radialGradient id="gb" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#c8161d"/></radialGradient></defs><ellipse cx="75" cy="78" rx="62" ry="74" fill="url(#gb)"/><ellipse cx="52" cy="48" rx="14" ry="22" fill="#fff" opacity=".35"/><path d="M68 150 L82 150 L75 160Z" fill="#c8161d"/><text x="75" y="88" text-anchor="middle" class="nm" style="font-size:${n.length>8?16:20}px">${n}</text><path d="M75 160 Q60 200 78 230 Q90 250 75 262" fill="none" stroke="#ffe39a" stroke-width="2"/><g transform="translate(45 255) scale(.5)">${LETTER(n).replace(/^<svg viewBox="0 0 120 80">|<\/svg>$/g,'')}</g></svg></div>`;
+  t='El globo de '+d.nick+' sube hacia la estrella…';
+ }
+ st.innerHTML=html+sp;$('vtxt').textContent=t}
 // voz de prueba
 $('play').addEventListener('click',()=>{if(!D)return;const ss=window.speechSynthesis;if(!ss){$('sub').textContent='Este navegador no tiene voz.';return}
  ss.cancel();duck(.25);const es=D.lang!=='en',vs=ss.getVoices(),want=es?/es[-_](MX|US|419)/i:/en[-_]/i;
