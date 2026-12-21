@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .trio3 i{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff6d0}
 .trio3 i:nth-child(1){left:0;top:12px}.trio3 i:nth-child(2){left:48px;top:6px}.trio3 i:nth-child(3){left:96px;top:0}
 .trio3 b{position:absolute;top:22px;left:-10px;white-space:nowrap;font:600 12px Nunito,sans-serif;color:#ffe9a8;opacity:.85}
-@keyframes trio3{0%{left:-12%;top:12%}100%{left:105%;top:2%}}
+@keyframes trio3{0%{left:-12%;top:44px}100%{left:105%;top:8px}}
 @media (prefers-reduced-motion:reduce){.trio3{display:none}}
 #llamada .note{color:#9fb0ff;font-size:14px;margin:-8px auto 18px;max-width:600px}
 .ia{display:inline-block;font-size:13px;color:#cfd6ff;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;margin-top:8px}
@@ -572,8 +572,8 @@ const $=id=>document.getElementById(id);
 // cielo
 const sky=$('sky');let s='';for(let i=0;i<140;i++){const z=Math.random()*2+1;s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*75}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`}sky.innerHTML=s;
 
-let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp+'<div class="trio3" aria-hidden="true"><i></i><i></i><i></i><b>¡Mira, ahí van los Reyes Magos!</b></div>');
-{let s2='<span class="shoot"></span>';for(let i=0;i<22;i++)s2+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s"></span>`;$('carta').insertAdjacentHTML('afterbegin',s2)}
+let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp);
+{let s2='<span class="shoot"></span>';for(let i=0;i<22;i++)s2+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s"></span>`;$('carta').insertAdjacentHTML('afterbegin','<div class="trio3" aria-hidden="true"><i></i><i></i><i></i><b>¡Mira, ahí van los Reyes Magos!</b></div>'+s2)}
 
 {const t=document.getElementById('tagline');t.innerHTML=[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${(i*.09).toFixed(2)}s">${c}</span>`).join('')}
 // música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), la misma pieza del video de Reyes de St. Thomas More, recreada con Web Audio
