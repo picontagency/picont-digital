@@ -340,6 +340,8 @@ textarea{min-height:110px;resize:vertical}
 #call .mic.on{display:flex}
 #call .dot{width:52px;height:52px;border-radius:50%;background:#e74c3c;display:grid;place-items:center;font-size:28px;animation:rg2 1.2s infinite}
 @keyframes rg2{0%,100%{box-shadow:0 0 0 0 #e74c3c88}50%{box-shadow:0 0 0 20px #e74c3c00}}
+#call .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+#call .chip{padding:8px 14px;min-height:36px;font-size:14px}
 #call .alt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #call .alt input{width:min(240px,52vw)}
 #call .bar{position:absolute;top:14px;right:14px;z-index:2}
@@ -350,7 +352,7 @@ textarea{min-height:110px;resize:vertical}
 <section id="llamada">
  <div class="wrap">
   <h2>Habla con los Reyes</h2>
-  <p style="max-width:640px;margin:0 auto">Una videollamada a Oriente: Melchor, Gaspar y Baltasar le preguntan al niño su nombre, qué regalo quiere y si se portó bien, y él les contesta con su voz.</p>
+  <p style="max-width:640px;margin:0 auto">Una videollamada a Oriente: Melchor, Gaspar y Baltasar le preguntan al niño su nombre, qué regalo quiere y si se portó bien. Después el niño también les puede preguntar a ellos: cómo están, dónde viven, cómo están sus camellos o qué le llevaron al Niño Jesús.</p>
   <label class="ok"><input type="checkbox" id="callOk"> <span>Soy mamá, papá o tutor y estoy junto a mi hijo durante la llamada. Su voz no se graba ni se guarda.</span></label>
   <button id="callGo" disabled>📞 Llamar a los Reyes</button>
  </div>
@@ -363,7 +365,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="you" id="cyou"></div>
  </div>
  <div class="mic" id="cmic"><div class="dot">🎙️</div><span id="cmicTxt">Te escuchamos… ¡habla ahora!</span>
-  <div class="alt"><input id="calt" placeholder="O escribe tu respuesta" aria-label="Tu respuesta"><button class="ghost" id="caltGo">Responder</button></div></div>
+  <div class="chips" id="cchips"></div><div class="alt"><input id="calt" placeholder="O escribe tu respuesta" aria-label="Tu respuesta"><button class="ghost" id="caltGo">Responder</button></div></div>
  <div class="fin" id="cfin"></div>
  <div class="bar"><button class="hang" id="chang">Colgar</button></div>
 </div>
@@ -562,32 +564,45 @@ $('vplay').addEventListener('click',playV);$('vre').addEventListener('click',pla
 $('vtry').addEventListener('click',()=>{setV($('vname').value);playV()});
 setV(new URLSearchParams(location.search).get('nino')||'Chucho');
 
-// videollamada con los Reyes (guion cerrado)
-const CALL=['llamada-1.mp4','llamada-2.mp4','llamada-3.mp4','llamada-4.mp4'],SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let cStep=0,cAns=[],cRec=null,cTimer=null,cLive=false;
+// videollamada con los Reyes (guion cerrado + preguntas del niño)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const CL={n:'llamada-1.mp4',g:'llamada-2.mp4',b:'llamada-3.mp4',bye:'llamada-4.mp4',inv:'llamada-pregunta.mp4'};
+const QA=[[/camell/i,'resp-4.mp4','¿Y sus camellos?'],[/oro|incienso|mirra|qu[eé] le (llevaron|regalaron|dieron)/i,'resp-7.mp4','¿Qué le llevaron al Niño Jesús?'],[/jes[uú]s|bel[eé]n|ni[nñ]o dios|lo conocieron|mar[ií]a/i,'resp-8.mp4','¿Conocieron al Niño Jesús?'],[/cu[aá]ndo (vienen|llegan)|qu[eé] d[ií]a (vienen|llegan)/i,'resp-5.mp4','¿Cuándo vienen?'],[/d[oó]nde viven|de d[oó]nde (son|vienen)|d[oó]nde est[aá]n/i,'resp-3.mp4','¿Dónde viven?'],[/regalo|me (van a )?tra(er|en)|juguete/i,'resp-6.mp4','¿Me van a traer mi regalo?'],[/qu[eé] (est[aá]n )?(hac|hacen|haciendo)/i,'resp-2.mp4','¿Qué están haciendo?'],[/c[oó]mo est[aá]n|c[oó]mo les va|c[oó]mo se sienten/i,'resp-1.mp4','¿Cómo están?']];
+const FB=['resp-puente-1.mp4','resp-puente-2.mp4'];
+let cStage='',cAns={},cQ=0,cRec=null,cTimer=null,cLive=false,cNext=null;
 $('callOk').addEventListener('change',e=>$('callGo').disabled=!e.target.checked);
-function cPlay(i){const v=$('cv');$('cmic').classList.remove('on');v.src=CALL[i];v.currentTime=0;v.play().catch(()=>{})}
+function cPlay(src,next){const v=$('cv');$('cmic').classList.remove('on');$('cchips').innerHTML='';cNext=next;v.src=src;v.currentTime=0;v.play().catch(()=>{})}
+$('cv').addEventListener('ended',()=>{if(cLive&&cNext){const f=cNext;cNext=null;f()}});
 function cName(t){t=(t||'').trim().replace(/[.!?¡¿,]/g,'');const m=t.match(/(?:me llamo|mi nombre es|soy)\s+(.+)/i);let n=(m?m[1]:t).split(/\s+/).slice(0,2).join(' ');return n?n.charAt(0).toUpperCase()+n.slice(1):''}
-function cListen(){if(!cLive)return;$('cmic').classList.add('on');$('calt').value='';
- if(SR){try{cRec=new SR();cRec.lang=D&&D.lang==='en'?'en-US':'es-MX';cRec.interimResults=true;cRec.maxAlternatives=1;let fin='';
+function cListen(stage,txt){if(!cLive)return;cStage=stage;$('cmicTxt').textContent=txt||'Te escuchamos… ¡habla ahora!';$('cmic').classList.add('on');$('calt').value='';
+ if(stage==='q'){$('cchips').innerHTML=QA.map((q,i)=>`<button class="ghost chip" data-i="${i}">${q[2]}</button>`).join('')+`<button class="ghost chip" data-i="no">Ya no, gracias</button>`;
+  $('cchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{try{cRec&&cRec.abort()}catch(e){}cGot(c.dataset.i==='no'?'no':QA[+c.dataset.i][2])})}
+ if(SR){try{cRec=new SR();cRec.lang='es-MX';cRec.interimResults=true;let fin='';
   cRec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;fin=t;cSay(t)};
-  cRec.onend=()=>{if(cLive&&$('cmic').classList.contains('on'))cGot(fin)};cRec.onerror=()=>{};cRec.start()}catch(e){}}
- clearTimeout(cTimer);cTimer=setTimeout(()=>{try{cRec&&cRec.stop()}catch(e){}},7000)}
+  cRec.onend=()=>{if(cLive&&$('cmic').classList.contains('on')&&cStage===stage)cGot(fin)};cRec.onerror=()=>{};cRec.start()}catch(e){}}
+ clearTimeout(cTimer);cTimer=setTimeout(()=>{try{cRec&&cRec.stop()}catch(e){}if(!SR)cGot($('calt').value)},stage==='q'?9000:7000)}
 function cSay(t){const y=$('cyou');y.textContent=t;y.style.display=t?'block':'none'}
-function cGot(t){if(!$('cmic').classList.contains('on'))return;clearTimeout(cTimer);$('cmic').classList.remove('on');t=(t||'').trim();cAns.push(t);cSay(t);
- cStep++;setTimeout(()=>{cSay('');if(cStep<4)cPlay(cStep);if(cStep===3)cEnd()},900)}
+function cGot(t){if(!$('cmic').classList.contains('on'))return;clearTimeout(cTimer);$('cmic').classList.remove('on');$('cchips').innerHTML='';t=(t||'').trim();cSay(t);
+ setTimeout(()=>{cSay('');cStep(t)},900)}
+function cStep(t){const s=cStage;
+ if(s==='n'){cAns.n=t;cPlay(CL.g,()=>cListen('g'))}
+ else if(s==='g'){cAns.g=t;cPlay(CL.b,()=>cListen('b'))}
+ else if(s==='b'){cAns.b=t;cPlay(CL.inv,()=>cListen('q','Pregúntales lo que quieras… o toca una pregunta'))}
+ else if(s==='q'){if(!t||/^(no|nada|ya no|no gracias|ninguna)\b/i.test(t)||cQ>=3){cBye();return}
+  const m=QA.find(q=>q[0].test(t));const src=m?m[1]:FB[cQ%2];cQ++;
+  cPlay(src,()=>cQ>=3?cBye():cListen('q','¿Otra pregunta? Habla o toca una'))}}
+function cBye(){cPlay(CL.bye,cEnd)}
 $('caltGo').addEventListener('click',()=>{try{cRec&&cRec.abort()}catch(e){}cGot($('calt').value)});
 $('calt').addEventListener('keydown',e=>{if(e.key==='Enter')$('caltGo').click()});
-$('cv').addEventListener('ended',()=>{if(cStep<3)cListen()});
-function cEnd(){const n=cName(cAns[0])||'amiguito',g=cAns[1]||'';
+function cEnd(){const n=cName(cAns.n)||'amiguito',g=cAns.g||'';
  $('cfin').innerHTML=`<p style="font-size:20px">Los Reyes anotaron en su carta: <b style="color:#ffd977">${esc(n)}</b>${g?' pide <b style="color:#ffd977">'+esc(g)+'</b>':''}.</p><button id="cSend">Enviar la carta de ${esc(n)}</button>`;
- setTimeout(()=>{$('cfin').classList.add('on');$('cSend').onclick=()=>{cHang();$('nick').value=n;if(g)$('deseos').value='Queridos Reyes Magos: les pido '+g+'.';$('carta').scrollIntoView({behavior:'smooth'})}},4200)}
-function cHang(){cLive=false;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}const v=$('cv');v.pause();$('call').classList.remove('on');if(typeof duck==='function')duck(.9)}
+ $('cfin').classList.add('on');$('cSend').onclick=()=>{cHang();$('nick').value=n;if(g)$('deseos').value='Queridos Reyes Magos: les pido '+g+'.';$('carta').scrollIntoView({behavior:'smooth'})}}
+function cHang(){cLive=false;cNext=null;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}const v=$('cv');v.pause();$('call').classList.remove('on');if(typeof duck==='function')duck(.9)}
 $('chang').addEventListener('click',cHang);
-$('callGo').addEventListener('click',()=>{cStep=0;cAns=[];cLive=true;cSay('');$('cfin').classList.remove('on');$('cfin').innerHTML='';
+$('callGo').addEventListener('click',()=>{cAns={};cQ=0;cLive=true;cSay('');$('cfin').classList.remove('on');$('cfin').innerHTML='';
  $('call').classList.add('on');$('cring').style.display='flex';$('cringTxt').textContent='Llamando a Oriente…';if(typeof duck==='function')duck(.1);
  setTimeout(()=>{$('cringTxt').textContent='¡Contestaron los Reyes!'},2200);
- setTimeout(()=>{if(!cLive)return;$('cring').style.display='none';cPlay(0)},3200)});
+ setTimeout(()=>{if(!cLive)return;$('cring').style.display='none';cPlay(CL.n,()=>cListen('n'))},3200)});
 // envío real: guarda la carta y manda el correo de confirmación (demo)
 const API='https://script.google.com/macros/s/AKfycby9I-CCu5hqNmWeXL_aLxCvjoylHu_VmxYDbQKCKFimJEyuJXB42mb3LmXaVh9lGLGN/exec';
 function sendLetter(d){try{const body=Object.assign({},d,{deseos:$('deseos').value.trim(),lineas:lines(d).map(l=>l[1])});
