@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .trio3 i{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff6d0}
 .trio3 i:nth-child(1){left:0;top:12px}.trio3 i:nth-child(2){left:48px;top:6px}.trio3 i:nth-child(3){left:96px;top:0}
 .trio3 b{position:absolute;top:22px;left:-10px;white-space:nowrap;font:600 12px Nunito,sans-serif;color:#ffe9a8;opacity:.85}
-@keyframes trio3{0%{left:-12%;top:44%}100%{left:105%;top:8%}}
+@keyframes trio3{0%{left:-12%;top:12%}100%{left:105%;top:2%}}
 @media (prefers-reduced-motion:reduce){.trio3{display:none}}
 #llamada .note{color:#9fb0ff;font-size:14px;margin:-8px auto 18px;max-width:600px}
 .ia{display:inline-block;font-size:13px;color:#cfd6ff;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;margin-top:8px}
@@ -73,6 +73,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .spark{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 3px var(--gold);animation:fall linear infinite;opacity:0}
 @keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(60vh)}}
 .dunes{position:absolute;bottom:0;left:0;right:0;height:22%;background:radial-gradient(ellipse at 30% 100%,#2b2250 0 60%,transparent 61%),radial-gradient(ellipse at 80% 110%,#221a42 0 60%,transparent 61%);z-index:0}
+.invite{font:700 clamp(16px,2vw,19px) Nunito,sans-serif;color:#fff;margin:0 0 12px;animation:rise .8s .45s both}
+.path{list-style:none;padding:0;margin:0 auto 22px;max-width:820px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;animation:rise .8s .5s both;counter-reset:none}
+.path a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;height:100%;padding:14px 10px;border-radius:18px;background:#ffffff10;border:1px solid #ffd97755;color:#fff;text-decoration:none;transition:.2s}
+.path a:hover,.path a:focus-visible{background:#ffd97722;border-color:#ffd977}
+.path i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffd977;color:#1a1440;font:900 17px Nunito,sans-serif;margin-bottom:4px}
+.path span b,.path span small{display:block}.path b{font-size:clamp(15px,1.8vw,18px)}.path small{font-size:13.5px;color:#cfd6ff}
+@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr)}.path a{flex-direction:row;gap:10px;text-align:left;padding:10px 14px}.path i{margin:0;flex:none}.path a small{display:block}.path a span{display:block}}
+.paso{display:inline-block;background:#ffd977;color:#1a1440;font:900 13.5px Nunito,sans-serif;letter-spacing:.04em;border-radius:999px;padding:6px 14px;margin-bottom:12px}
+.next{display:inline-block;margin-top:22px;color:#ffd977;font-weight:800;text-decoration:none;border-bottom:2px solid #ffd97766}
+.tag span{display:inline-block;white-space:pre;animation:glint 4.5s ease-in-out infinite}
+@keyframes glint{0%,10%,100%{color:#ffd977;text-shadow:0 0 18px #f5c84a88;transform:none}5%{color:#fff;text-shadow:0 0 10px #fff,0 0 28px #ffd977;transform:translateY(-2px)}}
+.vacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.where{max-width:640px;margin:14px auto 0;background:#ffffff0d;border:1px solid #ffd97744;border-radius:16px;padding:12px 16px;font-size:15.5px}
 .demo-tag{position:absolute;top:14px;right:14px;z-index:3;background:#ffffff18;border:1px solid #ffffff30;border-radius:999px;padding:6px 14px;font-size:13px;color:#dfe4ff}
 </style>
 <section id="hero">
@@ -82,14 +95,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="hin">
     <div class="logo"><img src="logo-rel.webp" alt="Religión en Libertad"></div>
     <h1>Buzón Real<br>de los Reyes Magos</h1>
-    <p class="tag">No dejes de creer</p>
+    <p class="tag" id="tagline" aria-label="No dejes de creer">No dejes de creer</p>
     <p class="lead">Escribe la carta de tu hijo. La estrella la lleva hasta el observatorio de Oriente, y Melchor, Gaspar y Baltasar le responden con su nombre.</p>
-    <div class="cta"><a class="btn" href="#carta">✉ Escribir la carta</a><a class="btn ghost" href="#llamada">📞 Llamar a los Reyes</a><a class="btn ghost" href="#como">Cómo funciona</a><a class="btn ghost" href="#magos">Conoce a los Reyes</a></div>
+    <p class="invite">Sé parte de la ilusión de tus hijos. Así de fácil:</p>
+    <ol class="path"><li><a href="#carta"><i>1</i><span><b>Escribe su carta</b><small>Aquí empieza la magia</small></span></a></li><li><a href="#video"><i>2</i><span><b>Recibe su saludo</b><small>Los Reyes le dicen su nombre</small></span></a></li><li><a href="#llamada"><i>3</i><span><b>Habla con los Reyes</b><small>Videollamada o llamada en vivo</small></span></a></li></ol>
+    <div class="cta"><a class="btn" href="#carta">✉ Empezar: escribir la carta</a><a class="btn ghost" href="#llamada">📞 Llamar a los Reyes</a></div>
     <p class="free">✦ Servicio totalmente gratuito ✦</p>
     <div class="kphoto"><img src="reyes.webp?v=3" alt="Melchor, Gaspar y Baltasar bajo la estrella"></div>
     <div class="names"><span>Gaspar</span><span>Melchor</span><span>Baltasar</span></div>
   </div>
-  <div class="dunes"></div>
 </section>
 
 <style>
@@ -132,6 +146,7 @@ textarea{min-height:110px;resize:vertical}
 <section id="carta">
  <div class="wrap cg">
   <div>
+    <span class="paso">Paso 1 · Aquí empieza la magia</span>
     <h2>Querido Melchor, Gaspar y Baltasar…</h2>
     <div class="rel-under"><img src="logo-rel.webp" alt="Religión en Libertad"></div>
     <p>Los Reyes saben mucho de los niños, pero solo lo que sus papás les cuentan. Por eso pedimos lo mínimo y nada que identifique a tu hijo.</p>
@@ -295,7 +310,8 @@ textarea{min-height:110px;resize:vertical}
   <div class="letter" id="letter"></div>
   <div class="acts"><button id="copy">Copiar el mensaje</button><a class="btn ghost" id="wa" href="#">Compartir por WhatsApp</a><button class="ghost" id="again">Escribir otra carta</button></div>
   <p class="sent" id="sent"></p>
-  <p class="small" style="text-align:center;margin-top:14px" id="copied">En la versión final, aquí se descarga también el video en MP4 para guardarlo de recuerdo.</p>
+  <p class="small" style="text-align:center;margin-top:10px" id="copied" aria-live="polite"></p>
+  <p style="text-align:center;margin:0"><a class="next" href="#video">Siguiente paso: mira su saludo en video ↓</a></p>
  </div>
 </section>
 
@@ -327,6 +343,7 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <section id="video">
  <div class="wrap">
+  <span class="paso">Paso 2 · Su saludo con su nombre</span>
   <h2>El saludo de los Reyes</h2>
   <p style="max-width:640px;margin:0 auto">Melchor, Gaspar y Baltasar le responden a cada niño con su nombre.</p>
   <div class="vp">
@@ -337,7 +354,10 @@ textarea{min-height:110px;resize:vertical}
    <div class="lay on" id="vgo"><button id="vplay">▶ Ver el saludo</button></div>
   </div>
   <div class="vform"><input id="vname" maxlength="20" placeholder="Nombre de cariño del niño" aria-label="Nombre de cariño del niño"><button class="ghost" id="vtry">Ver su saludo</button></div>
+  <div class="vacts"><a class="btn ghost" id="vdl" href="#" download="Saludo de los Reyes Magos.mp4">⬇ Descargar de recuerdo</a><a class="btn ghost" id="vwa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
+  <p class="where"><b>¿Dónde lo reciben?</b> En el correo de mamá o papá, junto con la confirmación de la carta: un botón para verlo, descargarlo de recuerdo y compartirlo por WhatsApp con los abuelos y la familia.</p>
   <p class="small" style="margin-top:12px">Escribe un nombre y mira cómo cada niño recibe su saludo. Vídeo creado con inteligencia artificial.</p>
+  <a class="next" href="#llamada">Siguiente paso: habla con los Reyes ↓</a>
  </div>
 </section>
 
@@ -372,6 +392,7 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <section id="llamada">
  <div class="wrap">
+  <span class="paso">Paso 3 · Habla con los Reyes</span>
   <h2>Habla con los Reyes</h2>
   <p style="max-width:640px;margin:0 auto">Una videollamada a Oriente: Melchor, Gaspar y Baltasar le preguntan al niño su nombre, qué regalo quiere y si se portó bien. Después el niño también les puede preguntar a ellos: cómo están, dónde viven, cómo están sus camellos o qué le llevaron al Niño Jesús.</p>
   <label class="ok"><input type="checkbox" id="callOk"> <span>Soy mamá, papá o tutor y estoy junto a mi hijo durante la llamada.</span></label>
@@ -449,17 +470,13 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <section id="como">
  <div class="wrap">
-  <h2>Cómo funciona por dentro</h2>
-  <p style="max-width:720px">Nada se genera desde cero por cada niño. Los Reyes y el observatorio se producen una sola vez; la app solo pone el nombre de cariño en la pantalla y en la voz. Por eso responde al instante y el costo por niño es casi cero.</p>
+  <h2>Lo que recibe tu familia</h2>
+  <p style="max-width:720px">Te llevamos de la mano, paso a paso. Todo es gratuito.</p>
   <div class="steps">
-    <div class="step"><b>1. La carta</b>Mamá o papá escribe con el niño: nombre de cariño, un gusto, un logro y sus deseos.</div>
-    <div class="step" style="animation-delay:.1s"><b>2. El viaje</b>La carta sigue la estrella hasta el observatorio, donde caen cartas de todo el mundo.</div>
-    <div class="step" style="animation-delay:.2s"><b>3. Los Reyes</b>El nombre aparece en la pantalla grande y los tres Reyes le hablan por su nombre.</div>
-    <div class="step" style="animation-delay:.3s"><b>4. El recuerdo</b>Carta de respuesta y video para guardar o compartir; las intenciones van a misa.</div>
-  </div>
-  <div class="vs">
-    <div><h3>Lo que ya muestra este demo</h3><ul><li>Formulario mínimo con permiso y aviso de privacidad</li><li>Observatorio con pantallas y cartas llegando</li><li>Respuesta personalizada en español o inglés</li><li>Voz de prueba y mensaje para compartir</li></ul></div>
-    <div><h3>Lo que falta producir</h3><ul><li>Los tres Reyes animados y el observatorio en Magnific</li><li>Voces humanizadas de cada Rey</li><li>Video MP4 descargable por niño</li><li>Guardar las cartas en el buzón de Religión en Libertad</li></ul></div>
+    <div class="step"><b>1. Al instante</b>La respuesta de los Reyes con el nombre de tu hijo, en la pantalla.</div>
+    <div class="step" style="animation-delay:.1s"><b>2. En tu correo</b>La confirmación de que la carta llegó, con su saludo en video para verlo, descargarlo y compartirlo por WhatsApp.</div>
+    <div class="step" style="animation-delay:.2s"><b>3. Desde esta página</b>La videollamada o la llamada en vivo con los Reyes, siempre contigo a su lado.</div>
+    <div class="step" style="animation-delay:.3s"><b>4. En misa</b>Las intenciones especiales que escribas en la carta.</div>
   </div>
  </div>
 </section>
@@ -467,8 +484,9 @@ textarea{min-height:110px;resize:vertical}
 <style>
 #music{position:fixed;left:14px;bottom:14px;z-index:60;padding:10px 18px;min-height:44px;font-size:15px}
 #music.off{background:#ffffff22;color:#fff;box-shadow:none}
+@media(max-width:600px){#music{font-size:0;width:50px;height:50px;padding:0;border-radius:50%}#music::before{content:"♪";font-size:24px}}
 </style>
-<button id="music" class="off" aria-pressed="false">♪ Música</button>
+<button id="music" class="off" aria-pressed="false">♪ Activar música</button>
 <style>
 footer{background:#0a0816;color:var(--mute);text-align:center;padding:30px 20px;font-size:14px}
 footer b{color:var(--gold2)}
@@ -510,7 +528,7 @@ footer b{color:var(--gold2)}
 <script type="module">
 const $=i=>document.getElementById(i);let conv=null;
 $('liveImg').src=document.querySelector('.kphoto img').src;
-async function hang(){try{conv&&await conv.endSession()}catch(e){}conv=null;$('live').classList.remove('on','talk');if(typeof window.duck==='function')window.duck(.9)}
+async function hang(){try{conv&&await conv.endSession()}catch(e){}conv=null;$('live').classList.remove('on','talk');if(typeof window.duck==='function')window.duck(1.5)}
 $('liveHang').onclick=hang;
 $('liveGo').onclick=async()=>{$('live').classList.add('on');$('liveSt').textContent='Llamando a Oriente…';$('lsub').textContent='';
  try{if(typeof window.duck==='function')window.duck(.05);
@@ -557,6 +575,7 @@ const sky=$('sky');let s='';for(let i=0;i<140;i++){const z=Math.random()*2+1;s+=
 let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp+'<div class="trio3" aria-hidden="true"><i></i><i></i><i></i><b>¡Mira, ahí van los Reyes Magos!</b></div>');
 {let s2='<span class="shoot"></span>';for(let i=0;i<22;i++)s2+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s"></span>`;$('carta').insertAdjacentHTML('afterbegin',s2)}
 
+{const t=document.getElementById('tagline');t.innerHTML=[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${(i*.09).toFixed(2)}s">${c}</span>`).join('')}
 // música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), la misma pieza del video de Reyes de St. Thomas More, recreada con Web Audio
 let AC=null,master=null,mOn=false,mTimer=null,step=0;
 const N2F=n=>440*2**((n-69)/12);
@@ -567,8 +586,9 @@ function tick(){const t=AC.currentTime+.05,i=step%6,bar=Math.floor(step/6),n=ost
  if(n){tone(N2F(n),t,.9,'sine',.07);tone(N2F(n+12),t,.4,'triangle',.012);if(bar%16>=8)tone(N2F(n+12),t,.7,'sine',.035)}
  if(i===0){const b=bass[bar%4];tone(N2F(b),t,2.2,'triangle',.06);tone(N2F(b+12),t,2.2,'sine',.025)}
  step++}
-function musicOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!master){master=AC.createGain();master.gain.value=.9;master.connect(AC.destination)}AC.resume();if(!mTimer)mTimer=setInterval(tick,210);mOn=true;$('music').classList.remove('off');$('music').setAttribute('aria-pressed','true');$('music').textContent='♪ Música: sí'}catch(e){}}
-function musicOff(){clearInterval(mTimer);mTimer=null;mOn=false;$('music').classList.add('off');$('music').setAttribute('aria-pressed','false');$('music').textContent='♪ Música'}
+let unl=null;function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!unl){unl=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');unl.loop=true;unl.volume=.01}unl.play().catch(()=>{})}catch(e){}}
+function musicOn(){unlock();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!master){master=AC.createGain();master.gain.value=1.5;master.connect(AC.destination)}AC.resume();if(!mTimer)mTimer=setInterval(tick,210);mOn=true;$('music').classList.remove('off');$('music').setAttribute('aria-pressed','true');$('music').textContent='♪ Música: sí'}catch(e){}}
+function musicOff(){clearInterval(mTimer);mTimer=null;mOn=false;$('music').classList.add('off');$('music').setAttribute('aria-pressed','false');$('music').textContent='♪ Activar música'}
 function duck(v){if(master&&AC)master.gain.setTargetAtTime(v,AC.currentTime,.2)}
 window.duck=duck;
 $('music').addEventListener('click',()=>mOn?musicOff():musicOn());
@@ -659,12 +679,12 @@ function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
 const CLIPS={chucho:'saludo-reyes.mp4',alex:'saludo-alex.mp4',juan:'saludo-juan.mp4'},GEN='saludo-generico.mp4';
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let vNick='';
-function setV(n){vNick=(n||'').trim().slice(0,20)||'Chucho';$('vplay').textContent='▶ Ver el saludo para '+vNick;$('vname').value=vNick;$('vclip').src=CLIPS[norm(vNick)]||GEN;$('vclip').load()}
+function setV(n){vNick=(n||'').trim().slice(0,20)||'Chucho';$('vplay').textContent='▶ Ver el saludo para '+vNick;$('vname').value=vNick;$('vclip').src=CLIPS[norm(vNick)]||GEN;$('vclip').load();$('vdl').href=$('vclip').src;$('vdl').download='Saludo de los Reyes Magos para '+vNick+'.mp4';$('vwa').href='https://wa.me/?text='+encodeURIComponent('¡Mira! Los Reyes Magos le mandaron un saludo a '+vNick+' ⭐ '+location.href.split('#')[0].split('?')[0]+'?nino='+encodeURIComponent(vNick)+'#video')}
 function playV(){$('vclip').classList.remove('fade');const v=$('vclip'),own=!!CLIPS[norm(vNick)];['vgo','vend'].forEach(i=>$(i).classList.remove('on'));$('vlow').classList.remove('on');
  $('vinName').textContent=vNick;$('vin').classList.remove('on');void $('vin').offsetWidth;$('vin').classList.add('on');if(typeof duck==='function')duck(.2);
  setTimeout(()=>{$('vin').classList.remove('on');v.currentTime=0;v.play().catch(()=>{});if(!own){$('vlow').textContent='¡Hola, '+vNick+'!';$('vlow').classList.add('on')}},2600)}
 $('vclip').addEventListener('timeupdate',e=>{const v=e.target;if(v.duration&&v.duration-v.currentTime<0.9)v.classList.add('fade')});
-$('vclip').addEventListener('ended',()=>{$('vlow').classList.remove('on');$('vendTxt').textContent=vNick+', no dejes de creer';$('vend').classList.add('on');if(typeof duck==='function')duck(.9)});
+$('vclip').addEventListener('ended',()=>{$('vlow').classList.remove('on');$('vendTxt').textContent=vNick+', no dejes de creer';$('vend').classList.add('on');if(typeof duck==='function')duck(1.5)});
 $('vplay').addEventListener('click',playV);$('vre').addEventListener('click',playV);
 $('vtry').addEventListener('click',()=>{setV($('vname').value);playV()});
 setV(new URLSearchParams(location.search).get('nino')||'Chucho');
@@ -702,7 +722,7 @@ $('calt').addEventListener('keydown',e=>{if(e.key==='Enter')$('caltGo').click()}
 function cEnd(){const n=cName(cAns.n)||'amiguito',g=cAns.g||'';
  $('cfin').innerHTML=`<p style="font-size:20px">Los Reyes anotaron en su carta: <b style="color:#ffd977">${esc(n)}</b>${g?' pide <b style="color:#ffd977">'+esc(g)+'</b>':''}.</p><button id="cSend">Enviar la carta de ${esc(n)}</button>`;
  $('cfin').classList.add('on');$('cSend').onclick=()=>{cHang();$('nick').value=n;if(g)$('deseos').value='Queridos Reyes Magos: les pido '+g+'.';$('carta').scrollIntoView({behavior:'smooth'})}}
-function cHang(){cLive=false;cNext=null;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}const v=$('cv');v.pause();$('call').classList.remove('on');if(typeof duck==='function')duck(.9)}
+function cHang(){cLive=false;cNext=null;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}const v=$('cv');v.pause();$('call').classList.remove('on');if(typeof duck==='function')duck(1.5)}
 $('chang').addEventListener('click',cHang);
 $('callGo').addEventListener('click',()=>{cAns={};cQ=0;cLive=true;cSay('');$('cfin').classList.remove('on');$('cfin').innerHTML='';
  $('call').classList.add('on');$('cring').style.display='flex';$('cringTxt').textContent='Llamando a Oriente…';if(typeof duck==='function')duck(.1);
@@ -718,7 +738,7 @@ $('play').addEventListener('click',()=>{if(!D)return;const ss=window.speechSynth
  const v=vs.find(x=>want.test(x.lang))||vs.find(x=>x.lang.startsWith(es?'es':'en'));
  lines(D).forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);if(v)u.voice=v;u.lang=es?'es-MX':'en-US';u.rate=.92;u.pitch=[.75,.85,.65][i];
   u.onstart=()=>{$('sub').innerHTML=`<b>${l[0]}:</b> ${esc(l[1])}`;['r1','r2','r3'].forEach((r,j)=>$(r).classList.toggle('talk',j===i))};
-  u.onend=()=>{$('r'+(i+1)).classList.remove('talk');if(i===2)duck(.9)};ss.speak(u)})});
+  u.onend=()=>{$('r'+(i+1)).classList.remove('talk');if(i===2)duck(1.5)};ss.speak(u)})});
 $('again').addEventListener('click',()=>{speechSynthesis?.cancel();$('f').reset();$('carta').scrollIntoView({behavior:'smooth'})});
 }
 </script>
