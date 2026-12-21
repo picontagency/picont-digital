@@ -322,6 +322,53 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <style>
+#llamada{background:linear-gradient(180deg,#141029,#0d1740);padding:70px 0;text-align:center}
+#llamada h2{font-size:clamp(28px,4vw,44px)}
+#llamada .ok{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px auto;max-width:560px;text-align:left}
+#call{position:fixed;inset:0;z-index:90;background:#05081a;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#call.on{display:flex}
+#call .scr{position:relative;width:min(100%,960px,calc((100vh - 260px)*16/9));flex:none;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 90px #000}
+#call video{width:100%;height:100%;object-fit:cover;display:block}
+#call .ring{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 40%,#1d2b6e,#05081a 75%);color:#fff;font-size:clamp(18px,2.6vw,26px)}
+#call .ring i{width:90px;height:90px;border-radius:50%;background:#2ecc71;display:grid;place-items:center;font-size:40px;font-style:normal;animation:rg 1s ease-in-out infinite}
+@keyframes rg{0%,100%{box-shadow:0 0 0 0 #2ecc7188}50%{box-shadow:0 0 0 26px #2ecc7100}}
+#call .tag{position:absolute;left:14px;top:12px;background:#0a1230cc;border:1px solid #f5c84a88;color:#ffd977;border-radius:999px;padding:6px 14px;font-size:14px}
+#call .tag b{color:#ff5a5a}
+#call .you{position:absolute;right:14px;bottom:14px;max-width:60%;background:#fffffff0;color:#1a1a2e;border-radius:16px 16px 4px 16px;padding:10px 16px;font-size:clamp(15px,2vw,20px);display:none;text-align:left}
+#call .mic{margin-top:26px;display:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;color:#dfe4ff;width:min(100%,960px)}
+#call .mic span{font-size:18px}
+#call .mic.on{display:flex}
+#call .dot{width:52px;height:52px;border-radius:50%;background:#e74c3c;display:grid;place-items:center;font-size:28px;animation:rg2 1.2s infinite}
+@keyframes rg2{0%,100%{box-shadow:0 0 0 0 #e74c3c88}50%{box-shadow:0 0 0 20px #e74c3c00}}
+#call .alt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#call .alt input{width:min(240px,52vw)}
+#call .bar{position:absolute;top:14px;right:14px;z-index:2}
+#call .hang{background:#e74c3c;color:#fff;box-shadow:none}
+#call .fin{display:none;margin-top:16px;max-width:620px;color:#fff}
+#call .fin.on{display:block}
+</style>
+<section id="llamada">
+ <div class="wrap">
+  <h2>Habla con los Reyes</h2>
+  <p style="max-width:640px;margin:0 auto">Una videollamada a Oriente: Melchor, Gaspar y Baltasar le preguntan al niño su nombre, qué regalo quiere y si se portó bien, y él les contesta con su voz.</p>
+  <label class="ok"><input type="checkbox" id="callOk"> <span>Soy mamá, papá o tutor y estoy junto a mi hijo durante la llamada. Su voz no se graba ni se guarda.</span></label>
+  <button id="callGo" disabled>📞 Llamar a los Reyes</button>
+ </div>
+</section>
+<div id="call" role="dialog" aria-modal="true" aria-label="Videollamada con los Reyes Magos">
+ <div class="scr">
+  <video id="cv" playsinline></video>
+  <div class="ring" id="cring"><i>📞</i><span id="cringTxt">Llamando a Oriente…</span></div>
+  <div class="tag"><b>●</b> En vivo desde Oriente</div>
+  <div class="you" id="cyou"></div>
+ </div>
+ <div class="mic" id="cmic"><div class="dot">🎙️</div><span id="cmicTxt">Te escuchamos… ¡habla ahora!</span>
+  <div class="alt"><input id="calt" placeholder="O escribe tu respuesta" aria-label="Tu respuesta"><button class="ghost" id="caltGo">Responder</button></div></div>
+ <div class="fin" id="cfin"></div>
+ <div class="bar"><button class="hang" id="chang">Colgar</button></div>
+</div>
+
+<style>
 #magos{background:linear-gradient(180deg,#141029,#0a1230);padding:80px 0}
 #magos h2{font-size:clamp(30px,4.5vw,46px);text-align:center}
 #magos .intro{max-width:760px;margin:0 auto 30px;text-align:center;color:#dfe4ff}
@@ -503,7 +550,7 @@ function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
 
 
 // video personalizado de los Reyes
-const CLIPS={chucho:'saludo-reyes.mp4',alex:'saludo-alex.mp4'},GEN='saludo-generico.mp4';
+const CLIPS={chucho:'saludo-reyes.mp4',alex:'saludo-alex.mp4',juan:'saludo-juan.mp4'},GEN='saludo-generico.mp4';
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let vNick='';
 function setV(n){vNick=(n||'').trim().slice(0,20)||'Chucho';$('vplay').textContent='▶ Ver el saludo para '+vNick;$('vname').value=vNick;$('vclip').src=CLIPS[norm(vNick)]||GEN;$('vclip').load()}
@@ -514,6 +561,33 @@ $('vclip').addEventListener('ended',()=>{$('vlow').classList.remove('on');$('ven
 $('vplay').addEventListener('click',playV);$('vre').addEventListener('click',playV);
 $('vtry').addEventListener('click',()=>{setV($('vname').value);playV()});
 setV(new URLSearchParams(location.search).get('nino')||'Chucho');
+
+// videollamada con los Reyes (guion cerrado)
+const CALL=['llamada-1.mp4','llamada-2.mp4','llamada-3.mp4','llamada-4.mp4'],SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let cStep=0,cAns=[],cRec=null,cTimer=null,cLive=false;
+$('callOk').addEventListener('change',e=>$('callGo').disabled=!e.target.checked);
+function cPlay(i){const v=$('cv');$('cmic').classList.remove('on');v.src=CALL[i];v.currentTime=0;v.play().catch(()=>{})}
+function cName(t){t=(t||'').trim().replace(/[.!?¡¿,]/g,'');const m=t.match(/(?:me llamo|mi nombre es|soy)\s+(.+)/i);let n=(m?m[1]:t).split(/\s+/).slice(0,2).join(' ');return n?n.charAt(0).toUpperCase()+n.slice(1):''}
+function cListen(){if(!cLive)return;$('cmic').classList.add('on');$('calt').value='';
+ if(SR){try{cRec=new SR();cRec.lang=D&&D.lang==='en'?'en-US':'es-MX';cRec.interimResults=true;cRec.maxAlternatives=1;let fin='';
+  cRec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;fin=t;cSay(t)};
+  cRec.onend=()=>{if(cLive&&$('cmic').classList.contains('on'))cGot(fin)};cRec.onerror=()=>{};cRec.start()}catch(e){}}
+ clearTimeout(cTimer);cTimer=setTimeout(()=>{try{cRec&&cRec.stop()}catch(e){}},7000)}
+function cSay(t){const y=$('cyou');y.textContent=t;y.style.display=t?'block':'none'}
+function cGot(t){if(!$('cmic').classList.contains('on'))return;clearTimeout(cTimer);$('cmic').classList.remove('on');t=(t||'').trim();cAns.push(t);cSay(t);
+ cStep++;setTimeout(()=>{cSay('');if(cStep<4)cPlay(cStep);if(cStep===3)cEnd()},900)}
+$('caltGo').addEventListener('click',()=>{try{cRec&&cRec.abort()}catch(e){}cGot($('calt').value)});
+$('calt').addEventListener('keydown',e=>{if(e.key==='Enter')$('caltGo').click()});
+$('cv').addEventListener('ended',()=>{if(cStep<3)cListen()});
+function cEnd(){const n=cName(cAns[0])||'amiguito',g=cAns[1]||'';
+ $('cfin').innerHTML=`<p style="font-size:20px">Los Reyes anotaron en su carta: <b style="color:#ffd977">${esc(n)}</b>${g?' pide <b style="color:#ffd977">'+esc(g)+'</b>':''}.</p><button id="cSend">Enviar la carta de ${esc(n)}</button>`;
+ setTimeout(()=>{$('cfin').classList.add('on');$('cSend').onclick=()=>{cHang();$('nick').value=n;if(g)$('deseos').value='Queridos Reyes Magos: les pido '+g+'.';$('carta').scrollIntoView({behavior:'smooth'})}},4200)}
+function cHang(){cLive=false;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}const v=$('cv');v.pause();$('call').classList.remove('on');if(typeof duck==='function')duck(.9)}
+$('chang').addEventListener('click',cHang);
+$('callGo').addEventListener('click',()=>{cStep=0;cAns=[];cLive=true;cSay('');$('cfin').classList.remove('on');$('cfin').innerHTML='';
+ $('call').classList.add('on');$('cring').style.display='flex';$('cringTxt').textContent='Llamando a Oriente…';if(typeof duck==='function')duck(.1);
+ setTimeout(()=>{$('cringTxt').textContent='¡Contestaron los Reyes!'},2200);
+ setTimeout(()=>{if(!cLive)return;$('cring').style.display='none';cPlay(0)},3200)});
 // envío real: guarda la carta y manda el correo de confirmación (demo)
 const API='https://script.google.com/macros/s/AKfycby9I-CCu5hqNmWeXL_aLxCvjoylHu_VmxYDbQKCKFimJEyuJXB42mb3LmXaVh9lGLGN/exec';
 function sendLetter(d){try{const body=Object.assign({},d,{deseos:$('deseos').value.trim(),lineas:lines(d).map(l=>l[1])});
