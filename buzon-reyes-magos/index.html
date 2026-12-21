@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="logo"><img src="logo-rel.webp" alt="Religión en Libertad"></div>
     <h1>Buzón Real<br>de los Reyes Magos</h1>
     <p class="lead">Escribe la carta de tu hijo. La estrella la lleva hasta el observatorio de Oriente, y Melchor, Gaspar y Baltasar le responden con su nombre.</p>
-    <div class="cta"><a class="btn" href="#carta">✉ Escribir la carta</a><a class="btn ghost" href="#como">Cómo funciona</a><a class="btn ghost" href="#magos">Conoce a los Reyes</a></div>
+    <div class="cta"><a class="btn" href="#carta">✉ Escribir la carta</a><a class="btn ghost" href="#llamada">📞 Llamar a los Reyes</a><a class="btn ghost" href="#como">Cómo funciona</a><a class="btn ghost" href="#magos">Conoce a los Reyes</a></div>
     <p class="free">✦ Servicio totalmente gratuito ✦</p>
     <div class="kphoto"><img src="reyes.webp" alt="Melchor, Gaspar y Baltasar bajo la estrella"></div>
     <div class="names"><span>Gaspar</span><span>Melchor</span><span>Baltasar</span></div>
@@ -82,7 +82,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </section>
 
 <style>
-#carta{background:linear-gradient(180deg,var(--deep),#0d1740);padding:80px 0}
+#carta{background:linear-gradient(180deg,var(--deep),#0d1740);padding:80px 0;position:relative;overflow:hidden}
+#carta>.wrap{position:relative;z-index:2}
+#carta .spark{z-index:0}
+.shoot{position:absolute;z-index:1;top:6%;left:-12%;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff8d6,#ffd977);border-radius:2px;filter:drop-shadow(0 0 6px #ffd977);transform:rotate(14deg);animation:shoot 9s ease-in 2s infinite;opacity:0}
+.shoot::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px #ffd977}
+@keyframes shoot{0%{left:-12%;top:4%;opacity:0}4%{opacity:1}22%{left:105%;top:34%;opacity:1}24%,100%{left:105%;top:34%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}}
 .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:start}
 @media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
 #carta h2{font-size:clamp(32px,4.5vw,48px)}
@@ -324,7 +330,8 @@ textarea{min-height:110px;resize:vertical}
 <style>
 #llamada{background:linear-gradient(180deg,#141029,#0d1740);padding:70px 0;text-align:center}
 #llamada h2{font-size:clamp(28px,4vw,44px)}
-#llamada .ok{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px auto;max-width:560px;text-align:left}
+#llamada .ok{display:flex;gap:14px;align-items:center;justify-content:center;margin:22px auto;max-width:600px;text-align:left;background:#ffd97722;border:2px solid #ffd977;border-radius:16px;padding:14px 18px;color:#ffe9a8;font-weight:700;cursor:pointer}
+#llamada .ok input{width:28px;height:28px;flex:none;accent-color:#f4c24f}
 #call{position:fixed;inset:0;z-index:90;background:#05081a;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #call.on{display:flex}
 #call .scr{position:relative;width:min(100%,960px,calc((100vh - 260px)*16/9));flex:none;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 90px #000}
@@ -372,6 +379,11 @@ textarea{min-height:110px;resize:vertical}
 
 <style>
 #magos{background:linear-gradient(180deg,#141029,#0a1230);padding:80px 0}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 6px}
+@media(max-width:760px){.gifts{grid-template-columns:minmax(0,1fr)}}
+.gifts div{background:#ffd97714;border:1px solid #ffd97755;border-radius:16px;padding:16px 18px;color:#e9ecff}
+.gifts b{display:block;font:700 20px Cinzel,serif;color:#ffd977;margin:2px 0 4px}
+.gifts span{color:#ffd977}
 #magos h2{font-size:clamp(30px,4.5vw,46px);text-align:center}
 #magos .intro{max-width:760px;margin:0 auto 30px;text-align:center;color:#dfe4ff}
 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -395,6 +407,7 @@ textarea{min-height:110px;resize:vertical}
   <h2>¿Quiénes eran los Reyes Magos?</h2>
   <p class="intro">El Evangelio de san Mateo los llama <b>magos venidos de Oriente</b>: sabios que estudiaban el cielo. Vieron salir una estrella, la siguieron hasta Belén y, al encontrar al Niño con María, su madre, se postraron y lo adoraron (Mt 2,1-12). La tradición popular los llama <b>Reyes Magos</b>. Toca a cada uno para conocerlo.</p>
   <div class="mg" id="mg"></div>
+  <div class="gifts"><div><span>✦</span><b>Oro</b>Se ofrece a un rey: Jesús es el Rey de reyes.</div><div><span>✦</span><b>Incienso</b>Se quema para adorar a Dios: Jesús es Dios.</div><div><span>✦</span><b>Mirra</b>Se usaba para ungir a los difuntos: Jesús es verdadero hombre y dará su vida por nosotros.</div></div>
   <div class="facts">
     <div><b>¿Por qué tres?</b>La Biblia no dice cuántos eran. Se piensa en tres por sus tres regalos: oro, incienso y mirra.</div>
     <div><b>¿Por qué esos nombres?</b>Los nombres de Melchor, Gaspar y Baltasar no están en la Biblia: vienen de la tradición de los primeros siglos cristianos.</div>
@@ -444,6 +457,39 @@ textarea{min-height:110px;resize:vertical}
 footer{background:#0a0816;color:var(--mute);text-align:center;padding:30px 20px;font-size:14px}
 footer b{color:var(--gold2)}
 </style>
+<style>
+#ayuda{background:#f7f2e6;color:#1c1a2e;padding:70px 0}
+#ayuda h2{color:#1c1a2e;font-size:clamp(26px,3.6vw,40px)}
+#ayuda details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 6px 20px #0001}
+#ayuda summary{font-weight:800;cursor:pointer}
+#demo-nota{background:#0a1230;padding:60px 0;color:#e9ecff}
+#demo-nota .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:760px){#demo-nota .two{grid-template-columns:minmax(0,1fr)}}
+#demo-nota .two div{border:1px solid #ffd97755;border-radius:18px;padding:20px}
+#demo-nota h3{color:#ffd977}
+#demo-nota ul{margin:0;padding-left:20px}
+</style>
+<section id="ayuda">
+ <div class="wrap">
+  <h2>Preguntas de los papás</h2>
+  <details><summary>¿Cuesta algo?</summary><p>No. El Buzón de los Reyes Magos es totalmente gratuito.</p></details>
+  <details><summary>¿Qué datos de mi hijo piden?</summary><p>Solo su nombre de cariño, lo que le gusta y su logro del año. No pedimos su nombre completo, su edad ni su foto.</p></details>
+  <details><summary>No me llegó el correo de confirmación</summary><p>Llega en unos segundos. Revisa tu carpeta de spam o de promociones, y comprueba que escribiste bien tu correo.</p></details>
+  <details><summary>El micrófono no funciona en la videollamada</summary><p>Cuando el navegador lo pida, toca «Permitir» el micrófono. Si no funciona, tu hijo puede escribir su respuesta o tocar una de las preguntas sugeridas.</p></details>
+  <details><summary>¿Se graba la voz de mi hijo?</summary><p>No. La voz solo se usa en ese momento para que los Reyes entiendan la respuesta; no se graba ni se guarda.</p></details>
+  <details><summary>¿Qué pasa con mis datos?</summary><p>Solo se usan para la carta y la respuesta de los Reyes. Si aceptaste recibir noticias, te escribiremos; si no, no. Los datos de la carta se borran después del 6 de enero.</p></details>
+ </div>
+</section>
+<section id="demo-nota">
+ <div class="wrap">
+  <h2 style="font-size:clamp(24px,3.4vw,36px)">Nota para el equipo de Religión en Libertad</h2>
+  <p>Esta sección solo aparece en el demo.</p>
+  <div class="two">
+   <div><h3>Lo que ya muestra este demo</h3><ul><li>La carta, con su viaje en globo, en zapato o por el Buzón real.</li><li>La respuesta de los Reyes con el nombre de cariño del niño.</li><li>El correo real de confirmación a los papás.</li><li>El saludo en vídeo de los Reyes.</li><li>La videollamada a Oriente, con preguntas de los Reyes y del niño.</li><li>Cada carta guardada como contacto, con permiso aparte para noticias.</li></ul></div>
+   <div><h3>Lo que falta producir para el lanzamiento</h3><ul><li>El vídeo con el nombre de cada niño, generado en automático.</li><li>Montarlo en el dominio de Religión en Libertad.</li><li>Conectar las cartas y los correos a Salesforce.</li><li>La versión en inglés de los vídeos.</li><li>El aviso de privacidad definitivo.</li><li>Ampliar el banco de preguntas de la videollamada.</li></ul></div>
+  </div>
+ </div>
+</section>
 <footer>Una campaña de Religión en Libertad · Demo para revisión interna<br>Creado por <b>PiconT</b></footer>
 
 <script>
@@ -453,6 +499,7 @@ const $=id=>document.getElementById(id);
 const sky=$('sky');let s='';for(let i=0;i<140;i++){const z=Math.random()*2+1;s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*75}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`}sky.innerHTML=s;
 
 let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp);
+{let s2='<span class="shoot"></span>';for(let i=0;i<22;i++)s2+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s"></span>`;$('carta').insertAdjacentHTML('afterbegin',s2)}
 
 // música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), la misma pieza del video de Reyes de St. Thomas More, recreada con Web Audio
 let AC=null,master=null,mOn=false,mTimer=null,step=0;
@@ -528,10 +575,10 @@ function show(){const es=D.lang!=='en';setV(D.nick);
 
 $('logro').addEventListener('change',()=>{$('premioBox').hidden=$('logro').value!=='premio'});
 
-const MG=[['Melchor','melchor.jpg','Le ofreció oro','La tradición lo pinta como el mayor de los tres. El oro es el regalo que se da a un rey: con él reconoció que ese Niño es el Rey de reyes.'],
- ['Gaspar','gaspar.jpg','Le ofreció incienso','El incienso se quemaba en el templo para honrar a Dios. Con este regalo, Gaspar reconoció que ese Niño es Dios hecho hombre.'],
- ['Baltasar','baltasar.jpg','Le ofreció mirra','La mirra se usaba para ungir a los difuntos. Anunciaba que Jesús, verdadero hombre, daría su vida por nosotros.']];
-$('mg').innerHTML=MG.map(m=>`<button type="button" aria-expanded="false"><img src="${m[1]}" alt="${m[0]}" loading="lazy"><div class="t"><strong>${m[0]}</strong><em>${m[2]}</em><div class="more">${m[3]}</div><span class="hint">Conocer más ›</span></div></button>`).join('');
+const MG=[['Melchor','melchor.jpg','Le ofreció oro','La tradición lo pinta como el mayor de los tres. El oro es el regalo que se da a un rey: con él reconoció que ese Niño es el Rey de reyes.','50% 42%'],
+ ['Gaspar','gaspar.jpg','Le ofreció incienso','El incienso se quemaba en el templo para honrar a Dios. Con este regalo, Gaspar reconoció que ese Niño es Dios hecho hombre.','50% 50%'],
+ ['Baltasar','baltasar.jpg','Le ofreció mirra','La mirra se usaba para ungir a los difuntos. Anunciaba que Jesús, verdadero hombre, daría su vida por nosotros.','50% 34%']];
+$('mg').innerHTML=MG.map(m=>`<button type="button" aria-expanded="false"><img src="${m[1]}" alt="${m[0]}" loading="lazy" style="object-position:${m[4]}"><div class="t"><strong>${m[0]}</strong><em>${m[2]}</em><div class="more">${m[3]}</div><span class="hint">Conocer más ›</span></div></button>`).join('');
 $('mg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.querySelector('.hint').textContent=o?'Conocer más ›':'Cerrar'});
 
 const STAR='<svg class="vstar" viewBox="0 0 100 100"><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44Z" fill="#fff8dc"/></svg>';
