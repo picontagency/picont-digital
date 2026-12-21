@@ -284,14 +284,40 @@ textarea{min-height:110px;resize:vertical}
 <style>
 #video{background:linear-gradient(180deg,#0d1740,#141029);padding:70px 0;text-align:center}
 #video h2{font-size:clamp(28px,4vw,44px)}
-#video video{width:100%;max-width:860px;border-radius:20px;box-shadow:0 30px 80px #000c;display:block;margin:18px auto 0;background:#000}
+.vp{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;margin:18px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px #000c;background:#000}
+.vp video{width:100%;height:100%;object-fit:cover;display:block}
+.vp .lay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s}
+.vp .lay.on{opacity:1;pointer-events:auto}
+#vin{background:radial-gradient(ellipse at 50% 35%,#1d2b6e 0%,#0a1230 60%,#05081a 100%)}
+#vin .st{width:46px;height:46px;background:radial-gradient(circle,#fff 0 12%,#ffe9a8 22%,#f5c84a55 45%,transparent 70%);border-radius:50%;margin-bottom:6px;animation:vtw 1.2s ease-in-out infinite alternate}
+@keyframes vtw{from{transform:scale(.8)}to{transform:scale(1.25)}}
+#vin small{font-size:clamp(14px,2vw,20px);letter-spacing:.3em;text-transform:uppercase;color:#cfd6ff}
+#vin b{font-family:'Cinzel',Georgia,serif;font-size:clamp(40px,8vw,84px);color:#ffd977;text-shadow:0 0 24px #f5c84a99;clip-path:inset(0 100% 0 0);line-height:1.15}
+#vin.on b{animation:vwr 1.6s .3s ease-out forwards}
+@keyframes vwr{to{clip-path:inset(0 0 0 0)}}
+#vlow{position:absolute;left:4%;bottom:7%;padding:10px 20px;border-radius:14px;background:#0a1230cc;border:1px solid #f5c84a88;color:#ffd977;font-family:'Cinzel',Georgia,serif;font-size:clamp(18px,3vw,30px);opacity:0;transform:translateY(12px);transition:all .5s}
+#vlow.on{opacity:1;transform:none}
+#vend{background:#05081add;gap:14px}
+#vend b{font-family:'Cinzel',Georgia,serif;font-size:clamp(26px,5vw,52px);color:#ffd977;padding:0 20px}
+#vend img{height:38px}
+#vgo{background:#05081a99}
+#vgo button{font-size:clamp(16px,2.2vw,22px)}
+.vform{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.vform input{max-width:260px}
 </style>
 <section id="video">
  <div class="wrap">
   <h2>El saludo de los Reyes</h2>
-  <p style="max-width:640px;margin:0 auto">Así responden Melchor, Gaspar y Baltasar a cada niño, por su nombre.</p>
-  <video controls playsinline preload="metadata" poster="saludo-poster.jpg"><source src="saludo-reyes.mp4" type="video/mp4"></video>
-  <p class="small" style="margin-top:12px">Video de muestra con el nombre de Chucho. En la campaña, cada niño recibe el suyo.</p>
+  <p style="max-width:640px;margin:0 auto">Melchor, Gaspar y Baltasar le responden a cada niño con su nombre.</p>
+  <div class="vp">
+   <video id="vclip" playsinline preload="auto" poster="saludo-poster.jpg"></video>
+   <div class="lay" id="vin"><div class="st"></div><small>Mensaje de los Reyes para</small><b id="vinName"></b></div>
+   <div id="vlow"></div>
+   <div class="lay" id="vend"><b id="vendTxt"></b><img src="logo-rel.webp" alt="Religión en Libertad"><button class="ghost" id="vre">Volver a ver</button></div>
+   <div class="lay on" id="vgo"><button id="vplay">▶ Ver el saludo</button></div>
+  </div>
+  <div class="vform"><input id="vname" maxlength="20" placeholder="Nombre de cariño del niño" aria-label="Nombre de cariño del niño"><button class="ghost" id="vtry">Ver su saludo</button></div>
+  <p class="small" style="margin-top:12px">Escribe un nombre y mira cómo cada niño recibe su saludo.</p>
  </div>
 </section>
 
@@ -437,7 +463,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  $('viaje').classList.add('on');
  setTimeout(()=>{$('viaje').classList.remove('on');show()},4200)});
 
-function show(){const es=D.lang!=='en';
+function show(){const es=D.lang!=='en';setV(D.nick);
  $('bigName').textContent=D.nick;$('bigSub').textContent=es?'Verificada por los tres Reyes ✓':'Verified by the three Kings ✓';
  $('bigName').style.animation='none';void $('bigName').offsetWidth;$('bigName').style.animation='';
  $('obs').classList.add('on');$('respuesta').classList.add('on');
@@ -475,6 +501,19 @@ function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
  }
  st.innerHTML=html+sp;$('vtxt').textContent=t}
 
+
+// video personalizado de los Reyes
+const CLIPS={chucho:'saludo-reyes.mp4',alex:'saludo-alex.mp4'},GEN='saludo-generico.mp4';
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let vNick='';
+function setV(n){vNick=(n||'').trim().slice(0,20)||'Chucho';$('vplay').textContent='▶ Ver el saludo para '+vNick;$('vname').value=vNick;$('vclip').src=CLIPS[norm(vNick)]||GEN;$('vclip').load()}
+function playV(){const v=$('vclip'),own=!!CLIPS[norm(vNick)];['vgo','vend'].forEach(i=>$(i).classList.remove('on'));$('vlow').classList.remove('on');
+ $('vinName').textContent=vNick;$('vin').classList.remove('on');void $('vin').offsetWidth;$('vin').classList.add('on');if(typeof duck==='function')duck(.2);
+ setTimeout(()=>{$('vin').classList.remove('on');v.currentTime=0;v.play().catch(()=>{});if(!own){$('vlow').textContent='¡Hola, '+vNick+'!';$('vlow').classList.add('on')}},2600)}
+$('vclip').addEventListener('ended',()=>{$('vlow').classList.remove('on');$('vendTxt').textContent=vNick+', no dejes de creer';$('vend').classList.add('on');if(typeof duck==='function')duck(.9)});
+$('vplay').addEventListener('click',playV);$('vre').addEventListener('click',playV);
+$('vtry').addEventListener('click',()=>{setV($('vname').value);playV()});
+setV(new URLSearchParams(location.search).get('nino')||'Chucho');
 // envío real: guarda la carta y manda el correo de confirmación (demo)
 const API='https://script.google.com/macros/s/AKfycby9I-CCu5hqNmWeXL_aLxCvjoylHu_VmxYDbQKCKFimJEyuJXB42mb3LmXaVh9lGLGN/exec';
 function sendLetter(d){try{const body=Object.assign({},d,{deseos:$('deseos').value.trim(),lineas:lines(d).map(l=>l[1])});
