@@ -419,6 +419,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  D={papa:$('papa').value.trim(),mail:$('mail').value.trim(),news:$('news').checked,nick,via:(document.querySelector('input[name=via]:checked')||{}).value||'globo',gusto:$('gusto').value.trim(),premio:$('logro').value==='premio'?$('premio').value.trim():'',logro:$('logro').value,lang:$('lang').value,intencion:$('intencion').checked};
  if(!mOn)musicOn();
  buildTrip(D);
+ sendLetter(D);
  $('viaje').classList.add('on');
  setTimeout(()=>{$('viaje').classList.remove('on');show()},4200)});
 
@@ -430,7 +431,7 @@ function show(){const es=D.lang!=='en';
  const L=lines(D);
  $('sub').innerHTML=`<b>${L[0][0]}:</b> ${esc(L[0][1])}`;
  $('letter').innerHTML=`<div class="seal">RM</div><h3>${es?'Para '+esc(D.nick)+', con cariño':'To '+esc(D.nick)+', with love'}</h3>`+L.map(l=>`<p>${esc(l[1])}</p>`).join('')+(D.intencion?`<p><i>${es?'Tu intención especial será llevada a misa.':'Your special intention will be offered at Mass.'}</i></p>`:'')+`<div class="sig"><span>Melchor</span><span>Gaspar</span><span>Baltasar</span></div><div class="from"><img src="logo-rel.webp" alt="Religión en Libertad"></div>`;
- $('sent').innerHTML=es?`Gracias, <b>${esc(D.papa)}</b>. Te enviaremos a <b>${esc(D.mail)}</b> la confirmación de que los Reyes ya recibieron la carta, junto con su respuesta y el video.<br><span class="small">En este demo todavía no se envía ningún correo.</span>`:`Thank you, <b>${esc(D.papa)}</b>. We will send the Kings' letter and video to <b>${esc(D.mail)}</b>.<br><span class="small">This demo does not send any email yet.</span>`;
+ $('sent').innerHTML=es?`Gracias, <b>${esc(D.papa)}</b>. Te enviaremos a <b>${esc(D.mail)}</b> la confirmación de que los Reyes ya recibieron la carta, junto con su respuesta y el video.<br><span class="small">Revisa también tu carpeta de spam o promociones.</span>`:`Thank you, <b>${esc(D.papa)}</b>. We will send the Kings' letter and video to <b>${esc(D.mail)}</b>.<br><span class="small">Please also check your spam or promotions folder.</span>`;
  const txt=`${es?'¡Los Reyes Magos le respondieron a':'The Three Kings answered'} ${D.nick}!\n\n`+L.map(l=>l[1]).join('\n\n');
  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('wa').target='_blank';$('wa').rel='noopener';
  $('copy').onclick=()=>{navigator.clipboard?.writeText(txt).then(()=>$('copied').textContent=es?'Mensaje copiado.':'Message copied.').catch(()=>$('copied').textContent='No se pudo copiar aquí.')};
@@ -459,6 +460,11 @@ function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
   t='El globo de '+d.nick+' sube hacia la estrella…';
  }
  st.innerHTML=html+sp;$('vtxt').textContent=t}
+
+// envío real: guarda la carta y manda el correo de confirmación (demo)
+const API='https://script.google.com/macros/s/AKfycby9I-CCu5hqNmWeXL_aLxCvjoylHu_VmxYDbQKCKFimJEyuJXB42mb3LmXaVh9lGLGN/exec';
+function sendLetter(d){try{const body=Object.assign({},d,{deseos:$('deseos').value.trim(),lineas:lines(d).map(l=>l[1])});
+ fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
 // voz de prueba
 $('play').addEventListener('click',()=>{if(!D)return;const ss=window.speechSynthesis;if(!ss){$('sub').textContent='Este navegador no tiene voz.';return}
  ss.cancel();duck(.25);const es=D.lang!=='en',vs=ss.getVoices(),want=es?/es[-_](MX|US|419)/i:/en[-_]/i;
