@@ -516,7 +516,7 @@ footer b{color:var(--gold2)}
 #demo-nota ul{margin:0;padding-left:20px}
 </style>
 <div id="live" role="dialog" aria-modal="true" aria-label="Llamada en vivo con los Reyes Magos">
- <div class="lscr"><img id="liveImg" alt="Melchor, Gaspar y Baltasar"><div class="lring" id="lring"></div><div class="tag2"><b>●</b> Llamada en vivo desde Oriente</div></div>
+ <div class="lscr"><img id="liveImg" alt="Melchor, Gaspar y Baltasar"><div class="lring" id="lring" data-k="Melchor"></div><div class="tag2"><b>●</b> Llamada en vivo desde Oriente</div></div>
  <p id="liveSt">Llamando a Oriente…</p>
  <div class="lsub" id="lsub"></div>
  <button class="hang" id="liveHang">Colgar</button>
@@ -528,8 +528,11 @@ footer b{color:var(--gold2)}
 #live .lscr{position:relative;width:min(100%,880px,calc((100vh - 260px)*16/9));aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1d2b6e,#05081a 75%)}
 #live img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform 1.2s}
 #live.talk img{transform:scale(1.03)}
-#live .lring{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px;border-radius:50%;box-shadow:0 0 0 0 #ffd97700;transition:.3s}
+#live .lring{position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:clamp(70px,14vw,130px);height:clamp(70px,14vw,130px);transform:translate(-50%,-50%);transition:left .35s ease,top .35s ease,box-shadow .3s;border-radius:50%;box-shadow:0 0 0 0 #ffd97700;transition:.3s}
 #live.talk .lring{animation:lr 1s ease-in-out infinite}
+#live .lring{border:3px solid transparent}#live.talk .lring{border-color:#ffd977cc}
+#live.talk .lring::after{content:attr(data-k);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;background:#ffd977;color:#1a1440;font:800 13px Nunito,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+#live .relbug img{position:static;inset:auto;width:auto;height:16px;transform:none}
 @keyframes lr{0%,100%{box-shadow:0 0 0 0 #ffd97755}50%{box-shadow:0 0 0 40px #ffd97700}}
 #live .tag2{position:absolute;left:14px;top:12px;background:#0a1230cc;border:1px solid #f5c84a88;color:#ffd977;border-radius:999px;padding:6px 14px;font-size:14px}
 #live .tag2 b{color:#ff5a5a}
@@ -545,13 +548,18 @@ $('liveHang').onclick=hang;
 $('liveGo').onclick=async()=>{$('live').classList.add('on');$('liveSt').textContent='Llamando a Oriente…';$('lsub').textContent='';
  try{if(typeof window.duck==='function')window.duck(.05);
   await navigator.mediaDevices.getUserMedia({audio:true});
+  const POS={Melchor:[50,50],Gaspar:[24.5,44],Baltasar:[79,44]};let spk='Melchor',talking=false,tms=[];
+  const who=k=>{spk=k;const r=$('lring');r.dataset.k=k;r.style.setProperty('--rx',POS[k][0]+'%');r.style.setProperty('--ry',POS[k][1]+'%');if(talking)$('liveSt').textContent=k+' está hablando…'};
+  const plan=t=>{tms.forEach(clearTimeout);tms=[];const seg=[];const re=/<(Gaspar|Baltasar)>([\s\S]*?)<\/\1>/g;let i=0,x;while((x=re.exec(t))){if(x.index>i)seg.push(['Melchor',t.slice(i,x.index)]);seg.push([x[1],x[2]]);i=re.lastIndex}if(i<t.length)seg.push(['Melchor',t.slice(i)]);
+   const parts=seg.filter(z=>z[1].trim());if(parts.length===1&&!/<(Gaspar|Baltasar)>/.test(t)){const s=t.match(/Soy (Melchor|Gaspar|Baltasar)/);if(s)parts[0][0]=s[1]}
+   let ms=0;parts.forEach(([k,txt])=>{tms.push(setTimeout(()=>who(k),ms));ms+=txt.trim().length/14*1000})};
   const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.44.1/+esm');
   conv=await Conversation.startSession({agentId:'agent_4201madczr87f2591q9hv982rqrt',
    onConnect:()=>{$('liveSt').textContent='¡Contestaron los Reyes! Habla cuando terminen.'},
    onDisconnect:()=>{$('liveSt').textContent='La llamada terminó. ¡No dejes de creer!';$('live').classList.remove('talk');setTimeout(()=>{if(!conv||1)$('live').classList.remove('on')},3500);conv=null},
    onError:()=>{$('liveSt').textContent='No se pudo conectar. Intenta de nuevo.'},
-   onModeChange:m=>{$('live').classList.toggle('talk',m.mode==='speaking');$('liveSt').textContent=m.mode==='speaking'?'Melchor está hablando…':'Te escuchamos… ¡habla ahora!'},
-   onMessage:m=>{if(!m||!m.message)return;let t=m.message,w='Melchor';const g=t.match(/<(Gaspar|Baltasar)>/);if(g)w=g[1];t=t.replace(/<\/?(Gaspar|Baltasar)>/g,' ').replace(/\s+/g,' ').trim();$('lsub').textContent=(m.source==='ai'?'Los Reyes: ':'Tú: ')+t}});
+   onModeChange:m=>{talking=m.mode==='speaking';$('live').classList.toggle('talk',talking);$('liveSt').textContent=talking?spk+' está hablando…':'Te escuchamos… ¡habla ahora!'},
+   onMessage:m=>{if(!m||!m.message)return;let t=m.message;if(m.source==='ai')plan(t);t=t.replace(/<\/?(Gaspar|Baltasar)>/g,' ').replace(/\s+/g,' ').trim();$('lsub').textContent=(m.source==='ai'?'Los Reyes: ':'Tú: ')+t}});
  }catch(e){$('liveSt').textContent='Para hablar con los Reyes, permite el micrófono e intenta de nuevo.'}};
 </script>
 <section id="ayuda">
