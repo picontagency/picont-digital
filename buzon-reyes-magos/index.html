@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .cta{animation:rise .8s .55s both;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .free{margin:16px 0 0;font:800 clamp(15px,1.9vw,18px) Nunito,sans-serif;color:#fff;letter-spacing:.02em;animation:rise .8s .65s both}
 .kphoto{position:relative;z-index:1;width:100vw;margin:34px calc(50% - 50vw) 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%);animation:rise 1.1s .7s both}
-@media(min-width:1400px){.kphoto img{max-height:92vh;object-fit:cover;object-position:50% 30%}}
+@media(min-aspect-ratio:16/10){.kphoto img{width:min(100%,calc(86vh*1.774));margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 .kphoto img{width:100%;height:auto;display:block;animation:zoom 14s ease-in-out infinite alternate}
 .names span{position:absolute;transform:translateX(-50%)}.names span:nth-child(1){left:24%}.names span:nth-child(2){left:50%}.names span:nth-child(3){left:79%}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
@@ -117,7 +117,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .shoot::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px #ffd977}
 @keyframes shoot{0%{left:-12%;top:4%;opacity:0}4%{opacity:1}22%{left:105%;top:34%;opacity:1}24%,100%{left:105%;top:34%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.shoot{display:none}}
-.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.cg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:760px;margin:0 auto;text-align:center}.cg form{text-align:left}.cg ul.why{display:inline-block;text-align:left;max-width:600px}
 @media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
 #carta h2{font-size:clamp(28px,3.2vw,40px)}
 form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px #0008}
