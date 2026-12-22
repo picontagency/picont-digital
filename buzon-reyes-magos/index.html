@@ -144,6 +144,8 @@ textarea{min-height:110px;resize:vertical}
 .via input:focus-visible+span{outline:3px solid var(--warm);outline-offset:2px}
 .get{margin-top:16px;border:1.5px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:15px}
 .get b{color:var(--gold2)}.get ol{margin:6px 0 0;padding-left:20px}
+.relbug{position:absolute;top:12px;right:12px;z-index:6;background:#fffffff0;border-radius:999px;padding:5px 12px;pointer-events:none;box-shadow:0 4px 14px #0005}.relbug img{height:16px;width:auto;display:block}@media(max-width:600px){.relbug{top:8px;right:8px;padding:4px 9px}.relbug img{height:12px}}
+.relsec{display:block;width:max-content;margin:26px auto 0;background:#fff;border-radius:999px;padding:7px 16px;opacity:.92}.relsec img{height:20px;width:auto;display:block}
 .chk.news{border:1.5px solid #ffd977aa;background:#ffd97714}
 .err{color:#ffb4a0;font-weight:800;margin-top:12px;min-height:1em}
 </style>
@@ -544,7 +546,7 @@ $('liveGo').onclick=async()=>{$('live').classList.add('on');$('liveSt').textCont
    onDisconnect:()=>{$('liveSt').textContent='La llamada terminó. ¡No dejes de creer!';$('live').classList.remove('talk');setTimeout(()=>{if(!conv||1)$('live').classList.remove('on')},3500);conv=null},
    onError:()=>{$('liveSt').textContent='No se pudo conectar. Intenta de nuevo.'},
    onModeChange:m=>{$('live').classList.toggle('talk',m.mode==='speaking');$('liveSt').textContent=m.mode==='speaking'?'Melchor está hablando…':'Te escuchamos… ¡habla ahora!'},
-   onMessage:m=>{if(m&&m.message)$('lsub').textContent=(m.source==='ai'?'Melchor: ':'Tú: ')+m.message}});
+   onMessage:m=>{if(!m||!m.message)return;let t=m.message,w='Melchor';const g=t.match(/<(Gaspar|Baltasar)>/);if(g)w=g[1];t=t.replace(/<\/?(Gaspar|Baltasar)>/g,' ').replace(/\s+/g,' ').trim();$('lsub').textContent=(m.source==='ai'?'Los Reyes: ':'Tú: ')+t}});
  }catch(e){$('liveSt').textContent='Para hablar con los Reyes, permite el micrófono e intenta de nuevo.'}};
 </script>
 <section id="ayuda">
@@ -580,6 +582,9 @@ const sky=$('sky');let s='';for(let i=0;i<140;i++){const z=Math.random()*2+1;s+=
 let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp);
 {let s2='<span class="shoot"></span>';for(let i=0;i<22;i++)s2+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s"></span>`;$('carta').insertAdjacentHTML('afterbegin','<div class="trio3" aria-hidden="true"><i></i><i></i><i></i><b>¡Mira, ahí van los Reyes Magos!</b></div>'+s2)}
 
+{const L=document.querySelector('.logo img').src,mk=(c)=>`<div class="${c}" aria-hidden="true"><img src="${L}" alt=""></div>`;
+document.querySelectorAll('.vp,#call .scr,#live .lscr').forEach(e=>e.insertAdjacentHTML('beforeend',mk('relbug')));
+['#llamada .ia','#como .steps','#magos .gifts','#carta form'].forEach(q=>{const e=document.querySelector(q);if(e)e.insertAdjacentHTML('afterend',mk('relsec'))});}
 {const t=document.getElementById('tagline');t.innerHTML='<span class="sr">'+t.textContent+'</span>'+[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${(i*.09).toFixed(2)}s">${c}</span>`).join('')}
 // música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), la misma pieza del video de Reyes de St. Thomas More, recreada con Web Audio
 let AC=null,master=null,mOn=false,mTimer=null,step=0;
