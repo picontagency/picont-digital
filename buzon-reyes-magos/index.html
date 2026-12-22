@@ -545,7 +545,10 @@ const $=i=>document.getElementById(i);let conv=null;
 $('liveImg').src=document.querySelector('.kphoto img').src;
 async function hang(){try{conv&&await conv.endSession()}catch(e){}conv=null;$('live').classList.remove('on','talk');if(typeof window.duck==='function')window.duck(1.5)}
 $('liveHang').onclick=hang;
-$('liveGo').onclick=async()=>{$('live').classList.add('on');$('liveSt').textContent='Llamando a Oriente…';$('lsub').textContent='';
+const LKEY='rel_reyes_live_'+new Date().toISOString().slice(0,10),LMAX=3;
+const liveCount=()=>{try{return +localStorage.getItem(LKEY)||0}catch(e){return 0}};
+$('liveGo').onclick=async()=>{if(liveCount()>=LMAX){$('callHint').style.display='';$('callHint').textContent='Hoy ya platicaron tres veces con los Reyes en vivo. Mañana pueden volver a llamar; mientras, disfruten la videollamada.';return}
+$('live').classList.add('on');$('liveSt').textContent='Llamando a Oriente…';$('lsub').textContent='';
  try{if(typeof window.duck==='function')window.duck(.05);
   await navigator.mediaDevices.getUserMedia({audio:true});
   const POS={Melchor:[50,50],Gaspar:[24.5,44],Baltasar:[79,44]};let spk='Melchor',talking=false,tms=[];
@@ -555,7 +558,7 @@ $('liveGo').onclick=async()=>{$('live').classList.add('on');$('liveSt').textCont
    let ms=0;parts.forEach(([k,txt])=>{tms.push(setTimeout(()=>who(k),ms));ms+=txt.trim().length/14*1000})};
   const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.44.1/+esm');
   conv=await Conversation.startSession({agentId:'agent_4201madczr87f2591q9hv982rqrt',
-   onConnect:()=>{$('liveSt').textContent='¡Contestaron los Reyes! Habla cuando terminen.'},
+   onConnect:()=>{try{localStorage.setItem(LKEY,liveCount()+1)}catch(e){}$('liveSt').textContent='¡Contestaron los Reyes! Habla cuando terminen.'},
    onDisconnect:()=>{$('liveSt').textContent='La llamada terminó. ¡No dejes de creer!';$('live').classList.remove('talk');setTimeout(()=>{if(!conv||1)$('live').classList.remove('on')},3500);conv=null},
    onError:()=>{$('liveSt').textContent='No se pudo conectar. Intenta de nuevo.'},
    onModeChange:m=>{talking=m.mode==='speaking';$('live').classList.toggle('talk',talking);$('liveSt').textContent=talking?spk+' está hablando…':'Te escuchamos… ¡habla ahora!'},
