@@ -701,9 +701,9 @@ setV(new URLSearchParams(location.search).get('nino')||'Chucho');
 
 // videollamada con los Reyes (guion cerrado + preguntas del niño)
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const CL={n:'llamada-1.mp4',g:'llamada-2.mp4',b:'llamada-3.mp4',bye:'llamada-4.mp4',inv:'llamada-pregunta.mp4'};
-const QA=[[/camell/i,'resp-4.mp4','¿Y sus camellos?'],[/oro|incienso|mirra|qu[eé] le (llevaron|regalaron|dieron)/i,'resp-7.mp4','¿Qué le llevaron al Niño Jesús?'],[/jes[uú]s|bel[eé]n|ni[nñ]o dios|lo conocieron|mar[ií]a/i,'resp-8.mp4','¿Conocieron al Niño Jesús?'],[/cu[aá]ndo (vienen|llegan)|qu[eé] d[ií]a (vienen|llegan)/i,'resp-5.mp4','¿Cuándo vienen?'],[/d[oó]nde viven|de d[oó]nde (son|vienen)|d[oó]nde est[aá]n/i,'resp-3.mp4','¿Dónde viven?'],[/regalo|me (van a )?tra(er|en)|juguete/i,'resp-6.mp4','¿Me van a traer mi regalo?'],[/qu[eé] (est[aá]n )?(hac|hacen|haciendo)/i,'resp-2.mp4','¿Qué están haciendo?'],[/c[oó]mo est[aá]n|c[oó]mo les va|c[oó]mo se sienten/i,'resp-1.mp4','¿Cómo están?']];
-const FB=['resp-puente-1.mp4','resp-puente-2.mp4'];
+const CL={n:'llamada-1.mp4?v=5',g:'llamada-2.mp4?v=5',b:'llamada-3.mp4?v=5',bye:'llamada-4.mp4?v=5',inv:'llamada-pregunta.mp4?v=5'};
+const QA=[[/camell/i,'resp-4.mp4?v=5','¿Y sus camellos?'],[/oro|incienso|mirra|qu[eé] le (llevaron|regalaron|dieron)/i,'resp-7.mp4?v=5','¿Qué le llevaron al Niño Jesús?'],[/jes[uú]s|bel[eé]n|ni[nñ]o dios|lo conocieron|mar[ií]a/i,'resp-8.mp4?v=5','¿Conocieron al Niño Jesús?'],[/cu[aá]ndo (vienen|llegan)|qu[eé] d[ií]a (vienen|llegan)/i,'resp-5.mp4?v=5','¿Cuándo vienen?'],[/d[oó]nde viven|de d[oó]nde (son|vienen)|d[oó]nde est[aá]n/i,'resp-3.mp4?v=5','¿Dónde viven?'],[/regalo|me (van a )?tra(er|en)|juguete/i,'resp-6.mp4?v=5','¿Me van a traer mi regalo?'],[/qu[eé] (est[aá]n )?(hac|hacen|haciendo)/i,'resp-2.mp4?v=5','¿Qué están haciendo?'],[/c[oó]mo est[aá]n|c[oó]mo les va|c[oó]mo se sienten/i,'resp-1.mp4?v=5','¿Cómo están?']];
+const FB=['resp-puente-1.mp4?v=5','resp-puente-2.mp4?v=5'];
 let cStage='',cAns={},cQ=0,cRec=null,cTimer=null,cLive=false,cNext=null;
 $('callOk').addEventListener('change',e=>{$('callGo').disabled=$('liveGo').disabled=!e.target.checked});
 function cPlay(src,next){const v=$('cv');$('cmic').classList.remove('on');$('cchips').innerHTML='';cNext=next;v.src=src;v.currentTime=0;v.play().catch(()=>{})}
