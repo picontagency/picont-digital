@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzón Real de los Reyes Magos</title>
+<meta name="description" content="Escribe la carta de tu hijo a los Reyes Magos y recibe su respuesta con su nombre. Un juego en familia, gratuito, de Religión en Libertad.">
+<meta property="og:title" content="Buzón de los Reyes Magos · Religión en Libertad">
+<meta property="og:description" content="Escribe la carta de tu hijo y Melchor, Gaspar y Baltasar os responderán con su nombre. Servicio totalmente gratuito.">
+<meta property="og:image" content="https://picontagency.github.io/picont-digital/buzon-reyes-juego/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Nunito;src:url(nunito-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Cinzel;src:url(cinzel-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{color-scheme:dark;--night:#0a1230;--deep:#060b20;--gold:#f4c24f;--gold2:#ffe39a;--warm:#ff8a3d;--ink:#f6f1e4;--mute:#b9c0dc;--card:#121c45;--line:#2a3670}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 Nunito,"Arial Rounded MT Bold",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0 0 .4em;color:var(--gold2)}
+a{color:var(--gold2)}
+button,.btn{font:800 17px Nunito,sans-serif;border:0;border-radius:999px;padding:15px 28px;min-height:48px;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a00;box-shadow:0 6px 24px #f4c24f55;text-decoration:none;display:inline-flex;align-items:center;gap:10px;justify-content:center}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 2px var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.small{font-size:13.5px;color:var(--mute)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tag{font:italic 700 clamp(20px,3vw,30px) Cinzel,Georgia,serif;color:#ffd977;margin:-6px 0 10px;animation:rise .8s .35s both;letter-spacing:.06em;text-shadow:0 0 18px #f5c84a88}
+.rel-under{display:inline-block;background:#fff;border-radius:999px;padding:8px 18px;margin:4px 0 14px}.rel-under img{height:26px;display:block}
+.trio3{position:absolute;z-index:1;left:-10%;top:30%;width:110px;height:24px;animation:trio3 28s linear -6s infinite;pointer-events:none}
+.trio3 i{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff6d0}
+.trio3 i:nth-child(1){left:0;top:12px}.trio3 i:nth-child(2){left:48px;top:6px}.trio3 i:nth-child(3){left:96px;top:0}
+.trio3 b{position:absolute;top:22px;left:-10px;white-space:nowrap;font:600 12px Nunito,sans-serif;color:#ffe9a8;opacity:.85}
+@keyframes trio3{0%{left:-12%;top:44px}100%{left:105%;top:8px}}
+@media (prefers-reduced-motion:reduce){.trio3{display:none}}
+#llamada .note{color:#9fb0ff;font-size:14px;margin:-8px auto 18px;max-width:600px}
+.ia{display:inline-block;font-size:13px;color:#cfd6ff;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;margin-top:8px}
+
+</head>
+<body>
+
+<style>
+#hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#26357a 0%,var(--night) 45%,var(--deep) 100%)}
+#sky{position:absolute;inset:0}
+#sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s infinite}
+.star{position:absolute;top:10px;left:50%;width:110px;height:110px;margin-left:-55px;z-index:1;filter:drop-shadow(0 0 30px var(--gold));animation:travel 26s ease-in-out infinite alternate}
+@keyframes travel{0%{transform:translate(-32vw,6px)}50%{transform:translate(0,-6px)}100%{transform:translate(32vw,6px)}}
+.ray{position:absolute;top:55px;left:50%;width:520px;height:140vh;margin-left:-260px;transform-origin:50% 0;background:conic-gradient(from 168deg at 50% 0,transparent 0deg,#ffe39a40 6deg,#ffe39a14 12deg,#ffe39a40 18deg,transparent 24deg);-webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 95%);mask-image:linear-gradient(#000 0,#000 40%,transparent 95%);animation:sway 26s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes sway{0%{transform:rotate(14deg)}50%{transform:rotate(0)}100%{transform:rotate(-14deg)}}
+@media(max-width:600px){.star{width:84px;height:84px;margin-left:-42px}@keyframes travel{0%{transform:translate(-30vw,4px)}100%{transform:translate(30vw,4px)}}}
+.star svg{width:100%;height:100%;animation:tw 4s infinite;animation-name:pulse}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hin{position:relative;z-index:2;text-align:center;padding:150px 20px 0}
+@media(max-width:600px){.hin{padding-top:118px}}
+.logo{display:inline-block;background:#fff;border-radius:999px;padding:10px 22px;margin-bottom:18px;animation:rise .7s .1s both}
+.logo img{height:26px;width:auto;display:block}.rel-under img,#vend img{width:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#hero h1{font-size:clamp(38px,7vw,74px);text-shadow:0 4px 30px #000a;animation:rise .8s .25s both}
+#hero p.lead{font-size:clamp(18px,2.3vw,22px);max-width:640px;margin:0 auto 26px;color:#dfe4ff;animation:rise .8s .4s both}
+.cta{animation:rise .8s .55s both;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.free{margin:16px 0 0;font:800 clamp(15px,1.9vw,18px) Nunito,sans-serif;color:#fff;letter-spacing:.02em;animation:rise .8s .65s both}
+.kphoto{position:relative;z-index:1;width:100vw;margin:34px calc(50% - 50vw) 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%);animation:rise 1.1s .7s both}
+@media(min-aspect-ratio:16/10){.kphoto img{width:min(100%,calc(86vh*1.774));margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+.kphoto img{width:100%;height:auto;display:block;animation:zoom 14s ease-in-out infinite alternate}
+.names span{position:absolute;transform:translateX(-50%)}.names span:nth-child(1){left:24%}.names span:nth-child(2){left:50%}.names span:nth-child(3){left:79%}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+.names{display:block;height:1.4em;width:100vw;margin:-40px calc(50% - 50vw) 0;position:relative;z-index:2;font:800 clamp(15px,2.2vw,22px) Cinzel,serif;color:var(--gold2);text-shadow:0 2px 10px #000;animation:rise .8s 1.2s both}
+#hero h1{background:linear-gradient(100deg,var(--gold2) 30%,#fff 50%,var(--gold2) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s .25s both,shine 5s 1.2s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.spark{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 3px var(--gold);animation:fall linear infinite;opacity:0}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(60vh)}}
+.dunes{position:absolute;bottom:0;left:0;right:0;height:22%;background:radial-gradient(ellipse at 30% 100%,#2b2250 0 60%,transparent 61%),radial-gradient(ellipse at 80% 110%,#221a42 0 60%,transparent 61%);z-index:0}
+.invite{font:800 clamp(17px,2.1vw,20px) Nunito,sans-serif;color:#ffd977;margin:0 0 12px;animation:rise .8s .45s both}
+.path{list-style:none;padding:0;margin:0 auto 22px;max-width:820px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;animation:rise .8s .5s both;counter-reset:none}
+.path a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;height:100%;padding:14px 10px;border-radius:18px;background:#ffffff10;border:1px solid #ffd97755;color:#fff;text-decoration:none;transition:.2s}
+.path a:hover,.path a:focus-visible{background:#ffd97722;border-color:#ffd977}
+.path i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffd977;color:#1a1440;font:900 17px Nunito,sans-serif;margin-bottom:4px}
+.path span b,.path span small{display:block}.path b{font-size:clamp(15px,1.8vw,18px)}.path small{font-size:13.5px;color:#cfd6ff}
+@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr)}.path a{flex-direction:row;gap:10px;text-align:left;padding:10px 14px}.path i{margin:0;flex:none}.path a small{display:block}.path a span{display:block}}
+.paso{display:inline-block;background:#ffd977;color:#1a1440;font:900 13.5px Nunito,sans-serif;letter-spacing:.04em;border-radius:999px;padding:6px 14px;margin-bottom:12px}
+.next{display:inline-block;margin-top:22px;color:#ffd977;font-weight:800;text-decoration:none;border-bottom:2px solid #ffd97766}
+.tag span{display:inline-block;white-space:pre;animation:glint 4.5s ease-in-out infinite}
+@keyframes glint{0%,10%,100%{color:#ffd977;text-shadow:0 0 18px #f5c84a88;transform:none}5%{color:#fff;text-shadow:0 0 10px #fff,0 0 28px #ffd977;transform:translateY(-2px)}}
+.vacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.where{max-width:640px;margin:14px auto 0;background:#ffffff0d;border:1px solid #ffd97744;border-radius:16px;padding:12px 16px;font-size:15.5px}
+</style>
+<section id="hero">
+  <div id="sky"></div>
+  <div class="star"><div class="ray"></div><svg viewBox="0 0 100 100"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe39a"/><stop offset="1" stop-color="#f4c24f" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#sg)" opacity=".55"/><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44Z" fill="#fff8dc"/><path d="M50 22 L53 47 L78 50 L53 53 L50 78 L47 53 L22 50 L47 47Z" fill="#fff" transform="rotate(45 50 50)" opacity=".8"/></svg></div>
+  <div class="hin">
+    <div class="logo"><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66"></div>
+    <h1>Buzón Real<br>de los Reyes Magos</h1>
+    <p class="tag" id="tagline">No dejes de creer</p>
+    <p class="lead">Escribe la carta de tu hijo. La estrella la lleva hasta el observatorio de Oriente, y Melchor, Gaspar y Baltasar os responderán con su nombre.</p>
+    <p class="invite">Sé parte de la ilusión de tus hijos. Así de fácil y gratis:</p>
+    <ol class="path"><li><a href="#carta"><i>1</i><span><b>Escribe su carta</b><small>Aquí empieza la magia</small></span></a></li><li><a href="#carta"><i>2</i><span><b>Recibe sus saludos</b><small>Los Reyes responden con su nombre</small></span></a></li><li><a href="#carta"><i>3</i><span><b>Compártelo</b><small>Por WhatsApp o por correo</small></span></a></li></ol>
+    <div class="cta"><a class="btn" href="#carta">✉ Empezar: escribir la carta</a></div>
+    <p class="free">✦ Totalmente gratuito ✦</p>
+    <div class="kphoto"><img src="reyes.webp?v=3" srcset="reyes-960.webp 960w, reyes.webp?v=3 1788w" sizes="100vw" alt="Melchor, Gaspar y Baltasar bajo la estrella" width="1788" height="1008" loading="lazy" decoding="async"></div>
+    <div class="names"><span>Gaspar</span><span>Melchor</span><span>Baltasar</span></div>
+  </div>
+</section>
+
+<style>
+#carta{background:linear-gradient(180deg,var(--deep),#0d1740);padding:80px 0;position:relative;overflow:hidden}
+#carta>.wrap{position:relative;z-index:2}
+#carta .spark{z-index:0}
+.shoot{position:absolute;z-index:1;top:6%;left:-12%;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff8d6,#ffd977);border-radius:2px;filter:drop-shadow(0 0 6px #ffd977);transform:rotate(14deg);animation:shoot 9s ease-in 2s infinite;opacity:0}
+.shoot::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px #ffd977}
+@keyframes shoot{0%{left:-12%;top:4%;opacity:0}4%{opacity:1}22%{left:105%;top:34%;opacity:1}24%,100%{left:105%;top:34%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}}
+.cg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:760px;margin:0 auto;text-align:center}.cg form{text-align:left}.cg ul.why{display:inline-block;text-align:left;max-width:600px}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+#carta h2{font-size:clamp(28px,3.2vw,40px)}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px #0008}
+label{display:block;font-weight:800;margin:18px 0 6px}
+label span{font-weight:600;color:var(--mute);font-size:14px}
+input,select,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:#0a1230;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:600;margin-top:16px;background:#ffffff08;border-radius:14px;padding:12px 14px}
+.chk input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:var(--gold)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.priv{font-size:13.5px;color:var(--mute);margin-top:14px;line-height:1.5}
+.why li{margin:10px 0}
+.via{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.via legend{font-weight:800;margin-bottom:8px;padding:0}
+@media(max-width:520px){.via{grid-template-columns:minmax(0,1fr)}}
+.via label{margin:0;font-weight:800;cursor:pointer;display:flex}
+.via label>span{flex:1}
+.via input{position:absolute;opacity:0;width:1px;height:1px}
+.via span{display:block;text-align:center;border:2px solid var(--line);border-radius:16px;padding:12px 8px;background:#0a1230;transition:.2s}
+.via b{display:block;font-size:34px;line-height:1.2}
+.via small{display:block;font-weight:600;color:var(--mute);font-size:13px;margin-top:2px}
+.via input:checked+span{border-color:var(--gold);background:#2a2350;box-shadow:0 0 0 3px #f4c24f44}
+.via input:focus-visible+span{outline:3px solid var(--warm);outline-offset:2px}
+.get{margin-top:16px;border:1.5px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:15px}
+.get b{color:var(--gold2)}.get ol{margin:6px 0 0;padding-left:20px}
+.relbug{position:absolute;top:12px;right:12px;z-index:6;background:#fffffff0;border-radius:999px;padding:5px 12px;pointer-events:none;box-shadow:0 4px 14px #0005}.relbug img{height:16px;width:auto;display:block}@media(max-width:600px){.relbug{top:8px;right:8px;padding:4px 9px}.relbug img{height:12px}}
+.relsec{display:block;width:max-content;margin:26px auto 0;background:#fff;border-radius:999px;padding:7px 16px;opacity:.92}.relsec img{height:20px;width:auto;display:block}
+.hint{color:#ffd977;font-weight:800;font-size:15.5px;margin:12px 0 0}
+.callbtns button:disabled{pointer-events:none;opacity:.5;filter:saturate(.6)}
+@keyframes nudge{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
+.chk.news{border:1.5px solid #ffd977aa;background:#ffd97714}
+.err{color:#ffb4a0;font-weight:800;margin-top:12px;min-height:1em}
+</style>
+<section id="carta">
+ <div class="wrap cg">
+  <div>
+    <span class="paso">Paso 1 · Aquí empieza la magia</span>
+    <h2>Querido Melchor, Gaspar y Baltasar…</h2>
+    <div class="rel-under"><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66"></div>
+    <p>Escríbela junto a tu hijo. Solo hace falta su <b>nombre de cariño</b>, sin apellidos ni fotos.</p>
+  </div>
+  <form id="f" novalidate>
+    <label for="nick">Nombre de cariño del niño o niña</label>
+    <input id="nick" maxlength="18" placeholder="Ej. Santi" autocomplete="off">
+    <div class="row2">
+      <div><label for="gusto">Lo que más le gusta <span>(opcional)</span></label>
+      <input id="gusto" maxlength="40" placeholder="Ej. el fútbol, dibujar…"></div>
+      <div><label for="lang">Idioma de los Reyes</label>
+      <select id="lang"><option value="es">Español</option><option value="en">English</option></select></div>
+    </div>
+    <label for="logro">Este año estamos orgullosos porque… <span>(opcional)</span></label>
+    <select id="logro">
+      <option value="">— Elegir —</option>
+      <option value="valiente">Fue muy valiente ante algo difícil</option>
+      <option value="aprendio">Aprendió algo nuevo (leer, nadar, andar en bici…)</option>
+      <option value="casa">Ayudó mucho en casa</option>
+      <option value="hermano">Fue buen hermano o buen amigo</option>
+      <option value="escuela">Se esforzó mucho en la escuela</option>
+      <option value="premio">Ganó un premio, medalla o competencia</option>
+    </select>
+    <div id="premioBox" hidden><label for="premio">¿En qué? <span>(opcional: fútbol, matemáticas, música…)</span></label>
+    <input id="premio" maxlength="40" placeholder="Ej. el torneo de fútbol"></div>
+    <fieldset class="via"><legend>¿Cómo quieres que llegue la carta?</legend>
+      <label><input type="radio" name="via" id="via-globo" value="globo" checked><span><b>🎈</b>En globo<small>Se suelta al cielo y la estrella la guía</small></span></label>
+      <label><input type="radio" name="via" id="via-zapato" value="zapato"><span><b>👞</b>En el zapato<small>Se deja junto a la ventana la noche del 5</small></span></label>
+      <label><input type="radio" name="via" id="via-buzon" value="buzon"><span><b>📮</b>Buzón real<small>Se deposita en el buzón de los Reyes</small></span></label>
+    </fieldset>
+    <label for="deseos">La carta: ¿qué les pide a los Reyes?</label>
+    <textarea id="deseos" maxlength="500" placeholder="Queridos Reyes Magos, este año me porté bien y quiero…"></textarea>
+    <div class="chk"><input type="checkbox" id="ok"><label for="ok" style="margin:0">Soy mamá, papá o tutor y autorizo usar su nombre de cariño solo para la respuesta de los Reyes.</label></div>
+    <p class="priv">Este es un juego: no guardamos nada de lo que escribes aquí. La carta se queda en tu teléfono o tu computadora.</p>
+    <div class="err" id="err"></div>
+    <button type="submit" style="width:100%;margin-top:6px">⭐ Enviar la carta a los Reyes</button>
+    
+  </form>
+ </div>
+</section>
+
+<style>
+#viaje{display:none;position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 15%,#1b2a6b,#030616 70%);overflow:hidden}
+#viaje.on{display:block}
+#viaje .vstar{position:absolute;top:6%;left:50%;width:70px;margin-left:-35px;filter:drop-shadow(0 0 24px var(--gold));animation:pulse 1.5s infinite}
+#viaje p{position:absolute;left:0;right:0;bottom:9%;font:800 clamp(18px,3vw,26px) Cinzel,serif;color:var(--gold2);text-align:center;padding:0 20px;margin:0}
+.nm{font:900 15px Nunito,sans-serif;fill:#fff}
+/* globo */
+.g-wrap{position:absolute;left:50%;bottom:-260px;width:150px;margin-left:-75px;animation:gUp 3.6s cubic-bezier(.4,0,.6,1) forwards}
+.g-wrap svg{width:100%;animation:sway 1.2s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes gUp{0%{transform:translate(0,0) scale(1)}60%{transform:translate(-40px,-62vh) scale(.8)}100%{transform:translate(0,-92vh) scale(.15);opacity:0}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* zapato */
+.z-win{position:absolute;left:50%;bottom:16%;width:min(420px,86vw);transform:translateX(-50%)}
+.z-beam{position:absolute;left:50%;top:9%;width:120px;height:0;margin-left:-60px;background:linear-gradient(#ffe39acc,#ffe39a22);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:beam 1.2s .3s ease-out forwards}
+@keyframes beam{to{height:62%}}
+.z-let{position:absolute;left:50%;bottom:30%;width:96px;margin-left:-48px;animation:zUp 2.4s 1.3s ease-in forwards}
+@keyframes zUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-70vh) rotate(-12deg) scale(.15);opacity:0}}
+/* buzón */
+.b-box{position:absolute;right:12%;bottom:14%;width:150px}
+.b-let{position:absolute;left:-140px;top:60%;width:110px}
+@keyframes bFly{0%{offset-distance:0%;transform:rotate(0)}100%{offset-distance:100%;transform:rotate(25deg) scale(.6)}}
+.b-let.alt{animation:bFly2 2.6s ease-in-out forwards}
+@keyframes bFly2{0%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(55vw,-35vh) rotate(15deg)}100%{transform:translate(calc(88vw - 160px),8vh) rotate(25deg) scale(.6)}}
+.b-flag{transform-origin:20% 90%;animation:flag .4s 2.4s forwards}
+@keyframes flag{to{transform:rotate(-80deg)}}
+.spark2{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px 4px var(--gold);animation:fall 3s linear infinite;opacity:0}
+</style>
+<div id="viaje"><div id="vstage"></div><p id="vtxt"></p></div>
+
+<style>
+#obs{display:none;background:radial-gradient(ellipse at 50% 0%,#1b2a6b,#070c22 70%);padding:60px 0 40px}
+#obs.on{display:block}
+#obs h2{text-align:center;font-size:clamp(28px,4vw,44px)}
+.room{position:relative;max-width:1100px;margin:20px auto 0;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#0b1440 0%,#141e52 55%,#2a1f45 100%);box-shadow:0 30px 80px #000c,inset 0 0 0 2px #ffffff14}
+.dome{position:absolute;inset:-40% -10% 45%;border-radius:50%;background:repeating-conic-gradient(from 0deg at 50% 100%,#ffffff07 0 6deg,transparent 6deg 12deg);border-bottom:3px solid #f4c24f33}
+.slit{position:absolute;left:46%;width:8%;top:0;height:30%;background:linear-gradient(#0a0f30,#1d2a70);box-shadow:inset 0 0 20px #000}
+.slit b{position:absolute;left:50%;top:30%;width:14px;height:14px;transform:translateX(-50%);background:#fff;border-radius:50%;box-shadow:0 0 18px 6px var(--gold)}
+.big{position:absolute;left:28%;right:28%;top:8%;height:32%;border-radius:14px;background:#020a1e;border:3px solid #3b4a9a;box-shadow:0 0 40px #4f7bff55,inset 0 0 30px #1b4fff33;display:grid;place-items:center;text-align:center;overflow:hidden}
+.big small{display:block;font:700 clamp(9px,1.3vw,14px) Nunito,sans-serif;color:#9fb3ff;letter-spacing:.02em}
+.big strong{display:block;font:800 clamp(26px,6vw,68px) Cinzel,serif;color:var(--gold2);text-shadow:0 0 24px var(--gold);animation:rise 1s both}
+.side{position:absolute;top:7%;width:20%;height:31%;border-radius:12px;background:#020a1e;border:2px solid #2f3c85;overflow:hidden;padding:6px}
+.side.l{left:5%}.side.r{right:5%}
+.side h4{margin:0 0 4px;font:800 clamp(8px,1.1vw,12px) Nunito,sans-serif;color:#9fb3ff}
+.feed{font:700 clamp(8px,1.15vw,13px) Nunito,sans-serif;color:#dfe6ff;line-height:1.7}
+.feed div{animation:rise .5s both}
+.count{font:800 clamp(18px,3.4vw,40px) Cinzel,serif;color:var(--gold2)}
+.rain{position:absolute;inset:0;pointer-events:none}
+.rain span{position:absolute;top:-10%;font-size:clamp(10px,1.6vw,20px);animation:drop linear infinite;opacity:.8}
+@keyframes drop{to{transform:translateY(130%) rotate(30deg)}}
+.desk{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#3a2a1c,#21170f);border-top:4px solid #8a6a3a}
+.mic{position:absolute;z-index:2;bottom:11%;left:43.4%;transform:translateX(-50%);width:clamp(40px,5vw,62px);display:grid;justify-items:center}
+.mic .head{width:60%;aspect-ratio:1/1.4;border-radius:40% 40% 30% 30%;background:repeating-linear-gradient(0deg,#9aa3b8 0 2px,#5f6880 2px 4px);border:2px solid #c9d0e0}
+.mic .flag{margin-top:-4px;background:#fff;color:#1f4e79;font:900 clamp(10px,1.4vw,16px) Nunito,sans-serif;padding:2px 8px;border-radius:6px;box-shadow:0 2px 8px #0008}
+.mic .stem{width:6%;height:clamp(14px,2vw,26px);background:#888}
+.trio{position:absolute;left:50%;bottom:19%;width:46%;transform:translateX(-50%)}
+.trio>img{width:100%;display:block;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.rk{position:absolute;top:0;bottom:0;width:30%;transform:translateX(-50%);pointer-events:none}
+.rk::before{content:"";position:absolute;inset:-10% 0 20%;background:radial-gradient(ellipse at 50% 35%,#ffe39a55,transparent 65%);opacity:0;transition:opacity .3s;z-index:-1}
+.rk.talk::before{opacity:1}
+.rk i{position:absolute;left:0;right:0;bottom:-4%;text-align:center;font:800 clamp(9px,1.3vw,14px) Cinzel,serif;color:var(--gold2);font-style:normal;text-shadow:0 2px 6px #000}
+#r1{left:50%}#r2{left:21%}#r3{left:80%}
+
+@keyframes talk{to{transform:translateY(-4px)}}
+.sub{position:absolute;left:5%;right:5%;bottom:3%;text-align:center;font:800 clamp(12px,1.9vw,20px) Nunito,sans-serif;color:#fff;text-shadow:0 2px 6px #000;min-height:2.4em}
+.sub b{color:var(--gold2)}
+.ctl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+</style>
+<section id="obs">
+ <div class="wrap">
+  <h2>Observatorio Real de Oriente</h2>
+  <p class="small" style="text-align:center;margin:0">Aquí llegan las cartas de los niños.</p>
+  <div class="room" id="room">
+    <div class="dome"></div><div class="slit"><b></b></div>
+    <div class="rain" id="rain"></div>
+    <div class="side l"><h4>Llegando desde</h4><div class="feed" id="feedA"></div></div>
+    <div class="big"><div><small>CARTA RECIBIDA · BUZÓN RELIGIÓN EN LIBERTAD</small><strong id="bigName">Santi</strong><small id="bigSub">Verificada por los tres Reyes ✓</small></div></div>
+    <div class="side r"><h4>Últimas cartas</h4><div class="feed" id="feedB"></div></div>
+    <div class="desk"></div>
+    <div class="mic"><div class="head"></div><div class="flag">ReL</div><div class="stem"></div></div>
+    <div class="trio"><div class="rk" id="r1"><i>Melchor</i></div><div class="rk" id="r2"><i>Gaspar</i></div><div class="rk" id="r3"><i>Baltasar</i></div><img id="trioImg" alt="Melchor, Gaspar y Baltasar"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <p class="small" style="text-align:center">Escena de fantasía: los nombres y las ciudades de las pantallas son inventados.</p>
+ </div>
+</section>
+
+<style>
+#video{display:none}#video.on{display:block}
+#video{background:linear-gradient(180deg,#0d1740,#141029);padding:70px 0;text-align:center}
+#video h2{font-size:clamp(28px,4vw,44px)}
+.vp{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;margin:18px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px #000c;background:#000}
+.vp video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .9s}
+.vp video.fade{opacity:0}
+#vend{transition:opacity 1.2s}
+.vp .lay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s}
+.vp .lay.on{opacity:1;pointer-events:auto}
+#vin{background:radial-gradient(ellipse at 50% 35%,#1d2b6e 0%,#0a1230 60%,#05081a 100%)}
+#vin .st{width:46px;height:46px;background:radial-gradient(circle,#fff 0 12%,#ffe9a8 22%,#f5c84a55 45%,transparent 70%);border-radius:50%;margin-bottom:6px;animation:vtw 1.2s ease-in-out infinite alternate}
+@keyframes vtw{from{transform:scale(.8)}to{transform:scale(1.25)}}
+#vin small{font-size:clamp(14px,2vw,20px);letter-spacing:.3em;text-transform:uppercase;color:#cfd6ff}
+#vin b{font-family:'Cinzel',Georgia,serif;font-size:clamp(40px,8vw,84px);color:#ffd977;text-shadow:0 0 24px #f5c84a99;clip-path:inset(0 100% 0 0);line-height:1.15}
+#vin.on b{animation:vwr 1.6s .3s ease-out forwards}
+@keyframes vwr{to{clip-path:inset(0 0 0 0)}}
+#vlow{position:absolute;left:4%;bottom:7%;padding:10px 20px;border-radius:14px;background:#0a1230cc;border:1px solid #f5c84a88;color:#ffd977;font-family:'Cinzel',Georgia,serif;font-size:clamp(18px,3vw,30px);opacity:0;transform:translateY(12px);transition:all .5s}
+#vlow.on{opacity:1;transform:none}
+#vend{background:#05081add;gap:14px}
+#vend b{font-family:'Cinzel',Georgia,serif;font-size:clamp(26px,5vw,52px);color:#ffd977;padding:0 20px}
+#vend img{height:38px}
+#vgo{background:#05081a99}
+#vgo button{font-size:clamp(16px,2.2vw,22px)}
+.vform{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.vform input{max-width:260px}
+</style>
+<section id="video">
+ <div class="wrap">
+    <h2>El saludo de los Reyes</h2>
+  <p style="max-width:640px;margin:0 auto">Melchor, Gaspar y Baltasar ya leyeron la carta.</p>
+  <div class="vp">
+   <video id="vclip" playsinline preload="auto" poster="saludo-poster.jpg"></video>
+   <div class="lay" id="vin"><div class="st"></div><small>Mensaje de los Reyes para</small><b id="vinName"></b></div>
+   <div id="vlow"></div>
+   <div class="lay" id="vend"><b id="vendTxt"></b><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66"><button class="ghost" id="vre">Volver a ver</button></div>
+   <div class="lay on" id="vgo"><button id="vplay">▶ Ver el saludo</button></div>
+  </div>
+  <p class="small" style="margin-top:12px">Vídeo creado con inteligencia artificial.</p>
+ </div>
+</section>
+
+<style>
+#respuesta{display:none;padding:70px 0;background:linear-gradient(180deg,#070c22,#141029)}
+#respuesta.on{display:block}
+.letter{max-width:680px;margin:0 auto;background:linear-gradient(180deg,#fff9ea,#f6e7c1);color:#3a2610;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 30px 80px #000c,inset 0 0 0 6px #e8cf8f;animation:rise .9s both;position:relative}
+.letter h3{font-size:clamp(26px,4vw,38px);color:#7a4a00;text-align:center}
+.letter p{font-size:18px;margin:0 0 14px}
+.letter .sig{display:flex;justify-content:space-around;gap:10px;margin-top:22px;font:800 20px Cinzel,serif;color:#7a4a00;text-align:center;flex-wrap:wrap}
+.letter .seal{position:absolute;top:-26px;right:26px;width:64px;height:64px;border-radius:50%;background:radial-gradient(#d94a2b,#8e1f10);display:grid;place-items:center;color:#ffd9a0;font:900 15px Cinzel,serif;box-shadow:0 6px 16px #0007}
+.letter .from{margin-top:20px;text-align:center}
+.letter .from img{height:auto;width:min(230px,70%)}
+.sent{max-width:680px;margin:22px auto 0;text-align:center;background:#ffffff10;border:1px solid #ffffff25;border-radius:14px;padding:14px 18px;color:#e9ecff}
+.sent b{color:var(--gold2)}
+.fin2{text-align:center;max-width:760px;margin:36px auto 0}.fin2 h3{font-size:clamp(24px,3.4vw,34px)}.fin2 .small{margin-top:16px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+</style>
+<section id="respuesta">
+ <div class="wrap">
+  <div class="letter" id="letter"></div>
+  <div class="fin2" id="fin"><h3>¡Ya está aquí la respuesta!</h3><p>¿Qué quieres hacer ahora?</p>
+   <div class="acts"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn" id="correo" href="#">Recibir por correo</a><a class="btn ghost" id="vdl" href="#" download>⬇ Descargar el vídeo</a><button class="ghost" id="copy">Copiar la respuesta</button><button class="ghost" id="again">Escribir otra carta</button></div>
+   <p class="small" id="copied" aria-live="polite">El correo se abre en tu propia aplicación, ya escrito: solo pon tu dirección y envíalo.</p></div>
+ </div>
+</section>
+
+<style>
+#magos{background:linear-gradient(180deg,#141029,#0a1230);padding:80px 0}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 6px}
+@media(max-width:760px){.gifts{grid-template-columns:minmax(0,1fr)}}
+.gifts div{background:#ffd97714;border:1px solid #ffd97755;border-radius:16px;padding:16px 18px;color:#e9ecff}
+.gifts b{display:block;font:700 20px Cinzel,serif;color:#ffd977;margin:2px 0 4px}
+.gifts span{color:#ffd977}
+#magos h2{font-size:clamp(30px,4.5vw,46px);text-align:center}
+#magos .intro{max-width:760px;margin:0 auto 30px;text-align:center;color:#dfe4ff}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.mg{grid-template-columns:minmax(0,1fr)}}
+.mg{align-items:start}
+.mg button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0;overflow:hidden;box-shadow:none;font:inherit;cursor:pointer;min-height:0}
+.mg button img{width:100%;aspect-ratio:4/3;object-fit:cover;background:radial-gradient(ellipse at 50% 30%,#2a3a8a,#0a1230 70%);object-position:50% 16%;display:block}
+.mg .t{padding:16px 18px}
+.mg .t strong{font:800 24px Cinzel,serif;color:var(--gold2);display:block}
+.mg .t em{font-style:normal;color:var(--mute);font-size:15px}
+.mg .more{display:none;margin-top:10px;font-size:15.5px}
+.mg button[aria-expanded=true] .more{display:block}
+.mg .hint{display:block;margin-top:8px;color:var(--gold);font-weight:800;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div{border-top:3px solid var(--gold);padding-top:12px;font-size:15.5px;color:#dfe4ff}
+.facts b{display:block;color:var(--gold2);font:800 19px Cinzel,serif;margin-bottom:4px}
+</style>
+<section id="magos">
+ <div class="wrap">
+  <h2>¿Quiénes eran los Reyes Magos?</h2>
+  <p class="intro">El Evangelio de san Mateo los llama <b>magos venidos de Oriente</b>: sabios que estudiaban el cielo. Vieron salir una estrella, la siguieron hasta Belén y, al encontrar al Niño con María, su madre, se postraron y lo adoraron (Mt 2,1-12). La tradición popular los llama <b>Reyes Magos</b>. Toca a cada uno para conocerlo.</p>
+  <div class="mg" id="mg"></div>
+  <div class="gifts"><div><span>✦</span><b>Oro</b>Se ofrece a un rey: Jesús es el Rey de reyes.</div><div><span>✦</span><b>Incienso</b>Se quema para adorar a Dios: Jesús es Dios.</div><div><span>✦</span><b>Mirra</b>Se usaba para ungir a los difuntos: Jesús es verdadero hombre y dará su vida por nosotros.</div></div>
+  <div class="facts">
+    <div><b>¿Por qué tres?</b>La Biblia no dice cuántos eran. Se piensa en tres por sus tres regalos: oro, incienso y mirra.</div>
+    <div><b>¿Por qué esos nombres?</b>Los nombres de Melchor, Gaspar y Baltasar no están en la Biblia: vienen de la tradición de los primeros siglos cristianos.</div>
+    <div><b>La Epifanía</b>El 6 de enero la Iglesia celebra que Jesús se manifiesta a todos los pueblos. Los Magos representan a las naciones que buscan a Dios.</div>
+  </div>
+  <p class="small" style="text-align:center;margin-top:24px">Según la tradición, sus reliquias se veneran en la catedral de Colonia, en Alemania.</p>
+ </div>
+</section>
+
+<style>
+#music{position:fixed;left:14px;bottom:14px;z-index:60;padding:10px 18px;min-height:44px;font-size:15px}
+#music:not(.off){background:#0a1230ee;color:#ffd977;box-shadow:inset 0 0 0 1.5px #ffd977aa}
+@media(max-width:600px){#music{left:10px;bottom:10px;padding:6px 12px;min-height:36px;font-size:13px;background:#0a1230ee!important}.letter{margin-top:14px}.letter .seal{top:-34px;right:16px;width:54px;height:54px}.letter h3{padding-top:10px}}
+#music.off{background:#ffffff22;color:#fff;box-shadow:none}
+
+@media(min-width:700px) and (max-height:900px){.hin{padding-top:92px}.logo{margin-bottom:10px}#hero h1{font-size:clamp(36px,5.4vw,58px)}.tag{margin:-4px 0 6px}#hero p.lead{margin-bottom:14px;font-size:18px}.invite{margin-bottom:8px}.path{margin-bottom:16px}.path a{padding:10px 8px}.path i{width:28px;height:28px;font-size:15px;margin-bottom:2px}}
+</style>
+<button id="music" class="off" aria-pressed="false">♪ Poner música</button>
+<style>
+footer{background:#0a0816;color:var(--mute);text-align:center;padding:30px 20px 84px;font-size:14px}
+footer b{color:var(--gold2)}footer img{height:auto;width:210px;background:#fff;border-radius:999px;padding:8px 18px}footer p{margin:12px 0}
+</style>
+<style>
+#ayuda{background:#f7f2e6;color:#1c1a2e;padding:70px 0}
+#ayuda h2{color:#1c1a2e;font-size:clamp(26px,3.6vw,40px)}
+#ayuda details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 6px 20px #0001}
+#ayuda summary{font-weight:800;cursor:pointer}
+</style>
+<section id="ayuda">
+ <div class="wrap">
+  <h2>Preguntas de los papás</h2>
+  <details><summary>¿Cuesta algo?</summary><p>No. El Buzón de los Reyes Magos es totalmente gratuito.</p></details>
+  <details><summary>¿Qué pasa con lo que escribimos?</summary><p>No lo guardamos. La carta y el nombre de tu hijo solo se usan en tu pantalla para armar la respuesta. Si la envías por WhatsApp o por correo, sale desde tu propia aplicación.</p></details>
+  <details><summary>¿Los Reyes del vídeo son reales?</summary><p>Son unos Reyes Magos creados con inteligencia artificial, para que los niños vivan la ilusión.</p></details>
+  <details><summary>¿Cómo quito la música?</summary><p>Con el botón de la esquina inferior izquierda.</p></details>
+ </div>
+</section>
+
+<footer><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66" loading="lazy"><p>El Buzón de los Reyes Magos es un juego en familia de <b>Religión en Libertad</b>. No guarda datos.</p>
+<nav><a href="https://religionenlibertad.info/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://religionenlibertad.info/politica-de-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></nav><p>© Fundación Nueva Evangelización para el siglo XXI</p></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// cielo
+const sky=$('sky');let s='';for(let i=0;i<140;i++){const z=Math.random()*2+1;s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*75}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`}sky.innerHTML=s;
+
+let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp);
+{let s2='<span class="shoot"></span>';for(let i=0;i<22;i++)s2+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*7).toFixed(1)}s"></span>`;$('carta').insertAdjacentHTML('afterbegin','<div class="trio3" aria-hidden="true"><i></i><i></i><i></i><b>¡Mira, ahí van los Reyes Magos!</b></div>'+s2)}
+
+{const L=document.querySelector('.logo img').src,mk=(c)=>`<div class="${c}" aria-hidden="true"><img src="${L}" alt=""></div>`;
+document.querySelectorAll('.vp').forEach(e=>e.insertAdjacentHTML('beforeend',mk('relbug')));
+['#magos .gifts','#carta form'].forEach(q=>{const e=document.querySelector(q);if(e)e.insertAdjacentHTML('afterend',mk('relsec'))});}
+{const t=document.getElementById('tagline');t.innerHTML='<span class="sr">'+t.textContent+'</span>'+[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${(i*.09).toFixed(2)}s">${c}</span>`).join('')}
+// música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), recreada con Web Audio
+let AC=null,master=null,mOn=false,mTimer=null,step=0;
+const N2F=n=>440*2**((n-69)/12);
+const ost=[70,null,69,70,67,null]; // si bemol, la, si bemol, sol
+const bass=[43,41,39,38];
+function tone(f,t,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function tick(){const t=AC.currentTime+.05,i=step%6,bar=Math.floor(step/6),n=ost[i];
+ if(n){tone(N2F(n),t,.9,'sine',.07);tone(N2F(n+12),t,.4,'triangle',.012);if(bar%16>=8)tone(N2F(n+12),t,.7,'sine',.035)}
+ if(i===0){const b=bass[bar%4];tone(N2F(b),t,2.2,'triangle',.06);tone(N2F(b+12),t,2.2,'sine',.025)}
+ step++}
+let unl=null;function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!unl){unl=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');unl.loop=true;unl.volume=.01}unl.play().catch(()=>{})}catch(e){}}
+function musicOn(){unlock();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!master){master=AC.createGain();master.gain.value=1.5;master.connect(AC.destination)}AC.resume();if(!mTimer)mTimer=setInterval(tick,210);mOn=true;$('music').classList.remove('off');$('music').setAttribute('aria-pressed','true');$('music').textContent='🔇 Quitar música'}catch(e){}}
+function musicOff(){clearInterval(mTimer);mTimer=null;mOn=false;$('music').classList.add('off');$('music').setAttribute('aria-pressed','false');$('music').textContent='♪ Poner música'}
+function duck(v){if(master&&AC)master.gain.setTargetAtTime(v,AC.currentTime,.2)}
+window.duck=duck;
+$('music').addEventListener('click',()=>mOn?musicOff():musicOn());
+$('trioImg').src=document.querySelector('.kphoto img').src;
+// datos de muestra para las pantallas
+const C=['Ciudad de México','Madrid','Guadalajara','Los Ángeles','Bogotá','Sevilla','Querétaro','Lima','Chicago','Buenos Aires','Puebla','Valencia'];
+const N=['Sofi','Mateo','Lupita','Dani','Vale','Emi','Pau','Leo','Regi','Toño','Cami','Nico'];
+let ti;
+function feeds(){
+ const a=$('feedA'),b=$('feedB');
+ a.insertAdjacentHTML('afterbegin',`<div>✉ ${C[Math.floor(Math.random()*C.length)]}</div>`);
+ let nn;do{nn=N[Math.floor(Math.random()*N.length)]}while(b.firstChild&&b.firstChild.textContent.includes(nn));b.insertAdjacentHTML('afterbegin',`<div>⭐ ${nn}</div>`);
+ [a,b].forEach(x=>{while(x.children.length>5)x.lastChild.remove()})}
+let r='';for(let i=0;i<16;i++)r+=`<span style="left:${Math.random()*100}%;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s">✉️</span>`;$('rain').innerHTML=r;
+
+// textos aprobados
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOG={es:{valiente:'Sabemos que este año fuiste muy valiente ante algo difícil. Estamos muy orgullosos de ti.',aprendio:'Nos contaron que este año aprendiste algo nuevo. ¡Qué gran esfuerzo!',casa:'Nos contaron que ayudaste mucho en casa. Eso llena de alegría al Niño Jesús.',hermano:'Nos contaron que fuiste un gran hermano y un gran amigo. Así se ama de verdad.',escuela:'Nos contaron que te esforzaste mucho en la escuela. ¡Sigue así!',premio:'Nos contaron que este año ganaste un premio{p}. ¡Esa medalla también brilla aquí en Oriente!'},
+ en:{valiente:'We know you were very brave this year, facing something hard. We are so proud of you.',aprendio:'We heard you learned something new this year. What a great effort!',casa:'We heard you helped a lot at home. That brings joy to Baby Jesus.',hermano:'We heard you were a wonderful brother or sister and friend. That is true love.',escuela:'We heard you worked hard at school. Keep it up!',premio:'We heard you won a prize this year{p}. That medal shines all the way here in the East!'}};
+function lines(d){const es=d.lang!=='en',nm=d.nick;
+ const L=[];
+ const VIA={globo:['Tu globo llegó volando con tu carta hasta nuestro observatorio en Oriente','Your balloon flew your letter all the way to our observatory in the East'],zapato:['La estrella recogió tu carta de tu zapatito y la trajo a nuestro observatorio en Oriente','The star picked up your letter from your little shoe and brought it to our observatory in the East'],buzon:['Los pajes reales trajeron tu carta a nuestro observatorio en Oriente','The royal pages brought your letter to our observatory in the East']}[d.via||'globo'];
+ L.push(['Melchor',es?`¡Hola, ${nm}! Soy Melchor. ${VIA[0]}, gracias a Religión en Libertad.`:`Hello, ${nm}! I am Melchior. ${VIA[1]}, thanks to Religión en Libertad.`]);
+ let g=d.gusto?(es?`Soy Gaspar. Ya vimos que te encanta ${d.gusto}. ¡A nosotros también nos gusta jugar!`:`I am Caspar. We saw that you love ${d.gusto}. We love to play too!`):(es?'Soy Gaspar. Leímos tu carta con mucho cariño.':'I am Caspar. We read your letter with great love.');
+ if(d.logro)g+=' '+LOG[es?'es':'en'][d.logro].replace('{p}',d.premio?(es?' en '+d.premio:' in '+d.premio):'');
+ L.push(['Gaspar',g]);
+ let b=es?`Soy Baltasar. Pórtate bien, ayuda en casa y no olvides ir con tu familia a adorar al Niño Jesús, como nosotros. ¡El 6 de enero nos vemos, ${nm}!`:`I am Balthazar. Be good, help at home, and go with your family to adore Baby Jesus, just like we did. See you on January 6, ${nm}!`;
+ L.push(['Baltasar',b]);return L}
+
+let D=null;
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const nick=$('nick').value.trim(),err=$('err');
+ if(!nick){err.textContent='Escribe el nombre de cariño.';$('nick').focus();return}
+ if(!$('deseos').value.trim()){err.textContent='Escribe qué le pide a los Reyes.';$('deseos').focus();return}
+ if(!$('ok').checked){err.textContent='Falta la autorización de mamá, papá o tutor.';return}
+ err.textContent='';
+ D={nick,via:(document.querySelector('input[name=via]:checked')||{}).value||'globo',gusto:$('gusto').value.trim(),premio:$('logro').value==='premio'?$('premio').value.trim():'',logro:$('logro').value,lang:$('lang').value};
+ if(!mOn)musicOn();
+ buildTrip(D);
+ $('viaje').classList.add('on');
+ setTimeout(()=>{$('viaje').classList.remove('on');show()},4200)});
+
+function show(){const es=D.lang!=='en';setV(D.nick);
+ $('bigName').textContent=D.nick;$('bigSub').textContent=es?'Verificada por los tres Reyes ✓':'Verified by the three Kings ✓';
+ $('bigName').style.animation='none';void $('bigName').offsetWidth;$('bigName').style.animation='';
+ $('obs').classList.add('on');$('respuesta').classList.add('on');$('video').classList.add('on');
+ clearInterval(ti);feeds();ti=setInterval(feeds,1400);
+ const L=lines(D);
+ $('sub').innerHTML=`<b>${L[0][0]}:</b> ${esc(L[0][1])}`;
+ $('letter').innerHTML=`<div class="seal">RM</div><h3>${es?'Para '+esc(D.nick)+', con cariño':'To '+esc(D.nick)+', with love'}</h3>`+L.map(l=>`<p>${esc(l[1])}</p>`).join('')+`<div class="sig"><span>Melchor</span><span>Gaspar</span><span>Baltasar</span></div><div class="from"><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66"></div>`;
+ const txt=`${es?'¡Los Reyes Magos le respondieron a':'The Three Kings answered'} ${D.nick}!\n\n`+L.map(l=>l[1]).join('\n\n');
+ const link=location.href.split('#')[0]+'#nino='+encodeURIComponent(D.nick),full=txt+(es?'\n\nMira el saludo de los Reyes: ':'\n\nWatch their greeting: ')+link;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(full);
+ $('correo').href='mailto:?subject='+encodeURIComponent(es?'La respuesta de los Reyes Magos para '+D.nick:'The Three Kings answered '+D.nick)+'&body='+encodeURIComponent(full);
+ $('copy').onclick=()=>{navigator.clipboard?.writeText(txt).then(()=>$('copied').textContent=es?'Mensaje copiado.':'Message copied.').catch(()=>$('copied').textContent='No se pudo copiar aquí.')};
+ document.getElementById('obs').scrollIntoView({behavior:'smooth'})}
+
+$('logro').addEventListener('change',()=>{$('premioBox').hidden=$('logro').value!=='premio'});
+
+const MG=[['Melchor','melchor.jpg?v=3','Le ofreció oro','La tradición lo pinta como el mayor de los tres. El oro es el regalo que se da a un rey: con él reconoció que ese Niño es el Rey de reyes.','50% 50%'],
+ ['Gaspar','gaspar.jpg?v=3','Le ofreció incienso','El incienso se quemaba en el templo para honrar a Dios. Con este regalo, Gaspar reconoció que ese Niño es Dios hecho hombre.','50% 50%'],
+ ['Baltasar','baltasar.jpg?v=3','Le ofreció mirra','La mirra se usaba para ungir a los difuntos. Anunciaba que Jesús, verdadero hombre, daría su vida por nosotros.','50% 50%']];
+$('mg').innerHTML=MG.map(m=>`<button type="button" aria-expanded="false"><img src="${m[1]}" alt="${m[0]}" loading="lazy" style="object-position:${m[4]}"><div class="t"><strong>${m[0]}</strong><em>${m[2]}</em><div class="more">${m[3]}</div><span class="hint">Conocer más ›</span></div></button>`).join('');
+$('mg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.querySelector('.hint').textContent=o?'Conocer más ›':'Cerrar'});
+
+const STAR='<svg class="vstar" viewBox="0 0 100 100"><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44Z" fill="#fff8dc"/></svg>';
+const LETTER=n=>`<svg viewBox="0 0 120 80"><rect x="2" y="2" width="116" height="76" rx="8" fill="#fff6dc" stroke="#e8cf8f" stroke-width="3"/><path d="M4 6 L60 46 L116 6" fill="none" stroke="#e8cf8f" stroke-width="3"/><circle cx="60" cy="46" r="10" fill="#c8361d"/><text x="60" y="72" text-anchor="middle" style="font:900 13px Nunito,sans-serif;fill:#7a4a00">${n}</text></svg>`;
+function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
+ let sp='';for(let i=0;i<18;i++)sp+=`<span class="spark2" style="left:${Math.random()*100}%;top:${Math.random()*40}%;animation-delay:${(Math.random()*3).toFixed(1)}s"></span>`;
+ if(d.via==='zapato'){
+  html+=`<div class="z-beam"></div><svg class="z-win" viewBox="0 0 420 260"><rect x="60" y="0" width="300" height="190" rx="10" fill="#0d1a4a" stroke="#8a6a3a" stroke-width="10"/><line x1="210" y1="0" x2="210" y2="190" stroke="#8a6a3a" stroke-width="8"/><line x1="60" y1="95" x2="360" y2="95" stroke="#8a6a3a" stroke-width="8"/><rect x="20" y="190" width="380" height="22" rx="6" fill="#a07c46"/><path d="M110 250 Q110 205 150 200 L205 200 Q215 200 222 215 L300 228 Q330 234 330 250 Z" fill="#7a3b1c"/><path d="M110 250 L330 250" stroke="#3a1a0a" stroke-width="8"/><text x="220" y="243" text-anchor="middle" class="nm" style="fill:#ffe39a">${n}</text></svg><div class="z-let">${LETTER(n)}</div>`;
+  t='La estrella recoge la carta del zapato de '+d.nick+'…';
+ }else if(d.via==='buzon'){
+  html+=`<svg class="b-box" viewBox="0 0 150 230"><rect x="62" y="120" width="26" height="110" fill="#6b4a2a"/><path d="M10 60 Q10 10 75 10 Q140 10 140 60 L140 130 L10 130 Z" fill="#b22a2a" stroke="#ffd34f" stroke-width="4"/><rect x="35" y="55" width="80" height="10" rx="5" fill="#2a0a0a"/><text x="75" y="105" text-anchor="middle" style="font:800 15px Cinzel,serif;fill:#ffe39a">REYES</text><g class="b-flag"><rect x="138" y="40" width="6" height="50" fill="#ffd34f"/><rect x="138" y="40" width="26" height="16" fill="#ffd34f"/></g></svg><div class="b-let alt">${LETTER(n)}</div>`;
+  t='La carta de '+d.nick+' vuela al buzón de los Reyes…';
+ }else{
+  html+=`<div class="g-wrap"><svg viewBox="0 0 150 300"><defs><radialGradient id="gb" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#c8161d"/></radialGradient></defs><ellipse cx="75" cy="78" rx="62" ry="74" fill="url(#gb)"/><ellipse cx="52" cy="48" rx="14" ry="22" fill="#fff" opacity=".35"/><path d="M68 150 L82 150 L75 160Z" fill="#c8161d"/><text x="75" y="88" text-anchor="middle" class="nm" style="font-size:${n.length>8?16:20}px">${n}</text><path d="M75 160 Q60 200 78 230 Q90 250 75 262" fill="none" stroke="#ffe39a" stroke-width="2"/><g transform="translate(45 255) scale(.5)">${LETTER(n).replace(/^<svg viewBox="0 0 120 80">|<\/svg>$/g,'')}</g></svg></div>`;
+  t='El globo de '+d.nick+' sube hacia la estrella…';
+ }
+ st.innerHTML=html+sp;$('vtxt').textContent=t}
+
+
+// vídeo personalizado de los Reyes
+const CLIPS={chucho:'saludo-reyes.mp4',alex:'saludo-alex.mp4',juan:'saludo-juan.mp4'},GEN='saludo-generico.mp4';
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let vNick='';
+function setV(n){vNick=(n||'').trim().slice(0,20)||'ti';$('vplay').textContent='▶ Ver el saludo para '+vNick;$('vclip').src=CLIPS[norm(vNick)]||GEN;$('vclip').load();$('vdl').href=$('vclip').src;$('vdl').download='Saludo de los Reyes Magos para '+vNick+'.mp4'}
+function playV(){$('vclip').classList.remove('fade');const v=$('vclip'),own=!!CLIPS[norm(vNick)];['vgo','vend'].forEach(i=>$(i).classList.remove('on'));$('vlow').classList.remove('on');
+ $('vinName').textContent=vNick;$('vin').classList.remove('on');void $('vin').offsetWidth;$('vin').classList.add('on');if(typeof duck==='function')duck(.2);
+ setTimeout(()=>{$('vin').classList.remove('on');v.currentTime=0;v.play().catch(()=>{});if(!own){$('vlow').textContent='¡Hola, '+vNick+'!';$('vlow').classList.add('on')}},2600)}
+$('vclip').addEventListener('timeupdate',e=>{const v=e.target;if(v.duration&&v.duration-v.currentTime<0.9)v.classList.add('fade')});
+$('vclip').addEventListener('ended',()=>{$('vlow').classList.remove('on');$('vendTxt').textContent=vNick+', no dejes de creer';$('vend').classList.add('on');if(typeof duck==='function')duck(1.5)});
+$('vplay').addEventListener('click',playV);$('vre').addEventListener('click',playV);
+// enlace compartido: el nombre va después de # y nunca llega al servidor
+{const m=location.hash.match(/^#nino=(.+)/);if(m){let n='';try{n=decodeURIComponent(m[1])}catch(e){}if(n){setV(n);$('video').classList.add('on');setTimeout(()=>$('video').scrollIntoView(),300)}}}
+
+$('again').addEventListener('click',()=>{$('f').reset();$('premioBox').hidden=true;$('carta').scrollIntoView({behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
