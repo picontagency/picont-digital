@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buzón Real de los Reyes Magos</title>
-<meta name="claude:search" content="Demo de una app web donde los papás escriben la carta de sus hijos a los Reyes Magos. La carta viaja a un observatorio en Oriente con pantallas donde llegan cartas de todo el mundo, y los tres Reyes responden con el nombre de cariño del niño, en texto y en voz. Estilo de cielo nocturno con estrella dorada, para una campaña navideña.">
 <meta name="description" content="Escribe la carta de tu hijo a los Reyes Magos y recibe su respuesta con su nombre. Una campaña gratuita de Religión en Libertad.">
 <meta property="og:title" content="Buzón de los Reyes Magos · Religión en Libertad">
 <meta property="og:description" content="Escribe la carta de tu hijo y Melchor, Gaspar y Baltasar os responderán con su nombre. Servicio totalmente gratuito.">
@@ -93,7 +92,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 <section id="hero">
   <div id="sky"></div>
-  <div class="demo-tag">Demo de prueba · PiconT Lab</div>
   <div class="star"><div class="ray"></div><svg viewBox="0 0 100 100"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe39a"/><stop offset="1" stop-color="#f4c24f" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#sg)" opacity=".55"/><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44Z" fill="#fff8dc"/><path d="M50 22 L53 47 L78 50 L53 53 L50 78 L47 53 L22 50 L47 47Z" fill="#fff" transform="rotate(45 50 50)" opacity=".8"/></svg></div>
   <div class="hin">
     <div class="logo"><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66"></div>
@@ -205,7 +203,7 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
     <div class="chk"><input type="checkbox" id="ok"><label for="ok" style="margin:0">Soy mamá, papá o tutor y autorizo usar el nombre de cariño y estos datos solo para la respuesta de los Reyes.</label></div>
     <div class="chk news"><input type="checkbox" id="news"><label for="news" style="margin:0">✨ <b>Sí, quiero seguir viviendo la fe en familia.</b> Que Religión en Libertad me escriba con noticias de la fe católica, historias del Niño Jesús y de los Reyes Magos, y la próxima campaña para vivirla con mis hijos. <span>(Opcional. Te das de baja cuando quieras.)</span></label></div>
     <div class="get"><b>Qué vas a recibir</b><ol><li>La respuesta de los Reyes con el nombre de tu hijo, al instante.</li><li>Un correo de confirmación de que los Reyes ya recibieron la carta: así sabes que llegó completa y sin problemas.</li><li>En ese mismo correo, la carta de los Reyes y el vídeo para guardarlo de recuerdo.</li><li>Si dejas una intención especial, la llevamos a misa.</li></ol></div>
-    <p class="priv">Aviso de privacidad (borrador para revisión): Religión en Libertad usará tu nombre y tu correo para enviarte la respuesta de los Reyes y, solo si lo autorizas arriba, sus noticias y campañas. Del niño solo pedimos su nombre de cariño: nada de apellidos, fotos ni ubicación. Los datos del niño se eliminan después del 6 de enero.</p>
+    <p class="priv">Aviso de privacidad: Religión en Libertad usará tu nombre y tu correo para enviarte la respuesta de los Reyes y, solo si lo autorizas arriba, sus noticias y campañas. Del niño solo pedimos su nombre de cariño: nada de apellidos, fotos ni ubicación. Los datos del niño se eliminan después del 6 de enero.</p>
     <div class="err" id="err"></div>
     <button type="submit" style="width:100%;margin-top:6px">⭐ Enviar la carta a los Reyes</button>
     <p class="small" style="text-align:center;margin:10px 0 0">Es totalmente gratis.</p>
@@ -283,7 +281,7 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
 <section id="obs">
  <div class="wrap">
   <h2>Observatorio Real de Oriente</h2>
-  <p class="small" style="text-align:center;margin:0">Aquí llegan las cartas de todo el mundo. Escena provisional: en la versión final los Reyes estarán animados y hablando.</p>
+  <p class="small" style="text-align:center;margin:0">Aquí llegan las cartas de todo el mundo.</p>
   <div class="room" id="room">
     <div class="dome"></div><div class="slit"><b></b></div>
     <div class="rain" id="rain"></div>
@@ -297,7 +295,6 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
   </div>
   <p class="small" style="text-align:center">Nombres y ciudades de las pantallas: ejemplos de muestra.</p>
   <div class="ctl"><button id="play">🔊 Escuchar a los Reyes</button><a class="btn ghost" href="#respuesta">Ver la carta de respuesta</a></div>
-  <p class="small" style="text-align:center">La voz de esta prueba es la del navegador. En la campaña, cada Rey tendrá su propia voz humanizada.</p>
  </div>
 </section>
 
@@ -519,7 +516,6 @@ footer b{color:var(--gold2)}
 .callbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 </style>
 <script>
-/* La llamada en vivo está en pausa hasta tener la autorización del proveedor: el botón abre la videollamada. */
 document.getElementById('liveGo').onclick=()=>document.getElementById('callGo').click();
 </script>
 <section id="ayuda">
@@ -534,17 +530,8 @@ document.getElementById('liveGo').onclick=()=>document.getElementById('callGo').
   <details><summary>¿Qué pasa con mis datos?</summary><p>Solo se usan para la carta y la respuesta de los Reyes. Si aceptaste recibir noticias, te escribiremos; si no, no. Los datos de la carta se borran después del 6 de enero.</p></details>
  </div>
 </section>
-<section id="demo-nota">
- <div class="wrap">
-  <h2 style="font-size:clamp(24px,3.4vw,36px)">Nota para el equipo de Religión en Libertad</h2>
-  <p>Esta sección solo aparece en el demo.</p>
-  <div class="two">
-   <div><h3>Lo que ya muestra este demo</h3><ul><li>La carta, con su viaje en globo, en zapato o por el Buzón real.</li><li>La respuesta de los Reyes con el nombre de cariño del niño.</li><li>El correo real de confirmación a los papás.</li><li>El saludo en vídeo de los Reyes.</li><li>La videollamada a Oriente, con preguntas de los Reyes y del niño.</li><li>Cada carta guardada como contacto, con permiso aparte para noticias.</li></ul></div>
-   <div><h3>Lo que falta producir para el lanzamiento</h3><ul><li>El vídeo con el nombre de cada niño, generado en automático.</li><li>Montarlo en el dominio de Religión en Libertad.</li><li>Conectar las cartas y los correos a Salesforce.</li><li>La versión en inglés de los vídeos.</li><li>El aviso de privacidad definitivo.</li><li>Ampliar el banco de preguntas de la videollamada.</li></ul></div>
-  </div>
- </div>
-</section>
-<footer>Una campaña de Religión en Libertad · Demo para revisión interna<br>Creado por <b>PiconT</b></footer>
+
+<footer>Una campaña de Religión en Libertad<br>Creado por <b>PiconT</b></footer>
 
 <script>
 {
@@ -559,7 +546,7 @@ let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.rando
 document.querySelectorAll('.vp,#call .scr,#live .lscr').forEach(e=>e.insertAdjacentHTML('beforeend',mk('relbug')));
 ['#llamada .ia','#como .steps','#magos .gifts','#carta form'].forEach(q=>{const e=document.querySelector(q);if(e)e.insertAdjacentHTML('afterend',mk('relsec'))});}
 {const t=document.getElementById('tagline');t.innerHTML='<span class="sr">'+t.textContent+'</span>'+[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${(i*.09).toFixed(2)}s">${c}</span>`).join('')}
-// música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), la misma pieza del video de Reyes de St. Thomas More, recreada con Web Audio
+// música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público)
 let AC=null,master=null,mOn=false,mTimer=null,step=0;
 const N2F=n=>440*2**((n-69)/12);
 const ost=[70,null,69,70,67,null]; // si bemol, la, si bemol, sol

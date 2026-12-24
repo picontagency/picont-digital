@@ -199,18 +199,18 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
 #viaje .vstar{position:absolute;top:6%;left:50%;width:70px;margin-left:-35px;filter:drop-shadow(0 0 24px var(--gold));animation:pulse 1.5s infinite}
 #viaje p{position:absolute;left:0;right:0;bottom:9%;font:800 clamp(18px,3vw,26px) Cinzel,serif;color:var(--gold2);text-align:center;padding:0 20px;margin:0}
 .nm{font:900 15px Nunito,sans-serif;fill:#fff}
-/* globo */
+
 .g-wrap{position:absolute;left:50%;bottom:-260px;width:150px;margin-left:-75px;animation:gUp 3.6s cubic-bezier(.4,0,.6,1) forwards}
 .g-wrap svg{width:100%;animation:sway 1.2s ease-in-out infinite alternate;transform-origin:50% 0}
 @keyframes gUp{0%{transform:translate(0,0) scale(1)}60%{transform:translate(-40px,-62vh) scale(.8)}100%{transform:translate(0,-92vh) scale(.15);opacity:0}}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-/* zapato */
+
 .z-win{position:absolute;left:50%;bottom:16%;width:min(420px,86vw);transform:translateX(-50%)}
 .z-beam{position:absolute;left:50%;top:9%;width:120px;height:0;margin-left:-60px;background:linear-gradient(#ffe39acc,#ffe39a22);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:beam 1.2s .3s ease-out forwards}
 @keyframes beam{to{height:62%}}
 .z-let{position:absolute;left:50%;bottom:30%;width:96px;margin-left:-48px;animation:zUp 2.4s 1.3s ease-in forwards}
 @keyframes zUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-70vh) rotate(-12deg) scale(.15);opacity:0}}
-/* buzón */
+
 .b-box{position:absolute;right:12%;bottom:14%;width:150px}
 .b-let{position:absolute;left:-140px;top:60%;width:110px}
 @keyframes bFly{0%{offset-distance:0%;transform:rotate(0)}100%{offset-distance:100%;transform:rotate(25deg) scale(.6)}}
@@ -420,7 +420,6 @@ footer b{color:var(--gold2)}footer img{height:auto;width:210px;background:#fff;b
 <script>
 {
 const $=id=>document.getElementById(id);
-// cielo
 const sky=$('sky');let s='';for(let i=0;i<140;i++){const z=Math.random()*2+1;s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*75}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`}sky.innerHTML=s;
 
 let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.random()*100}%;top:${Math.random()*30}%;animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`;$('hero').insertAdjacentHTML('afterbegin',sp);
@@ -430,10 +429,9 @@ let sp='';for(let i=0;i<26;i++)sp+=`<span class="spark" style="left:${Math.rando
 document.querySelectorAll('.vp').forEach(e=>e.insertAdjacentHTML('beforeend',mk('relbug')));
 ['#magos .gifts','#carta form'].forEach(q=>{const e=document.querySelector(q);if(e)e.insertAdjacentHTML('afterend',mk('relsec'))});}
 {const t=document.getElementById('tagline');t.innerHTML='<span class="sr">'+t.textContent+'</span>'+[...t.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${(i*.09).toFixed(2)}s">${c}</span>`).join('')}
-// música de fondo: «Carol of the Bells» (Leontóvych, 1914, dominio público), recreada con Web Audio
 let AC=null,master=null,mOn=false,mTimer=null,step=0;
 const N2F=n=>440*2**((n-69)/12);
-const ost=[70,null,69,70,67,null]; // si bemol, la, si bemol, sol
+const ost=[70,null,69,70,67,null];
 const bass=[43,41,39,38];
 function tone(f,t,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
 function tick(){const t=AC.currentTime+.05,i=step%6,bar=Math.floor(step/6),n=ost[i];
@@ -447,7 +445,6 @@ function duck(v){if(master&&AC)master.gain.setTargetAtTime(v,AC.currentTime,.2)}
 window.duck=duck;
 $('music').addEventListener('click',()=>mOn?musicOff():musicOn());
 $('trioImg').src=document.querySelector('.kphoto img').src;
-// datos de muestra para las pantallas
 const C=['Ciudad de México','Madrid','Guadalajara','Los Ángeles','Bogotá','Sevilla','Querétaro','Lima','Chicago','Buenos Aires','Puebla','Valencia'];
 const N=['Sofi','Mateo','Lupita','Dani','Vale','Emi','Pau','Leo','Regi','Toño','Cami','Nico'];
 let ti;
@@ -458,7 +455,6 @@ function feeds(){
  [a,b].forEach(x=>{while(x.children.length>5)x.lastChild.remove()})}
 let r='';for(let i=0;i<16;i++)r+=`<span style="left:${Math.random()*100}%;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s">✉️</span>`;$('rain').innerHTML=r;
 
-// textos aprobados
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOG={es:{valiente:'Sabemos que este año fuiste muy valiente ante algo difícil. Estamos muy orgullosos de ti.',aprendio:'Nos contaron que este año aprendiste algo nuevo. ¡Qué gran esfuerzo!',casa:'Nos contaron que ayudaste mucho en casa. Eso llena de alegría al Niño Jesús.',hermano:'Nos contaron que fuiste un gran hermano y un gran amigo. Así se ama de verdad.',escuela:'Nos contaron que te esforzaste mucho en la escuela. ¡Sigue así!',premio:'Nos contaron que este año ganaste un premio{p}. ¡Esa medalla también brilla aquí en Oriente!'},
  en:{valiente:'We know you were very brave this year, facing something hard. We are so proud of you.',aprendio:'We heard you learned something new this year. What a great effort!',casa:'We heard you helped a lot at home. That brings joy to Baby Jesus.',hermano:'We heard you were a wonderful brother or sister and friend. That is true love.',escuela:'We heard you worked hard at school. Keep it up!',premio:'We heard you won a prize this year{p}. That medal shines all the way here in the East!'}};
@@ -525,7 +521,6 @@ function buildTrip(d){const n=esc(d.nick),st=$('vstage');let html=STAR,t='';
  st.innerHTML=html+sp;$('vtxt').textContent=t}
 
 
-// vídeo personalizado de los Reyes
 const CLIPS={chucho:'saludo-reyes.mp4',alex:'saludo-alex.mp4',juan:'saludo-juan.mp4'},GEN='saludo-generico.mp4';
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let vNick='';
@@ -536,7 +531,6 @@ function playV(){$('vclip').classList.remove('fade');const v=$('vclip'),own=!!CL
 $('vclip').addEventListener('timeupdate',e=>{const v=e.target;if(v.duration&&v.duration-v.currentTime<0.9)v.classList.add('fade')});
 $('vclip').addEventListener('ended',()=>{$('vlow').classList.remove('on');$('vendTxt').textContent=vNick+', no dejes de creer';$('vend').classList.add('on');if(typeof duck==='function')duck(1.5)});
 $('vplay').addEventListener('click',playV);$('vre').addEventListener('click',playV);
-// enlace compartido: el nombre va después de # y nunca llega al servidor
 {const m=location.hash.match(/^#nino=(.+)/);if(m){let n='';try{n=decodeURIComponent(m[1])}catch(e){}if(n){setV(n);$('video').classList.add('on');setTimeout(()=>$('video').scrollIntoView(),300)}}}
 
 $('again').addEventListener('click',()=>{$('f').reset();$('premioBox').hidden=true;$('carta').scrollIntoView({behavior:'smooth'})});
