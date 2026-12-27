@@ -174,6 +174,8 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
       <div><label for="lang">Idioma de los Reyes</label>
       <select id="lang"><option value="es">Español</option><option value="en">English</option></select></div>
     </div>
+    <label for="pais">¿Desde qué país escribe? <span>(opcional)</span></label>
+    <select id="pais"><option value="">— Elegir —</option><option value="MX">México</option><option value="ES">España</option><option value="US">Estados Unidos</option><option value="AR">Argentina</option><option value="BO">Bolivia</option><option value="CL">Chile</option><option value="CO">Colombia</option><option value="CR">Costa Rica</option><option value="CU">Cuba</option><option value="EC">Ecuador</option><option value="SV">El Salvador</option><option value="GT">Guatemala</option><option value="HN">Honduras</option><option value="NI">Nicaragua</option><option value="PA">Panamá</option><option value="PY">Paraguay</option><option value="PE">Perú</option><option value="PR">Puerto Rico</option><option value="DO">República Dominicana</option><option value="UY">Uruguay</option><option value="VE">Venezuela</option><option value="otro">Otro país</option></select>
     <label for="logro">Este año estamos orgullosos porque… <span>(opcional)</span></label>
     <select id="logro">
       <option value="">— Elegir —</option>
@@ -203,7 +205,7 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
     <div class="chk"><input type="checkbox" id="ok"><label for="ok" style="margin:0">Soy mamá, papá o tutor y autorizo usar el nombre de cariño y estos datos solo para la respuesta de los Reyes.</label></div>
     <div class="chk news"><input type="checkbox" id="news"><label for="news" style="margin:0">✨ <b>Sí, quiero seguir viviendo la fe en familia.</b> Que Religión en Libertad me escriba con noticias de la fe católica, historias del Niño Jesús y de los Reyes Magos, y la próxima campaña para vivirla con mis hijos. <span>(Opcional. Te das de baja cuando quieras.)</span></label></div>
     <div class="get"><b>Qué vas a recibir</b><ol><li>La respuesta de los Reyes con el nombre de tu hijo, al instante.</li><li>Un correo de confirmación de que los Reyes ya recibieron la carta: así sabes que llegó completa y sin problemas.</li><li>En ese mismo correo, la carta de los Reyes y el vídeo para guardarlo de recuerdo.</li><li>Si dejas una intención especial, la llevamos a misa.</li></ol></div>
-    <p class="priv">Aviso de privacidad: Religión en Libertad usará tu nombre y tu correo para enviarte la respuesta de los Reyes y, solo si lo autorizas arriba, sus noticias y campañas. Del niño solo pedimos su nombre de cariño: nada de apellidos, fotos ni ubicación. Los datos del niño se eliminan después del 6 de enero.</p>
+    <p class="priv">Aviso de privacidad: Religión en Libertad usará tu nombre y tu correo para enviarte la respuesta de los Reyes y, solo si lo autorizas arriba, sus noticias y campañas. Del niño solo pedimos su nombre de cariño y, si quieres, algunos detalles para su carta, como el país: nada de apellidos, fotos ni dirección. Los datos del niño se eliminan después del 6 de enero.</p>
     <div class="err" id="err"></div>
     <button type="submit" style="width:100%;margin-top:6px">⭐ Enviar la carta a los Reyes</button>
     <p class="small" style="text-align:center;margin:10px 0 0">Es totalmente gratis.</p>
@@ -522,7 +524,7 @@ document.getElementById('liveGo').onclick=()=>document.getElementById('callGo').
  <div class="wrap">
   <h2>Preguntas de los papás</h2>
   <details><summary>¿Cuesta algo?</summary><p>No. El Buzón de los Reyes Magos es totalmente gratuito.</p></details>
-  <details><summary>¿Qué datos de mi hijo piden?</summary><p>Solo su nombre de cariño, lo que le gusta y su logro del año. No pedimos su nombre completo, su edad ni su foto.</p></details>
+  <details><summary>¿Qué datos de mi hijo piden?</summary><p>Solo su nombre de cariño y, si quieres, el país, lo que le gusta y su logro del año. No pedimos su nombre completo, su edad, su dirección ni su foto.</p></details>
   <details><summary>No me llegó el correo de confirmación</summary><p>Llega en unos segundos. Revisa tu carpeta de spam o de promociones, y comprueba que escribiste bien tu correo.</p></details>
   <details><summary>El micrófono no funciona en la videollamada</summary><p>Cuando el navegador lo pida, toca «Permitir» el micrófono. Si no funciona, tu hijo puede escribir su respuesta o tocar una de las preguntas sugeridas.</p></details>
   <details><summary>¿Se graba la voz de mi hijo?</summary><p>No se guarda. La voz solo se usa en ese momento para que los Reyes entiendan la respuesta. Para reconocerla, el navegador y nuestro proveedor de voz la procesan al instante, sin conservar el audio.</p></details>
@@ -577,6 +579,7 @@ let r='';for(let i=0;i<16;i++)r+=`<span style="left:${Math.random()*100}%;animat
 
 // textos aprobados
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAIS={"MX": ["México", "Mexico"], "ES": ["España", "Spain"], "US": ["Estados Unidos", "the United States"], "AR": ["Argentina", "Argentina"], "BO": ["Bolivia", "Bolivia"], "CL": ["Chile", "Chile"], "CO": ["Colombia", "Colombia"], "CR": ["Costa Rica", "Costa Rica"], "CU": ["Cuba", "Cuba"], "EC": ["Ecuador", "Ecuador"], "SV": ["El Salvador", "El Salvador"], "GT": ["Guatemala", "Guatemala"], "HN": ["Honduras", "Honduras"], "NI": ["Nicaragua", "Nicaragua"], "PA": ["Panamá", "Panama"], "PY": ["Paraguay", "Paraguay"], "PE": ["Perú", "Peru"], "PR": ["Puerto Rico", "Puerto Rico"], "DO": ["República Dominicana", "the Dominican Republic"], "UY": ["Uruguay", "Uruguay"], "VE": ["Venezuela", "Venezuela"]};
 const LOG={es:{valiente:'Sabemos que este año fuiste muy valiente ante algo difícil. Estamos muy orgullosos de ti.',aprendio:'Nos contaron que este año aprendiste algo nuevo. ¡Qué gran esfuerzo!',casa:'Nos contaron que ayudaste mucho en casa. Eso llena de alegría al Niño Jesús.',hermano:'Nos contaron que fuiste un gran hermano y un gran amigo. Así se ama de verdad.',escuela:'Nos contaron que te esforzaste mucho en la escuela. ¡Sigue así!',premio:'Nos contaron que este año ganaste un premio{p}. ¡Esa medalla también brilla aquí en Oriente!'},
  en:{valiente:'We know you were very brave this year, facing something hard. We are so proud of you.',aprendio:'We heard you learned something new this year. What a great effort!',casa:'We heard you helped a lot at home. That brings joy to Baby Jesus.',hermano:'We heard you were a wonderful brother or sister and friend. That is true love.',escuela:'We heard you worked hard at school. Keep it up!',premio:'We heard you won a prize this year{p}. That medal shines all the way here in the East!'}};
 function lines(d){const es=d.lang!=='en',nm=d.nick;
@@ -585,6 +588,7 @@ function lines(d){const es=d.lang!=='en',nm=d.nick;
  L.push(['Melchor',es?`¡Hola, ${nm}! Soy Melchor. ${VIA[0]}, gracias a Religión en Libertad.`:`Hello, ${nm}! I am Melchior. ${VIA[1]}, thanks to Religión en Libertad.`]);
  let g=d.gusto?(es?`Soy Gaspar. Ya vimos que te encanta ${d.gusto}. ¡A nosotros también nos gusta jugar!`:`I am Caspar. We saw that you love ${d.gusto}. We love to play too!`):(es?'Soy Gaspar. Leímos tu carta con mucho cariño.':'I am Caspar. We read your letter with great love.');
  if(d.logro)g+=' '+LOG[es?'es':'en'][d.logro].replace('{p}',d.premio?(es?' en '+d.premio:' in '+d.premio):'');
+ if(PAIS[d.pais])g+=es?` ¡Y mandamos un saludo muy especial hasta ${PAIS[d.pais][0]}!`:` And we send a very special greeting to ${PAIS[d.pais][1]}!`;
  L.push(['Gaspar',g]);
  let b=es?`Soy Baltasar. Pórtate bien, ayuda en casa y no olvides ir con tu familia a adorar al Niño Jesús, como nosotros. ¡El 6 de enero nos vemos, ${nm}!`:`I am Balthazar. Be good, help at home, and go with your family to adore Baby Jesus, just like we did. See you on January 6, ${nm}!`;
  if(d.intencion)b=(es?'Sabemos que estás pasando por un momento difícil. Estamos orando por ti, y el Niño Jesús te ama mucho. ':'We know you are going through a hard time. We are praying for you, and Baby Jesus loves you very much. ')+b;
@@ -599,7 +603,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('mail').value.trim())){err.textContent='Revisa tu correo: ahí te llega la respuesta de los Reyes.';$('mail').focus();return}
  if(!$('ok').checked){err.textContent='Falta la autorización de mamá, papá o tutor.';return}
  err.textContent='';
- D={papa:$('papa').value.trim(),mail:$('mail').value.trim(),news:$('news').checked,nick,via:(document.querySelector('input[name=via]:checked')||{}).value||'globo',gusto:$('gusto').value.trim(),premio:$('logro').value==='premio'?$('premio').value.trim():'',logro:$('logro').value,lang:$('lang').value,intencion:$('intencion').checked};
+ D={papa:$('papa').value.trim(),mail:$('mail').value.trim(),news:$('news').checked,nick,via:(document.querySelector('input[name=via]:checked')||{}).value||'globo',gusto:$('gusto').value.trim(),premio:$('logro').value==='premio'?$('premio').value.trim():'',logro:$('logro').value,pais:$('pais').value,lang:$('lang').value,intencion:$('intencion').checked};
  if(!mOn)musicOn();
  buildTrip(D);
  sendLetter(D);
