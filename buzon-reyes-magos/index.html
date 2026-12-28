@@ -378,7 +378,8 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
 #call{position:fixed;inset:0;z-index:90;background:#05081a;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #call.on{display:flex}
 #call .scr{position:relative;width:min(100%,960px,calc((100vh - 260px)*16/9));flex:none;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 90px #000}
-#call video{width:100%;height:100%;object-fit:cover;display:block}
+#call video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#cv{opacity:0;transition:opacity .4s ease}#cv.on{opacity:1}
 #call .ring{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 40%,#1d2b6e,#05081a 75%);color:#fff;font-size:clamp(18px,2.6vw,26px)}
 #call .ring i{width:90px;height:90px;border-radius:50%;background:#2ecc71;display:grid;place-items:center;font-size:40px;font-style:normal;animation:rg 1s ease-in-out infinite}
 @keyframes rg{0%,100%{box-shadow:0 0 0 0 #2ecc7188}50%{box-shadow:0 0 0 26px #2ecc7100}}
@@ -392,8 +393,8 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
 @keyframes rg2{0%,100%{box-shadow:0 0 0 0 #e74c3c88}50%{box-shadow:0 0 0 20px #e74c3c00}}
 #call .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
 #call .chip{padding:8px 14px;min-height:36px;font-size:14px}
-#call .alt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#call .alt input{width:min(240px,52vw)}
+#call .alt{display:flex;gap:8px;justify-content:center;width:100%;box-sizing:border-box}
+#call .alt input{flex:0 1 240px;width:auto;min-width:0;margin:0;box-sizing:border-box}
 #call .bar{position:absolute;top:14px;right:14px;z-index:2}
 #call .hang{background:#e74c3c;color:#fff;box-shadow:none}
 #call .fin{display:none;margin-top:16px;max-width:620px;color:#fff}
@@ -413,7 +414,7 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
 </section>
 <div id="call" role="dialog" aria-modal="true" aria-label="Videollamada con los Reyes Magos">
  <div class="scr">
-  <video id="cv" playsinline></video>
+  <video id="ce" muted loop playsinline preload="none" src="r-escucha.mp4"></video><video id="cv" playsinline preload="auto"></video>
   <div class="ring" id="cring"><i>📞</i><span id="cringTxt">Llamando a Oriente…</span></div>
   <div class="tag"><b>●</b> En vivo desde Oriente</div>
   <div class="you" id="cyou"></div>
@@ -695,6 +696,7 @@ const RQ=[
 [/(?:\bmiedo)|(?:\btriste)|(?:\bllor(o|ar|e)\b)|(?:\bpesadilla)|(?:\bme siento (mal|sol))|(?:\bestoy sol[oa])|(?:\bno tengo amigos)|(?:\bse (burlan|rien) de mi|\bme molestan)/,'r-miedo'],
 [/(?:\b(son|sois) (los|mis) (papas|padres))|(?:\bexist)|(?:\bno (son|es) (de )?verdad)|(?:\bme (dijo|dijeron|dicen|han dicho))|(?:\bdicen que)/,'r-papas'],
 [/(?:\bcosas malas)|(?:por ?que (dios|jesus) (permit|dej|no ayud))|(?:por ?que.*(sufr|gente mala|personas malas|terremoto|enferma la gente))/,'r-cosas_malas'],
+[/(?:\b(pistolas?|metralletas?|ametralladoras?|rifles?|escopetas?|tanques?|granadas?|cuchillos?|soldaditos|nerf)\b)|(?:\bespadas?\b(?!.*(tienen|traen ustedes|usan)))|(?:\barmas?\b)|(?:\bjuguetes? (de guerra|belicos?))|(?:\bjugar a (la guerra|matar))/,'r-belicos'],
 [/(?:\bguerras?\b)|(?:\bpaz en el mundo)|(?:\bbombas?\b)|(?:\bsoldados)/,'r-guerras'],
 [/(?:\b(no tienen?|sin) (una )?casa\b(?!.*chimenea))|(?:\b(vive|viven|duermen?|personas?|gente|senor(es)?) en la calle)/,'r-sin_casa'],
 [/(?:\babuel\w*\b.*\b(sol[oa]s?|asilo|residencia)\b)|(?:\b(sol[oa]s?|asilo)\b.*\babuel)/,'r-abuelos_solos'],
@@ -766,8 +768,15 @@ const FB=['r-puente_1','resp-puente-2','r-puente_3'],SIL=['r-no_oi','r-guia_1'];
 let cStage='',cAns={},cQ=0,cSil=0,cFb=0,cRec=null,cTimer=null,cLive=false,cNext=null;
 $('callOk').addEventListener('change',e=>{$('callGo').disabled=$('liveGo').disabled=!e.target.checked;$('callHint').style.display=e.target.checked?'none':''});
 document.querySelector('.callbtns').addEventListener('click',()=>{if($('callOk').checked)return;const l=$('callOk').closest('label');l.classList.remove('nudge');void l.offsetWidth;l.classList.add('nudge')});
-function cPlay(src,next){const v=$('cv');$('cmic').classList.remove('on');$('cchips').innerHTML='';cNext=next;v.src=src;v.currentTime=0;v.play().catch(()=>{})}
-$('cv').addEventListener('ended',()=>{if(cLive&&cNext){const f=cNext;cNext=null;f()}});
+// entre respuesta y respuesta se ve la toma de espera (los Reyes escuchan); cada respuesta entra y sale con un fundido
+let cTok=0;
+function cPlay(src,next){const v=$('cv'),k=++cTok;$('cmic').classList.remove('on');$('cchips').innerHTML='';cNext=null;$('ce').play().catch(()=>{});
+ const w=v.classList.contains('on')?420:0;v.classList.remove('on');
+ setTimeout(()=>{if(k!==cTok||!cLive)return;let ya=false;v.onloadeddata=null;v.src=src;v.load();
+  const go=()=>{if(ya||k!==cTok||!cLive)return;ya=true;cNext=next;v.classList.add('on');setTimeout(()=>{if(k===cTok&&cLive)v.play().catch(()=>{})},420)};
+  v.onloadeddata=go;setTimeout(go,2500)},w)}
+$('cv').addEventListener('timeupdate',e=>{const v=e.target;if(v.duration>2&&v.duration-v.currentTime<.45)v.classList.remove('on')});
+$('cv').addEventListener('ended',()=>{if(cLive&&cNext){const f=cNext,k=cTok;cNext=null;$('cv').classList.remove('on');setTimeout(()=>{if(cLive&&k===cTok)f()},450)}});
 function cName(t){t=(t||'').trim().replace(/[.!?¡¿,]/g,'');const m=t.match(/(?:me llamo|mi nombre es|soy)\s+(.+)/i);let n=(m?m[1]:t).split(/\s+/).slice(0,2).join(' ');return n?n.charAt(0).toUpperCase()+n.slice(1):''}
 function cListen(stage,txt){if(!cLive)return;cStage=stage;$('cmicTxt').textContent=txt||'Te escuchamos… ¡habla ahora!';$('cmic').classList.add('on');$('calt').value='';
  if(stage==='q'){$('cchips').innerHTML=QA.map((q,i)=>`<button class="ghost chip" data-i="${i}">${q[2]}</button>`).join('')+`<button class="ghost chip" data-i="no">Ya no, gracias</button>`;
@@ -793,9 +802,9 @@ $('calt').addEventListener('keydown',e=>{if(e.key==='Enter')$('caltGo').click()}
 function cEnd(){const n=cName(cAns.n)||'amiguito',g=cAns.g||'';
  $('cfin').innerHTML=`<p style="font-size:20px">Los Reyes anotaron en su carta: <b style="color:#ffd977">${esc(n)}</b>${g?' pide <b style="color:#ffd977">'+esc(g)+'</b>':''}.</p><button id="cSend">Enviar la carta de ${esc(n)}</button>`;
  $('cfin').classList.add('on');$('cSend').onclick=()=>{cHang();$('nick').value=n;if(g)$('deseos').value='Queridos Reyes Magos: les pido '+g+'.';$('carta').scrollIntoView({behavior:'smooth'})}}
-function cHang(){cLive=false;cNext=null;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}if(vSt){vSt.getTracks().forEach(t=>t.stop());vSt=null}const v=$('cv');v.pause();$('call').classList.remove('on');if(typeof duck==='function')duck(1.5)}
+function cHang(){cLive=false;cNext=null;clearTimeout(cTimer);try{cRec&&cRec.abort()}catch(e){}if(vSt){vSt.getTracks().forEach(t=>t.stop());vSt=null}const v=$('cv');cTok++;v.pause();v.classList.remove('on');$('ce').pause();$('call').classList.remove('on');if(typeof duck==='function')duck(1.5)}
 $('chang').addEventListener('click',cHang);
-$('callGo').addEventListener('click',()=>{if(VOZ)vMic().catch(()=>{});cAns={};cQ=0;cSil=0;cLive=true;cSay('');$('cfin').classList.remove('on');$('cfin').innerHTML='';
+$('callGo').addEventListener('click',()=>{if(VOZ)vMic().catch(()=>{});cAns={};cQ=0;cSil=0;cLive=true;$('ce').play().catch(()=>{});$('cv').src=CL.n;$('cv').load();cSay('');$('cfin').classList.remove('on');$('cfin').innerHTML='';
  $('call').classList.add('on');$('cring').style.display='flex';$('cringTxt').textContent='Llamando a Oriente…';if(typeof duck==='function')duck(.1);
  setTimeout(()=>{$('cringTxt').textContent='¡Contestaron los Reyes!'},2200);
  setTimeout(()=>{if(!cLive)return;$('cring').style.display='none';cPlay(CL.n,()=>cListen('n'))},3200)});
