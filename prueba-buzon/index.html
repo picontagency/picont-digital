@@ -240,7 +240,7 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
 .side{position:absolute;top:7%;width:20%;height:31%;border-radius:12px;background:#020a1e;border:2px solid #2f3c85;overflow:hidden;padding:6px}
 .side.l{left:5%}.side.r{right:5%}
 .side h4{margin:0 0 4px;font:800 clamp(8px,1.1vw,12px) Nunito,sans-serif;color:#9fb3ff}
-.feed{font:700 clamp(8px,1.15vw,13px) Nunito,sans-serif;color:#dfe6ff;line-height:1.7}
+.feed{text-transform:uppercase;font:800 clamp(9px,1.15vw,13px) Nunito,sans-serif;color:#dfe6ff;line-height:1.7}
 .feed div{animation:rise .5s both}
 .count{font:800 clamp(18px,3.4vw,40px) Cinzel,serif;color:var(--gold2)}
 .rain{position:absolute;inset:0;pointer-events:none}
@@ -271,9 +271,9 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
   <div class="room" id="room">
     <div class="dome"></div><div class="slit"><b></b></div>
     <div class="rain" id="rain"></div>
-    <div class="side l"><h4>Llegando desde</h4><div class="feed" id="feedA"></div></div>
+    <div class="side l"><h4>CARTA LLEGANDO DESDE</h4><div class="feed" id="feedA"></div></div>
     <div class="big"><div><small>CARTA RECIBIDA · BUZÓN RELIGIÓN EN LIBERTAD</small><strong id="bigName">Santi</strong><small id="bigSub">Verificada por los tres Reyes ✓</small></div></div>
-    <div class="side r"><h4>Últimas cartas</h4><div class="feed" id="feedB"></div></div>
+    <div class="side r"><h4>ÚLTIMAS CARTAS DE</h4><div class="feed" id="feedB"></div></div>
     <div class="desk"></div>
     <div class="mic"><div class="head"></div><div class="flag">ReL</div><div class="stem"></div></div>
     <div class="trio"><div class="rk" id="r1"><i>Melchor</i></div><div class="rk" id="r2"><i>Gaspar</i></div><div class="rk" id="r3"><i>Baltasar</i></div><img id="trioImg" alt="Melchor, Gaspar y Baltasar"></div>
@@ -468,6 +468,8 @@ function musicOn(){unlock();try{AC=AC||new (window.AudioContext||window.webkitAu
 function musicOff(){clearInterval(mTimer);mTimer=null;mOn=false;$('music').classList.add('off');$('music').setAttribute('aria-pressed','false');$('music').textContent='♪ Poner música'}
 function duck(v){if(master&&AC)master.gain.setTargetAtTime(v,AC.currentTime,.2)}
 window.duck=duck;
+// La música se apaga sola, suave, para no encimarse con el saludo
+function apaga(){if(!mOn)return;duck(.0001);setTimeout(()=>{musicOff();duck(1.5)},900)}
 $('music').addEventListener('click',()=>mOn?musicOff():musicOn());
 $('trioImg').src=document.querySelector('.kphoto img').src;
 const C=['Ciudad de México','Madrid','Guadalajara','Los Ángeles','Bogotá','Sevilla','Querétaro','Lima','Chicago','Buenos Aires','Puebla','Valencia'];
@@ -504,13 +506,13 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  if(!mOn)musicOn();
  buildTrip(D);
  $('viaje').classList.add('on');
- setTimeout(()=>{$('viaje').classList.remove('on');show()},4200)});
+ setTimeout(()=>{$('viaje').classList.remove('on');show();setTimeout(apaga,8000)},4200)});
 
 function show(){const es=D.lang!=='en';setV(D.nick);
  $('bigName').textContent=D.nick;$('bigSub').textContent=es?'Verificada por los tres Reyes ✓':'Verified by the three Kings ✓';
  $('bigName').style.animation='none';void $('bigName').offsetWidth;$('bigName').style.animation='';
  $('obs').classList.add('on');$('respuesta').classList.add('on');$('video').classList.add('on');
- clearInterval(ti);feeds();ti=setInterval(feeds,1400);
+ clearInterval(ti);feeds();$('feedB').insertAdjacentHTML('afterbegin',`<div>⭐ ${esc(D.nick)}</div>`);ti=setInterval(feeds,1400);
  const L=lines(D);
  $('sub').innerHTML=`<b>${L[0][0]}:</b> ${esc(L[0][1])}`;
  $('letter').innerHTML=`<div class="seal">RM</div><h3>${es?'Para '+esc(D.nick)+', con cariño':'To '+esc(D.nick)+', with love'}</h3>`+L.map(l=>`<p>${esc(l[1])}</p>`).join('')+`<div class="sig"><span>Melchor</span><span>Gaspar</span><span>Baltasar</span></div><div class="from"><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66"></div>`;
@@ -576,14 +578,14 @@ function graba(){rec=null;try{if(!window.MediaRecorder||!cv.captureStream||!ades
  rec.onstop=()=>{if(!tr.length)return;const tipo=m.split(';')[0];saludo=new File(tr,'Saludo de los Reyes Magos para '+limpio(vNick)+(tipo==='video/mp4'?'.mp4':'.webm'),{type:tipo});$('vdl').disabled=false;$('vmsg').textContent='Tu vídeo está listo para guardar.'};
  rec.start(1000)}catch(e){rec=null}}
 const limpio=t=>t.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'ti';
-async function playV(){if(vivo)return;vI=0;vivo=true;$('vgo').classList.remove('on');$('vend').classList.remove('on');if(typeof duck==='function')duck(.05);
+async function playV(){if(vivo)return;vI=0;vivo=true;$('vgo').classList.remove('on');$('vend').classList.remove('on');apaga();
  try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const s=actx.createMediaElementSource(vc);adest=actx.createMediaStreamDestination();s.connect(actx.destination);s.connect(adest)}actx.resume()}catch(e){}
  if(!saludo)$('vmsg').textContent='Al terminar el saludo podrás guardar el vídeo completo.';
  vc.src=vList[0];try{await vc.play()}catch(e){vivo=false;$('vgo').classList.add('on');return}
  if(!saludo)graba();pinta();if(!saludo&&!rec)$('vmsg').textContent='Este navegador no permite guardar el vídeo. Prueba con Chrome o Safari actualizados.'}
 vc.addEventListener('ended',async()=>{if(!vivo)return;if(vI<vList.length-1){vI++;const u=await trae(vList[vI]);vc.src=u;vc.play().catch(()=>fin());return}fin()});
 vc.addEventListener('error',()=>{if(vivo&&vI<vList.length-1){vI++;vc.src=vList[vI];vc.play().catch(()=>fin())}else if(vivo)fin()});
-function fin(){vivo=false;if(rec&&rec.state!=='inactive')rec.stop();rec=null;$('vend').classList.add('on');if(typeof duck==='function')duck(1.5)}
+function fin(){vivo=false;if(rec&&rec.state!=='inactive')rec.stop();rec=null;$('vend').classList.add('on')}
 document.addEventListener('visibilitychange',()=>{if(!vivo)return;if(document.hidden){vc.pause();if(rec&&rec.state==='recording')rec.pause()}else{vc.play().catch(()=>{});if(rec&&rec.state==='paused')rec.resume()}});
 // Guardar: en el móvil abre la hoja de compartir (Guardar vídeo o imagen); en el ordenador, descarga
 async function guardar(f){if(window.GUARDAR)return window.GUARDAR(f);
@@ -615,7 +617,7 @@ $('again').addEventListener('click',()=>{$('f').reset();$('premioBox').hidden=tr
 {const b=document.querySelector('#f button[type=submit]'),m=document.getElementById('music');if(b&&m&&'IntersectionObserver'in window)new IntersectionObserver(e=>m.classList.toggle('tapa',e[0].isIntersecting)).observe(b)}
 </script>
 <style>#estBtn{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;font:800 16px Nunito,sans-serif;background:#ffd977;color:#33154a;border:0;border-radius:999px;padding:8px 18px 8px 8px;min-height:52px;cursor:pointer;box-shadow:0 6px 22px #0008}#estBtn.llam{outline:4px solid #fff6de}#estBtn svg{width:40px;height:40px}#estD{padding:0;border:0;border-radius:22px;width:min(440px,100vw);height:min(760px,100dvh);max-width:none;max-height:none;overflow:hidden;background:#3d1b50;margin:auto 12px 12px auto}#estD::backdrop{background:#0009}#estD iframe{width:100%;height:calc(100% - 46px);border:0;display:block}#estD button{width:100%;height:46px;border:0;background:#fff6de;color:#33154a;font:800 16px Nunito,sans-serif;cursor:pointer}@media(max-width:600px){#estD{margin:0;width:100vw;height:100dvh;border-radius:0}}</style>
-<button id="estBtn" type="button"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 26 121 73 172 79 134 113 145 163 100 137 55 163 66 113 28 79 79 73Z" fill="#fff6de" stroke="#fff6de" stroke-width="24" stroke-linejoin="round"/><ellipse cx="82" cy="94" rx="8" ry="10" fill="#33154a"/><ellipse cx="118" cy="94" rx="8" ry="10" fill="#33154a"/><path d="M80 112Q100 136 120 112Z" fill="#7a2340"/></svg>La Estrella te guía</button><dialog id="estD" aria-label="Asistente Estrella de Belén"><button type="button">Volver a la carta</button></dialog>
+<button id="estBtn" type="button"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 26 121 73 172 79 134 113 145 163 100 137 55 163 66 113 28 79 79 73Z" fill="#fff6de" stroke="#fff6de" stroke-width="24" stroke-linejoin="round"/><ellipse cx="82" cy="94" rx="8" ry="10" fill="#33154a"/><ellipse cx="118" cy="94" rx="8" ry="10" fill="#33154a"/><path d="M80 112Q100 136 120 112Z" fill="#7a2340"/></svg>La Estrella te guía</button><dialog id="estD" aria-label="Asistente Estrella de Belén"><button type="button">✕ Volver a la carta</button></dialog>
 <script>(()=>{const $=i=>document.getElementById(i),d=$('estD'),b=$('estBtn'),txt=b.lastChild;let f=null,tel=false,rel=0;
 // En qué paso va la familia. A la Estrella solo se le manda el número de paso, nunca lo que escriben
 const donde=()=>{const v=(i)=>$(i).value.trim(),en=document.activeElement;if($('viaje').classList.contains('on'))return 11;if($('video').classList.contains('on'))return $('vdl').disabled?11:12;
