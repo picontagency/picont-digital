@@ -6,12 +6,14 @@ CÓMO SE SUBE
 2. En index.html, cambiar las dos direcciones de «og:image» por la definitiva (es la imagen que sale al compartir el enlace).
 3. Probar el enlace en un móvil y en un ordenador.
 
-QUÉ HACE
-- La familia escribe la carta, ve la animación, recibe el vídeo de los Reyes y la carta de respuesta.
-- Al final puede enviarla por WhatsApp, recibirla por correo, descargar el vídeo o escribir otra.
+QUÉ HACE (una pantalla a la vez, solo avanza con el botón de abajo)
+1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 83 vídeos cortos).
+2. Escribe tu carta: gusto, logro, carta, cómo viaja y autorización del adulto.
+3. Descarga: observatorio, saludo en vídeo, carta de los Reyes y botones de descarga.
+- El orden y los textos de los botones están en PAN, en index.html.
 
 PRIVACIDAD
-- No pide correo ni guarda datos. No usa cookies ni almacenamiento local, y no llama a ningún servicio externo.
+- No pide correo ni guarda datos. No usa cookies ni almacenamiento local, y no llama a ningún servicio externo. Si la familia usa el micrófono (opcional), la voz la procesa su navegador.
 - WhatsApp y correo se abren en la aplicación del propio usuario.
 - El enlace compartido lleva el nombre de cariño después del signo #, que el navegador no envía al servidor.
 - Lleva «noindex» para que no aparezca en buscadores. Se quita borrando esa línea en index.html.
@@ -29,4 +31,4 @@ AL TERMINAR LA CAMPAÑA
 
 
 ESTRELLA DE BELÉN (asistente virtual)
-Ya viene integrada: botón flotante «La Estrella te guía» en index.html, que abre asistente.html y asistente-datos.js. No necesita servidor, claves ni pagos. Para la llamada de voz, la página debe servirse por https y permitir el micrófono.
+Ya viene integrada: en cada pantalla dice qué hacer y el botón «¿Dudas?» abre asistente.html y asistente-datos.js. No necesita servidor, claves ni pagos. Para la llamada de voz, la página debe servirse por https y permitir el micrófono.

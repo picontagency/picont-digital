@@ -65,10 +65,10 @@ const correo=q=>['Escribir a una persona','mailto:'+CONTACTO+'?subject='+encodeU
 // Decide la respuesta: {t texto, s sugerencias, l enlace}
 let paso=-1;const SIG=['Sí, ya','No me sale','Repetir','Salir de la guía'];
 function guia(n){fallos=0;aparte=false;if(n>=GUIA.length)n=GUIA.length-1;paso=n;const g=GUIA[n],fin=n===GUIA.length-1;if(fin)paso=-1;return{t:g.t+(g.q?'\n\n'+g.q:''),l:g.l,o:fin?null:SIG,s:fin?['otro','descargar','cultura']:null}}
-let aparte=false,suPaso=-1;const FUERA=/en=pagina/.test(location.search),DENTRO=parent!==self&&!FUERA;const vuelve=r=>paso<0?r:(aparte=true,{...r,t:r.t+'\n\n¿Seguimos con la carta?',s:null,o:['Seguir con el paso '+(paso+1),'Salir de la guía']});
+let aparte=false,suPaso=-1;const FUERA=/en=pagina/.test(location.search),DENTRO=parent!==self&&!FUERA;const vuelve=r=>paso<0?r:(aparte=true,{...r,t:r.t+'\n\n¿Seguimos con la carta?',s:null,o:['Seguir con la carta','Salir de la guía']});
 function pensar(q,v0){ultima=q;const t=limpia(q);
  if(paso>=0){if(/^salir|terminar la guia|ya no quiero/.test(t)){paso=-1;return{t:'De acuerdo. Aquí sigo para lo que necesites.',s:['pasos','correo','cultura','persona']}}
-  if(/repet|repite|otra vez|como dijiste|que dijiste|seguir con el paso|continu(a|emos)|^sigue$/.test(t))return guia(paso);
+  if(/repet|repite|otra vez|como dijiste|que dijiste|seguir con (la carta|el paso)|continu(a|emos)|^sigue$/.test(t))return guia(paso);
   const si=/^(si|ya|listo|lista|ok|vale|hecho|siguiente|adelante|perfecto|claro|aja|correcto|bien|muy bien|exacto|lo tengo)\b/.test(t)||/^(el |la |en )?(globo|zapato|buzon)/.test(t)||/\bya (lo |la |le |los |las |me |se |nos )*(hice|di|puse|llene|marque|envie|mande|encontre|tengo|abri|abrio|vi|vimos|salio|salieron|sale|esta|quedo|guardo|guarde|escribi|escribimos|elegi|elegimos|termine|terminamos|aparecio)/.test(t);
   const no=/^no\b|\bno (me |le |lo |la |se |nos )*(sale|salio|aparece|deja|llega|llego|encuentro|veo|abre|avanza|guarda|guardo|puedo|entiendo)|todavia no|aun no|^nada/.test(t);
   const v=buscar(q);
@@ -76,7 +76,7 @@ function pensar(q,v0){ultima=q;const t=limpia(q);
   if(no&&!DELICADO.includes(ninoId(q))){fallos=0;return{t:'No te preocupes, lo hacemos juntos.\n'+GUIA[paso].n+'\n\n¿Ya te salió?',o:['Sí, ya','Me salió un aviso','Hablar con una persona','Salir de la guía']}}
   if(si&&aparte)return guia(paso);
   if(si&&(!v||t.split(' ').length<6||v in SALTA))return guia(paso+1);
-  if(/tengo un problema/.test(t))return{t:'Tranquilo, lo resolvemos. Dime con tus palabras qué pasa. Por ejemplo: «no me llega el correo» o «me salió un aviso».',o:['No me llega el correo','¿Qué hago en esta pantalla?','Me salió un aviso','Seguir con el paso '+(paso+1)]}}
+  if(/tengo un problema/.test(t))return{t:'Tranquilo, lo resolvemos. Dime con tus palabras qué pasa. Por ejemplo: «no me llega el correo» o «me salió un aviso».',o:['No me llega el correo','¿Qué hago en esta pantalla?','Me salió un aviso','Seguir con la carta']}}
  const k=ninoId(q),id=buscar(q);if(id==='ayuda')return por(id);
  if(DELICADO.includes(k)){fallos=0;return vuelve({t:'Lo siento. A un niño, los Reyes le dirían con cariño:\n«'+KIDS[k]+'»',s:['persona','cultura']})}
  if(k==='hora'&&/lleg|vien|venir/.test(t)&&!/correo|mail|cabalgata/.test(t)||k==='cuantos_regalos'&&/pedir/.test(t)){fallos=0;return vuelve({t:'Los Reyes contestan:\n«'+KIDS[k]+'»',s:['zapatos','ninos']})}
@@ -116,16 +116,16 @@ let ac=null;function ding(){try{ac=ac||new (window.AudioContext||window.webkitAu
 async function micro(){if(!SR||!navigator.mediaDevices?.getUserMedia)return true;estado('Primero, permite el micrófono');$('dice').textContent='Tu navegador te va a preguntar. Toca «Permitir» para que pueda oírte.';
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());return true}catch(e){if(tel){pausa('No tengo permiso de micrófono');$('dice').textContent='Toca el candado junto a la dirección de la página, activa el micrófono y vuelve a tocar «Tocar para hablar». Si estás dentro de WhatsApp o Facebook, ábreme en Chrome o Safari.'}return false}}
 function cuelga(){tel=false;dile();calla();if(rec){rec.fuera=true;rec.abort();rec=null}T.classList.remove('on','habla','oye');document.querySelector('.llama')?.focus()}
-document.querySelectorAll('.llama').forEach(b=>b.onclick=async()=>{tel=true;mudos=0;dile();$('hab').hidden=false;T.classList.add('on');$('fin').focus();$('oi').textContent='';decirYa();if(!await micro()||!tel)return;if(DENTRO&&suPaso>=5){const g=guia(suPaso);habla('¡Hola! Soy la Estrella de Belén. Ya puedes tocar «Volver a la carta»: yo te sigo hablando mientras escribes. '+g.t,g.l);return}habla(SALUDO)});
+document.querySelectorAll('.llama').forEach(b=>b.onclick=async()=>{tel=true;mudos=0;dile();$('hab').hidden=false;T.classList.add('on');$('fin').focus();$('oi').textContent='';decirYa();if(!await micro()||!tel)return;if(DENTRO&&suPaso>=5){const g=guia(suPaso);habla('¡Hola! Soy la Estrella de Belén. Ya puedes tocar «Volver a donde iba»: yo te sigo hablando mientras escribes. '+g.t,g.l);return}habla(SALUDO)});
 $('hab').onclick=()=>{if(rec)return;calla();oye()};$('fin').onclick=cuelga;addEventListener('keydown',e=>e.key==='Escape'&&tel&&cuelga());addEventListener('pagehide',()=>tel&&cuelga());
 // NATIVA: dentro de la app sabe en qué pantalla está la familia (no recibe lo que escriben)
-const VEO={5:'Estás en la portada del Buzón.',6:'¿Ya estás llenando tu carta? ¡Muy bien!',7:'Veo que ya pusiste el nombre de cariño.',9:'¡Vais muy bien! Solo falta la carta.',10:'¡La carta ya está escrita!',11:'¡La carta ya salió!',12:'¡Ya visteis el saludo!'};
+const VEO={5:'Estás en la portada del Buzón.',6:'¡Muy bien, ya empezaste!',7:'¡Estás en la llamada con los Reyes!',8:'Empezamos tu carta.',9:'¡Vas muy bien!',10:'¡Ya casi! Falta la carta.',11:'¡La carta ya está escrita!',12:'Último paso antes de enviarla.',13:'¡La carta ya salió!',14:'¡Es tu saludo!',15:'¡Ya visteis el saludo!',16:'¡Ya casi terminas!'};
 let avisoPrevio='';
 if(DENTRO){addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.de!=='buzon')return;const n=e.data.paso,av=e.data.aviso||'';const antes=suPaso;suPaso=n;
   if(e.data.auto){if(tel&&av&&av!==avisoPrevio){avisoPrevio=av;corta();habla('Falta una cosita: '+av);return}
    if(tel&&paso>=0&&n>paso){corta();const g=guia(n);add(g.t,'a',g.s,g.l,g.o);habla('¡Muy bien! '+g.t,g.l)}return}
   if(tel||n===antes)return;const g=guia(n);avisoPrevio=av;
-  g.t=(antes<0?'¡Hola! ¿Qué tal? Bienvenido. Soy la Estrella de Belén. ':'¡Aquí sigo! ')+(VEO[n]||'')+(av?'\n\nTe salió un aviso: «'+av+'».':'')+'\n\n'+g.t.replace(/^¡(Ya estás dentro|Mirad al cielo)! /,'')+(n<11?'\n\nToca «Volver a la carta», hazlo y vuelve conmigo. O toca «Llamar» y te acompaño por voz mientras escribes.':'');da(g)});parent.postMessage({de:'estrella',lista:1},'*')}
+  g.t=(antes<0?'¡Hola! ¿Qué tal? Bienvenido. Soy la Estrella de Belén. ':'¡Aquí sigo! ')+(VEO[n]||'')+(av?'\n\nTe salió un aviso: «'+av+'».':'')+'\n\n'+g.t.replace(/^¡(Ya estás dentro|Mirad al cielo)! /,'')+(n<17?'\n\nToca «Volver a donde iba», hazlo y vuelve conmigo. O toca «Llamar» y te acompaño por voz mientras escribes.':'');da(g)});parent.postMessage({de:'estrella',lista:1},'*')}
 function corta(){calla();if(rec){rec.fuera=true;rec.abort();rec=null}}
 const dile=()=>parent!==self&&parent.postMessage({de:'estrella',tel},'*');
 // Cielo con estrellas volando
