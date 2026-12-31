@@ -541,7 +541,7 @@ function pregunta(t,i){if(B.classList.contains('habla'))return;$('chola').classL
  if(!i){const q=limpia(t);if(/\bme (peg|golpe|lastim|maltrat|toca)|hacen? dano|quiero morir|\babus/.test(q)){i='ayuda_ya';ayuda=true}else if(/idiota|estupid|pendej|\bput[oa]|mierda|cabron|chinga|culer|imbecil|gilipoll|\bcaca\b|callense|callate/.test(q))i='groserias';else i=ninoId(t)||PTE[pte++%2]}
  di(i,()=>{libre();if(ayuda)$('cq').textContent='Cuéntaselo ahora a un adulto. En peligro: 112 en España, 911 en México y Estados Unidos.'})}
 function llama(){vivo=true;tanda=0;window.apaga&&apaga();$('cring').classList.remove('no');$('cringT').textContent='Llamando a Oriente…';$('cq').textContent='';$('cdijo').textContent='';$('calt').hidden=true;$('p-llamada').classList.remove('escribe');$('cesc').textContent='Hacer mi propia pregunta';$('cholaN').textContent=$('nick').value.trim();chips();B.classList.add('habla');
- v.muted=true;v.src=ruta('hola');v.play().then(()=>{v.pause()}).catch(()=>{}).finally(()=>v.muted=false);// abre el permiso de sonido con este mismo toque
+ v.src=ruta('hola');v.play().catch(()=>{});v.pause();// abre el permiso de sonido con este mismo toque
  const m=++tk;carga('r-escucha').then(u=>{$('ce').src=u;$('ce').play().catch(()=>{})});
  setTimeout(()=>{if(vivo&&m===tk)$('cringT').textContent='¡Contestaron los Reyes!'},1300);
  setTimeout(()=>{if(!vivo||m!==tk)return;$('cring').classList.add('no');setTimeout(()=>vivo&&$('chola').classList.add('on'),900);di('hola',()=>{$('chola').classList.remove('on');$('cq').textContent='Ahora te toca a ti. ¡Pregúntales!'})},2400)}
