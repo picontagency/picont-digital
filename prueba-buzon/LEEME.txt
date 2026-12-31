@@ -9,7 +9,7 @@ CÓMO SE SUBE
 4. Vaciar la caché, si la hay, y probar el enlace en un móvil y en un ordenador.
 
 QUÉ HACE (una pantalla a la vez, solo avanza con el botón de abajo)
-1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 85 vídeos cortos). El botón de la carta se activa después de tres preguntas (variable nq).
+1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 85 vídeos cortos). Primero 52 preguntas ya escritas, por temas (TEMAS, en index.html); tras dos preguntas, «Siguiente» lleva a la pregunta propia, y después se activa la carta.
 2. Escribe tu carta: gusto, logro, carta, cómo viaja y autorización del adulto.
 3. Descarga: observatorio, saludo en vídeo, carta de los Reyes y botones de descarga.
 - El orden y los textos de los botones están en PAN, en index.html.
