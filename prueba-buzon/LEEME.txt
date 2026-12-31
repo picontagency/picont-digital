@@ -7,7 +7,7 @@ CÓMO SE SUBE
 3. Probar el enlace en un móvil y en un ordenador.
 
 QUÉ HACE (una pantalla a la vez, solo avanza con el botón de abajo)
-1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 83 vídeos cortos).
+1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 85 vídeos cortos).
 2. Escribe tu carta: gusto, logro, carta, cómo viaja y autorización del adulto.
 3. Descarga: observatorio, saludo en vídeo, carta de los Reyes y botones de descarga.
 - El orden y los textos de los botones están en PAN, en index.html.

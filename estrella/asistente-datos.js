@@ -43,7 +43,7 @@ ayuda:{t:'Un niño necesita ayuda',r:'Esto es más importante que la carta. Si h
 guia:{t:'Guíame paso a paso',r:'',k:[[/guia(me|r|nos)?\b|paso a paso|de la mano|acompana|llevame/,9]]},
 pantalla:{t:'¿Qué hago en esta pantalla?',r:'Dime qué estás viendo y te digo dónde tocar. ¿Es alguna de estas?',s:['p_correo','p_inicio','p_nombre','p_llamada','p_carta','p_cielo','p_saludo','p_aviso','p_blanco'],k:[[/esta pantalla|(le doy|doy|hago|le pico|pico|toco|hice|puse|di) (el |un )?(clic|click)|donde (le )?(doy|pico|toco|pongo|apachurro|aprieto|pulso|entro)|me (salio|sale|aparece|aparecio) (esto|algo|una cosa|otra cosa|un mensaje|una pantalla)|que (hago|sigue|toco) (aqui|ahora|despues)|que boton|(abro|abri) aqui|no se que hacer|estoy perdid|me perdi|ya entre|ya abri/,6]]},
 p_correo:{t:'Veo la página con un formulario',r:'Vas muy bien, es el principio. Escribe tu nombre, tus apellidos, tu país y tu correo, marca «Doy mi consentimiento» y toca «Quiero escribir la carta». Después abre tu correo: ahí te llega el enlace del Buzón.',s:['formulario','correo'],k:[[/veo (el |un )?formulario|pagina con un formulario|quiero escribir la carta|cuatro casillas/,8]]},
-p_inicio:{t:'Veo «Empezar»',r:'¡Ya estás dentro del Buzón! Toca el botón dorado «Empezar».',s:['p_nombre','ideas'],k:[[/empezar escribir|(veo|dice|sale) empezar|boton (de )?empezar/,8]]},
+p_inicio:{t:'Veo «EMPEZAR»',r:'¡Ya estás dentro del Buzón! Toca el botón amarillo «EMPEZAR».',s:['p_nombre','ideas'],k:[[/empezar escribir|(veo|dice|sale) empezar|boton (de )?empezar/,8]]},
 p_nombre:{t:'Me pregunta cómo me llaman',r:'Escribe el nombre de cariño de tu hijo, como le decís en casa, y toca «Llamar a los Reyes».',s:['p_llamada','nombre'],k:[[/nombre de carino|como te llaman|pregunta como me llaman/,8]]},
 p_llamada:{t:'Veo a los Reyes en la llamada',r:'Toca una de las preguntas azules y los Reyes contestan. También puedes tocar «Hacer mi propia pregunta». Cuando termines, toca «Escribir mi carta».',s:['ninos','p_carta'],k:[[/veo a los reyes|llamar a los reyes|(como|donde) (hablo|converso|platico|charlo|pregunto|puedo hablar).{0,15}(ellos|reyes)|hablar con los reyes|preguntar(les)? a los reyes/,12]]},
 p_carta:{t:'Estoy escribiendo la carta',r:'Son cinco pantallas cortas: qué te gusta, qué hiciste bien, la carta, cómo viaja y el permiso de mamá o papá. Contesta una y toca «Siguiente».',s:['ideas','p_aviso','nombre'],k:[[/boton de enviar la carta|estoy escribiendo la carta|queridos reyes/,8]]},
@@ -64,8 +64,8 @@ const GUIA=[
 {t:'¡Muy bien! Baja un poquito. Verás cuatro casillas: Nombre, Apellidos, País de residencia y Email. Llénalas con tus datos, los de mamá, papá o tutor. No pongas los de tu hijo.',q:'¿Ya llenaste las cuatro?',n:'Toca la primera casilla, la que dice «Nombre», y escribe. Luego toca la siguiente. Todas son obligatorias. Revisa que tu correo no tenga espacios y lleve la arroba.'},
 {t:'Debajo hay un cuadrito que dice «Doy mi consentimiento». Tócalo para marcarlo. Después toca el botón «Quiero escribir la carta».',q:'¿Ya le diste clic? ¿Qué te sale en la pantalla?',n:'Si el botón no avanza, falta algo: revisa las cuatro casillas y que el cuadrito del consentimiento esté marcado. Vuelve a tocar «Quiero escribir la carta».'},
 {t:'¡Perfecto! Ahora abre tu correo, el mismo que escribiste. Busca un mensaje de Religión en Libertad.',q:'¿Ya lo encontraste?',n:'Tranquilo, puede tardar unos minutos. Mira en spam, en correo no deseado o en promociones. Si no aparece, vuelve a la página, revisa que tu correo esté bien escrito y envíalo otra vez.'},
-{t:'Abre ese mensaje y toca el enlace que trae. Es la puerta del Buzón.',q:'¿Qué te sale? Debes ver a los tres Reyes y un botón dorado que dice «Empezar».',n:'Mantén el dedo sobre el enlace, cópialo y pégalo en Chrome o Safari. Si la pantalla sale en blanco, espera unos segundos y vuelve a cargarla.'},
-{t:'¡Ya estás dentro! Este es el momento de llamar a tu hijo. Juntos, tocad el botón dorado «Empezar».',q:'¿Ya os pregunta cómo te llaman en casa?',n:'El botón «Empezar» está en la portada, debajo de los tres pasos de colores. Tócalo una sola vez.'},
+{t:'Abre ese mensaje y toca el enlace que trae. Es la puerta del Buzón.',q:'¿Qué te sale? Debes ver a los tres Reyes y un botón amarillo que dice «EMPEZAR».',n:'Mantén el dedo sobre el enlace, cópialo y pégalo en Chrome o Safari. Si la pantalla sale en blanco, espera unos segundos y vuelve a cargarla.'},
+{t:'¡Ya estás dentro! Este es el momento de llamar a tu hijo. Juntos, tocad el botón amarillo «EMPEZAR».',q:'¿Ya os pregunta cómo te llaman en casa?',n:'El botón «EMPEZAR» está en la portada, debajo de los tres pasos de colores. Tócalo una sola vez.'},
 {t:'Escribe su nombre de cariño, como le decís en casa. Sin apellidos. Después toca «Llamar a los Reyes».',q:'¿Ya está sonando la llamada?',n:'Toca la casilla blanca y escribe, por ejemplo, Santi o Lupita. Si el botón de abajo está gris, falta el nombre.'},
 {t:'¡Los Reyes contestaron! Toca una pregunta azul y ellos te responden. Puedes hacer todas las que quieras. Cuando termines, toca «Escribir mi carta».',q:'¿Ya hablasteis con ellos?',n:'Las preguntas se encienden cuando los Reyes terminan de hablar. Si no se oye, sube el volumen y quita el modo silencio. También puedes tocar «Hacer mi propia pregunta».'},
 {t:'Elige lo que más te gusta hacer y toca «Siguiente». Los Reyes te lo dirán en el vídeo.',q:'¿Listo?',n:'Toca uno de los recuadros: se pone amarillo. Entonces se enciende «Siguiente».'},
@@ -73,7 +73,7 @@ const GUIA=[
 {t:'Lo más bonito: escribid juntos la carta. Podéis dar las gracias por algo bueno, pedir un deseo y acordaros de alguien que lo necesite. Al terminar, toca «Siguiente».',q:'Tomaos vuestro tiempo. Dime «listo» al terminar.',n:'Podéis empezar así: «Queridos Reyes Magos: gracias por este año. Me gustaría…». Si no se os ocurre nada, pregúntame qué escribir.'},
 {t:'Escoge cómo viaja tu carta: en globo, en el zapato o en el buzón real. Toca el dibujo y luego «Siguiente».',q:'¿Cuál escogiste? Dime «listo».',n:'Son tres dibujos. Toca uno y se pone amarillo.'},
 {t:'Que mamá, papá o el tutor marque la casilla. Después toca «Enviar mi carta».',q:'¿Ya salió volando la carta?',n:'Si «Enviar mi carta» está gris, falta marcar la casilla. Toca el cuadrito de la izquierda.'},
-{t:'¡Mirad al cielo! La estrella lleva la carta hasta Oriente. Cuando llegue, toca «Ver mi saludo» y sube el volumen.',q:'¿Ya los estáis viendo?',n:'Espera unos segundos. Cuando aparezca el observatorio, abajo sale el botón verde «Ver mi saludo».'},
+{t:'¡Mirad al cielo! La estrella lleva la carta hasta Oriente. Cuando llegue, toca «Ver mi saludo» y sube el volumen.',q:'¿Ya los estáis viendo?',n:'Espera unos segundos. Cuando aparezca el observatorio, abajo sale el botón amarillo «Ver mi saludo».'},
 {t:'Mira el saludo hasta el final. Cuando termine, toca «Ver mi carta».',q:'¿Ya terminó?',n:'El botón se enciende cuando acaba el vídeo. Si se detuvo, toca «Ver el saludo» otra vez. Si no se oye, sube el volumen.'},
 {t:'Esta es la carta que te escribieron los Reyes. Léela con tu familia y toca «Descargar».',q:'¿Ya la leísteis?',n:'Desliza el dedo hacia arriba sobre la carta para leerla completa. El botón «Descargar» está abajo.'},
 {t:'Guarda tu recuerdo: toca «Descargar mi vídeo» y «Descargar mi carta». También puedes mandarlo por WhatsApp. Al final, toca «Terminar».',q:'¿Se guardó?',n:'Si el botón del vídeo está apagado, vuelve atrás y mira el saludo completo. Usa Chrome o Safari actualizados.'},
@@ -85,6 +85,7 @@ const DELICADO=['fallecido','enfermo','papas_separados','miedo','abuelo_cielo','
 
 // Preguntas que hacen los niños y lo que contestan los Reyes
 const KIDS={
+equipo:"En el cielo hay un gran torneo: juegan los querubines y los serafines. ¡Nosotros le vamos al equipo de los Santos!",
 hora:"Llegamos de noche, cuando ya estás durmiendo. La hora es nuestro secreto. Acuéstate temprano, que la estrella nos guía.",
 burla_mi:"Lo sentimos mucho. Tú vales muchísimo. Cuéntaselo hoy a tu mamá, a tu papá o a tu maestra.",
 papas_discuten:"No es tu culpa. Cuéntales cómo te sientes y, si tienes miedo, díselo a otro adulto de confianza.",
@@ -161,6 +162,8 @@ p2:"Estamos leyendo las cartas de todos los niños y preparando el viaje, siguie
 p1:"¡Muy bien, gracias! Estamos muy contentos preparando los regalos para el 6 de enero."
 };
 const RQ=[
+[/\bequipos?\b|\b(a quien|a cual) le van|\ble van a\b|real madrid|\bbarca\b|barcelona|\bchivas\b|\btorneo/,'equipo'],
+[/\b(tienen|teneis|tienes|tuvieron|tuvisteis|tenian|estan|estuvieron|son|sois) (\w+ ){0,2}(espos|casad|novi|mujer|hijos|hijas|nietos)|\bsus? (esposas?|mujer|hijos)\b/,'familia'],
 [/(?:\b(a|sobre) que horas?\b)|(?:\bque hora\b)|(?:\bcuando (llegan|llegais|vienen|venis|van a (llegar|venir)|vais a (llegar|venir)))|(?:\bya (vienen|casi llegan))/,'hora'],
 [/(?:\bse (burlan|rien) de mi)|(?:\bme (molestan|dicen (tont|fe|gord|cosas)|hacen burla|insultan))|(?:\bno quieren jugar conmigo)/,'burla_mi'],
 [/(?:\b(papas|padres)\b.*(discut|pelean|gritan|enojan|enfadan))|(?:\b(discut|pelean|gritan).*(papas|padres))/,'papas_discuten'],
