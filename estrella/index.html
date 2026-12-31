@@ -61,7 +61,7 @@ header b small{display:block;font:600 12px Nunito,sans-serif;opacity:.85}*{-webk
 <form id="f"><input id="q" autocomplete="off" maxlength="300" placeholder="Escribe tu duda" aria-label="Escribe tu duda"><button class="oro">Enviar</button></form>
 </div>
 <section id="tel" role="dialog" aria-modal="true" aria-label="Llamada con Estrella"><svg class="cara" viewBox="0 0 200 200" aria-hidden="true"><use href="#cara"/><path class="boca" d="M80 112Q100 138 120 112Z" fill="#7a2340"/></svg><h2>Estrella de Belén</h2><div id="est" aria-live="polite"></div><div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="oi" aria-live="polite"></div><div id="dice"></div><div class="dos"><button id="hab" type="button">Tocar para hablar</button><button class="fin" id="fin" type="button">Colgar</button></div></section>
-<script src="asistente-datos.js"></script>
+<script src="asistente-datos.js?v=4"></script>
 <script>
 const $=i=>document.getElementById(i),log=$('log'),TTS='speechSynthesis'in window,SR=window.SpeechRecognition||window.webkitSpeechRecognition;let leer=false,fallos=0,ultima='';
 const chips=(ids,on)=>{const d=document.createElement('div');d.className='ch';ids.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=RES[id]?RES[id].t:id;b.onclick=()=>on(id);d.append(b)});return d};
