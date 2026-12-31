@@ -20,7 +20,7 @@ PRIVACIDAD
 
 VÍDEO DEL SALUDO
 - La app une en el navegador: intro.mp4, los clips que correspondan a lo que eligió la familia y outro.mp4, con el nombre de cariño escrito encima.
-- La lista de clips está en SEG, en index.html. Están los 25 clips (3 vías, 12 gustos y 10 logros), que dan 360 combinaciones, y un saludo general de reserva.
+- La lista de clips está en SEG, en index.html. Están los 28 clips (3 vías, 15 gustos y 10 logros), que dan 450 combinaciones, y un saludo general de reserva.
 - Al terminar, la familia guarda el vídeo completo y la cartita. Se crean en su propio dispositivo: no se envía ni se guarda nada en el servidor.
 
 ASISTENTE DE AYUDA
