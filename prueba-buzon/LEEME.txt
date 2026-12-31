@@ -2,12 +2,14 @@ Buzón de los Reyes Magos · Religión en Libertad
 Versión del 31 de diciembre de 2026 (clips completos)
 
 CÓMO SE SUBE
-1. Copiar esta carpeta completa al servidor. Es HTML estático: no necesita base de datos, PHP ni WordPress.
-2. En index.html, cambiar las dos direcciones de «og:image» por la definitiva (es la imagen que sale al compartir el enlace).
-3. Probar el enlace en un móvil y en un ordenador.
+1. Guardar una copia de la carpeta actual «apps/buzon-reyes-juego» del servidor, por si hiciera falta volver atrás.
+2. Sustituir todo su contenido por el de esta carpeta. La dirección sigue siendo la misma: https://religionenlibertad.info/apps/buzon-reyes-juego/
+   Así no hay que cambiar nada en el formulario ni en el correo automático.
+3. Es HTML estático: no necesita base de datos, PHP ni WordPress. La imagen para compartir ya apunta a religionenlibertad.info.
+4. Vaciar la caché, si la hay, y probar el enlace en un móvil y en un ordenador.
 
 QUÉ HACE (una pantalla a la vez, solo avanza con el botón de abajo)
-1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 85 vídeos cortos).
+1. Habla con los Reyes: nombre de cariño y videollamada con respuestas grabadas (carpeta «reyes», 85 vídeos cortos). El botón de la carta se activa después de tres preguntas (variable nq).
 2. Escribe tu carta: gusto, logro, carta, cómo viaja y autorización del adulto.
 3. Descarga: observatorio, saludo en vídeo, carta de los Reyes y botones de descarga.
 - El orden y los textos de los botones están en PAN, en index.html.
