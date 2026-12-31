@@ -26,3 +26,7 @@ ASISTENTE DE AYUDA
 
 AL TERMINAR LA CAMPAÑA
 - Basta con borrar la carpeta.
+
+
+ESTRELLA DE BELÉN (asistente virtual)
+Ya viene integrada: botón flotante «La Estrella te guía» en index.html, que abre asistente.html y asistente-datos.js. No necesita servidor, claves ni pagos. Para la llamada de voz, la página debe servirse por https y permitir el micrófono.

@@ -360,16 +360,7 @@ label.ok.nudge{animation:nudge .45s 2;box-shadow:0 0 0 3px #ffd977}
  </div>
 </section>
 
-<style>
-#mas{padding:64px 0;background:#141029;text-align:center}#mas h2{font-size:clamp(26px,4vw,42px)}
-.masv{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:24px;margin-top:24px}
-.masv video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}.masv p{margin:10px 0 0;font-weight:800;line-height:1.25}
-@media(max-width:560px){.masv{grid-template-columns:minmax(0,300px)}}
-</style>
-<section id="mas"><div class="wrap"><h2>Más vídeos de los Reyes</h2><div class="masv">
-<div><video controls playsinline preload="none" poster="adoracion.jpg" src="adoracion.mp4"></video><p>Así llegaron los Reyes Magos a adorar al Niño Jesús</p></div>
-<div><video controls playsinline preload="none" poster="nino-salon.jpg" src="nino-salon.mp4"></video><p>El niño que no estaba solo</p></div>
-</div><p class="small" style="margin-top:18px">Vídeos creados con inteligencia artificial.</p></div></section>
+
 
 <style>
 #magos{background:linear-gradient(180deg,#141029,#0a1230);padding:80px 0}
@@ -439,6 +430,16 @@ footer b{color:var(--gold2)}footer img{height:auto;width:210px;background:#fff;b
   <details><summary>¿Cómo quito la música?</summary><p>Con el botón de la esquina inferior izquierda.</p></details>
  </div>
 </section>
+<style>
+#mas{padding:64px 0;background:#141029;text-align:center}#mas h2{font-size:clamp(26px,4vw,42px)}
+.masv{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:24px;margin-top:24px}
+.masv video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}.masv p{margin:10px 0 0;font-weight:800;line-height:1.25}
+@media(max-width:560px){.masv{grid-template-columns:minmax(0,300px)}}
+</style>
+<section id="mas"><div class="wrap"><h2>Más vídeos de los Reyes</h2><div class="masv">
+<div><video controls playsinline preload="none" poster="adoracion.jpg" src="adoracion.mp4"></video><p>Así llegaron los Reyes Magos a adorar al Niño Jesús</p></div>
+<div><video controls playsinline preload="none" poster="nino-salon.jpg" src="nino-salon.mp4"></video><p>El niño que no estaba solo</p></div>
+</div><p class="small" style="margin-top:18px">Vídeos creados con inteligencia artificial.</p></div></section>
 
 <footer><img src="logo-rel.webp" alt="Religión en Libertad" width="500" height="66" loading="lazy"><p>El Buzón de los Reyes Magos es un juego en familia de <b>Religión en Libertad</b>. No guarda datos.</p>
 <nav><a href="https://religionenlibertad.info/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://religionenlibertad.info/politica-de-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></nav><p>© Fundación Nueva Evangelización para el siglo XXI</p></footer>
@@ -468,7 +469,7 @@ let unl=null;function unlock(){try{if(navigator.audioSession)navigator.audioSess
 function musicOn(){unlock();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!master){master=AC.createGain();master.gain.value=1.5;master.connect(AC.destination)}AC.resume();if(!mTimer)mTimer=setInterval(tick,210);mOn=true;$('music').classList.remove('off');$('music').setAttribute('aria-pressed','true');$('music').textContent='🔇 Quitar música'}catch(e){}}
 function musicOff(){clearInterval(mTimer);mTimer=null;mOn=false;$('music').classList.add('off');$('music').setAttribute('aria-pressed','false');$('music').textContent='♪ Poner música'}
 function duck(v){if(master&&AC)master.gain.setTargetAtTime(v,AC.currentTime,.2)}
-window.duck=duck;
+window.duck=duck;window.apaga=()=>apaga();
 // La música se apaga sola, suave, para no encimarse con el saludo
 function apaga(){if(!mOn)return;duck(.0001);setTimeout(()=>{musicOff();duck(1.5)},900)}
 $('music').addEventListener('click',()=>mOn?musicOff():musicOn());
@@ -488,11 +489,12 @@ const LOG={es:{valiente:'Sabemos que este año fuiste muy valiente ante algo dif
  en:{valiente:'We know you were very brave this year, facing something hard. We are so proud of you.',aprendio:'We heard you learned something new this year. What a great effort!',casa:'We heard you helped a lot at home. That brings joy to Baby Jesus.',hermano:'We heard you were a wonderful brother or sister and friend. That is true love.',escuela:'We heard you worked hard at school. Keep it up!',premio:'We heard you won a prize this year{p}. That medal shines all the way here in the East!'}};
 function lines(d){const es=d.lang!=='en',nm=d.nick;
  const L=[];
- const VIA={globo:['Tu globo llegó volando con tu carta hasta nuestro observatorio en Oriente','Your balloon flew your letter all the way to our observatory in the East'],zapato:['La estrella recogió tu carta de tu zapatito y la trajo a nuestro observatorio en Oriente','The star picked up your letter from your little shoe and brought it to our observatory in the East'],buzon:['Los pajes reales trajeron tu carta a nuestro observatorio en Oriente','The royal pages brought your letter to our observatory in the East']}[d.via||'globo'];
+ const VIA={globo:['Tu carta nos llegó volando en globo, guiada por la Estrella de Belén','Your letter flew to us in a balloon, guided by the Star of Bethlehem'],zapato:['La Estrella de Belén ya recogió la carta que dejaste en tu zapato','The Star of Bethlehem has picked up the letter you left in your shoe'],buzon:['La Estrella de Belén ya recogió tu carta en el Buzón, y ya la estamos leyendo','The Star of Bethlehem has picked up your letter from the mailbox, and we are reading it']}[d.via||'globo'];
  L.push(['Melchor',es?`¡Hola, ${nm}! Soy Melchor. ${VIA[0]}, gracias a Religión en Libertad.`:`Hello, ${nm}! I am Melchior. ${VIA[1]}, thanks to Religión en Libertad.`]);
  let g=d.gusto?(es?`Soy Gaspar. Ya vimos que te gusta mucho ${d.gusto}. ¡Nos alegra saberlo!`:`I am Caspar. We saw that you love ${d.gusto}. We love to play too!`):(es?'Soy Gaspar. Leímos tu carta con mucho cariño.':'I am Caspar. We read your letter with great love.');
  if(d.logro)g+=' '+LOG[es?'es':'en'][d.logro].replace('{p}',d.premio?(es?' en '+d.premio:' in '+d.premio):'');
  L.push(['Gaspar',g]);
+ if(es)L.push(['Los tres','¡Te felicitamos! Nos da mucho gusto ver tu buen corazón y que, con tus buenas acciones, buscas la santidad, como Jesús nos enseña. Tus regalos ya van en camino. Y recuerda: los regalos del cielo llegan de muchas maneras. Puede ser una sorpresa, un abrazo o una bendición.']);
  let b=es?`Soy Baltasar. Pórtate bien, ayuda en casa y no olvides ir con tu familia a adorar al Niño Jesús, como nosotros. ¡El 6 de enero nos vemos, ${nm}!`:`I am Balthazar. Be good, help at home, and go with your family to adore Baby Jesus, just like we did. See you on January 6, ${nm}!`;
  L.push(['Baltasar',b]);return L}
 
@@ -556,6 +558,10 @@ const SEG={via:{globo:'v-globo.mp4',zapato:'v-zapato.mp4',buzon:'v-buzon.mp4'},g
 const cv=$('cv'),cx=cv.getContext('2d'),vc=$('vclip'),MEM={};
 const logoV=new Image;logoV.src='logo-rel.webp';
 let vNick='',vList=[],vI=0,vivo=false,actx=null,adest=null,rec=null,saludo=null,t0=0;
+// Transición: el último cuadro de un clip se funde con el siguiente
+const fx=document.createElement('canvas');fx.width=720;fx.height=1280;let fT=0,vg=null;
+const foto=()=>{fx.getContext('2d').drawImage(cv,0,0);fT=-1;if(vg)vg.gain.setTargetAtTime(0,actx.currentTime,.03)};
+vc.addEventListener('playing',()=>{if(fT===-1)fT=performance.now();if(vg)vg.gain.setTargetAtTime(1,actx.currentTime,.06)});
 const trae=u=>MEM[u]||(MEM[u]=fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>u));
 function setV(n,d){vNick=(n||'').trim().slice(0,20)||'ti';d=d||D||{};
  const seg=['via','gusto','logro'].map(k=>SEG[k][d[k]]).filter(Boolean);
@@ -569,7 +575,8 @@ function pinta(){if(!vivo)return;
   const u=vList[vI],t=vc.currentTime;
   if(u==='intro.mp4'){cx.globalAlpha=Math.min(1,Math.max(0,(t-.3)/.5));sombra(24);txt('Mensaje de los Reyes Magos para',360,985,38,640,800,'#fff');txt(vNick,360,1085,104,640,900,'#ffd977');sombra(0);cx.globalAlpha=1}
   else if(u==='outro.mp4'){cx.globalAlpha=Math.min(1,Math.max(0,(t-2.2)/.6));sombra(26);txt(vNick+',',360,330,76,640,900,'#ffd977');txt('no dejes de creer',360,412,72,660,900,'#fff');sombra(0);chapa(1090);sombra(10);txt('Vídeo creado con inteligencia artificial',360,1210,22,640,700,'#fff');sombra(0);cx.globalAlpha=1}
-  else{const g=cx.createLinearGradient(0,826,0,1016);g.addColorStop(0,'#a31d2b');g.addColorStop(1,'#7a0f1c');cx.fillStyle=g;cx.strokeStyle='#ffd977';cx.lineWidth=5;cx.beginPath();cx.roundRect?cx.roundRect(60,826,600,190,24):cx.rect(60,826,600,190);cx.fill();cx.stroke();txt('¡Hola!',360,874,38,560,800,'#ffe9a8');txt(vNick,360,982,112,560,900,'#fff');chapa(1130)}}
+  else{const g=cx.createLinearGradient(0,826,0,1016);g.addColorStop(0,'#a31d2b');g.addColorStop(1,'#7a0f1c');cx.fillStyle=g;cx.strokeStyle='#ffd977';cx.lineWidth=5;cx.beginPath();cx.roundRect?cx.roundRect(60,826,600,190,24):cx.rect(60,826,600,190);cx.fill();cx.stroke();txt('¡Hola!',360,874,38,560,800,'#ffe9a8');txt(vNick,360,982,112,560,900,'#fff');chapa(1130)}
+  if(fT>0){const q=(performance.now()-fT)/650;if(q<1){cx.globalAlpha=.5+.5*Math.cos(Math.PI*q);cx.drawImage(fx,0,0);cx.globalAlpha=1}else fT=0}else if(fT===-1)cx.drawImage(fx,0,0)}
  requestAnimationFrame(pinta)}
 function chapa(y){if(!logoV.naturalWidth)return;const w=270,h=w*logoV.naturalHeight/logoV.naturalWidth;cx.fillStyle='#fff';cx.beginPath();cx.roundRect?cx.roundRect(360-w/2-26,y-14,w+52,h+28,40):cx.rect(360-w/2-26,y-14,w+52,h+28);cx.fill();cx.drawImage(logoV,360-w/2,y,w,h)}
 function graba(){rec=null;try{if(!window.MediaRecorder||!cv.captureStream||!adest)return;
@@ -579,12 +586,12 @@ function graba(){rec=null;try{if(!window.MediaRecorder||!cv.captureStream||!ades
  rec.onstop=()=>{if(!tr.length)return;const tipo=m.split(';')[0];saludo=new File(tr,'Saludo de los Reyes Magos para '+limpio(vNick)+(tipo==='video/mp4'?'.mp4':'.webm'),{type:tipo});$('vdl').disabled=false;$('vmsg').textContent='Tu vídeo está listo para guardar.'};
  rec.start(1000)}catch(e){rec=null}}
 const limpio=t=>t.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'ti';
-async function playV(){if(vivo)return;vI=0;vivo=true;$('vgo').classList.remove('on');$('vend').classList.remove('on');apaga();
- try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const s=actx.createMediaElementSource(vc);adest=actx.createMediaStreamDestination();s.connect(actx.destination);s.connect(adest)}actx.resume()}catch(e){}
+async function playV(){if(vivo)return;vI=0;fT=0;vivo=true;$('vgo').classList.remove('on');$('vend').classList.remove('on');apaga();
+ try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const s=actx.createMediaElementSource(vc);adest=actx.createMediaStreamDestination();vg=actx.createGain();s.connect(vg);vg.connect(actx.destination);vg.connect(adest)}actx.resume()}catch(e){}
  if(!saludo)$('vmsg').textContent='Al terminar el saludo podrás guardar el vídeo completo.';
  vc.src=vList[0];try{await vc.play()}catch(e){vivo=false;$('vgo').classList.add('on');return}
  if(!saludo)graba();pinta();if(!saludo&&!rec)$('vmsg').textContent='Este navegador no permite guardar el vídeo. Prueba con Chrome o Safari actualizados.'}
-vc.addEventListener('ended',async()=>{if(!vivo)return;if(vI<vList.length-1){vI++;const u=await trae(vList[vI]);vc.src=u;vc.play().catch(()=>fin());return}fin()});
+vc.addEventListener('ended',async()=>{if(!vivo)return;if(vI<vList.length-1){foto();vI++;const u=await trae(vList[vI]);vc.src=u;vc.play().catch(()=>fin());return}fin()});
 vc.addEventListener('error',()=>{if(vivo&&vI<vList.length-1){vI++;vc.src=vList[vI];vc.play().catch(()=>fin())}else if(vivo)fin()});
 function fin(){vivo=false;if(rec&&rec.state!=='inactive')rec.stop();rec=null;$('vend').classList.add('on')}
 document.addEventListener('visibilitychange',()=>{if(!vivo)return;if(document.hidden){vc.pause();if(rec&&rec.state==='recording')rec.pause()}else{vc.play().catch(()=>{});if(rec&&rec.state==='paused')rec.resume()}});
@@ -617,7 +624,7 @@ $('again').addEventListener('click',()=>{$('f').reset();$('premioBox').hidden=tr
 <script>
 {const b=document.querySelector('#f button[type=submit]'),m=document.getElementById('music');if(b&&m&&'IntersectionObserver'in window)new IntersectionObserver(e=>m.classList.toggle('tapa',e[0].isIntersecting)).observe(b)}
 </script>
-<style>#estBtn{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;font:800 16px Nunito,sans-serif;background:#ffd977;color:#33154a;border:0;border-radius:999px;padding:8px 18px 8px 8px;min-height:52px;cursor:pointer;box-shadow:0 6px 22px #0008}#estBtn.llam{outline:4px solid #fff6de}#estBtn svg{width:40px;height:40px}#estD{padding:0;border:0;border-radius:22px;width:min(440px,100vw);height:min(760px,100dvh);max-width:none;max-height:none;overflow:hidden;background:#3d1b50;margin:auto 12px 12px auto}#estD::backdrop{background:#0009}#estD iframe{width:100%;height:calc(100% - 46px);border:0;display:block}#estD button{width:100%;height:46px;border:0;background:#fff6de;color:#33154a;font:800 16px Nunito,sans-serif;cursor:pointer}@media(max-width:600px){#estD{margin:0;width:100vw;height:100dvh;border-radius:0}}</style>
+<style>#estBtn{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;font:800 16px Nunito,sans-serif;background:#ffd977;color:#33154a;border:0;border-radius:999px;padding:8px 18px 8px 8px;min-height:52px;cursor:pointer;box-shadow:0 6px 22px #0008}@media(max-width:700px){body:has(#video.on) #estBtn:not(.llam){font-size:0;gap:0;padding:6px;/*mini*/}}#estBtn.llam{outline:4px solid #fff6de}#estBtn svg{width:40px;height:40px}#estD{padding:0;border:0;border-radius:22px;width:min(440px,100vw);height:min(760px,100dvh);max-width:none;max-height:none;overflow:hidden;background:#3d1b50;margin:auto 12px 12px auto}#estD::backdrop{background:#0009}#estD iframe{width:100%;height:calc(100% - 46px);border:0;display:block}#estD button{width:100%;height:46px;border:0;background:#fff6de;color:#33154a;font:800 16px Nunito,sans-serif;cursor:pointer}@media(max-width:600px){#estD{margin:0;width:100vw;height:100dvh;border-radius:0}}</style>
 <button id="estBtn" type="button"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 26 121 73 172 79 134 113 145 163 100 137 55 163 66 113 28 79 79 73Z" fill="#fff6de" stroke="#fff6de" stroke-width="24" stroke-linejoin="round"/><ellipse cx="82" cy="94" rx="8" ry="10" fill="#33154a"/><ellipse cx="118" cy="94" rx="8" ry="10" fill="#33154a"/><path d="M80 112Q100 136 120 112Z" fill="#7a2340"/></svg>La Estrella te guía</button><dialog id="estD" aria-label="Asistente Estrella de Belén"><button type="button">✕ Volver a la carta</button></dialog>
 <script>(()=>{const $=i=>document.getElementById(i),d=$('estD'),b=$('estBtn'),txt=b.lastChild;let f=null,tel=false,rel=0;
 // En qué paso va la familia. A la Estrella solo se le manda el número de paso, nunca lo que escriben
