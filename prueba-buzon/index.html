@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buzón Real de los Reyes Magos</title>
+<meta name="robots" content="noindex"><title>Buzón Real de los Reyes Magos</title>
 <meta name="description" content="Escribe la carta de tu hijo a los Reyes Magos y recibe su respuesta con su nombre. Un juego en familia, gratuito, de Religión en Libertad.">
 <meta property="og:title" content="Buzón de los Reyes Magos · Religión en Libertad">
 <meta property="og:description" content="Escribe la carta de tu hijo y Melchor, Gaspar y Baltasar os responderán con su nombre. Servicio totalmente gratuito.">
@@ -614,7 +614,7 @@ $('again').addEventListener('click',()=>{$('f').reset();$('premioBox').hidden=tr
 <script>
 {const b=document.querySelector('#f button[type=submit]'),m=document.getElementById('music');if(b&&m&&'IntersectionObserver'in window)new IntersectionObserver(e=>m.classList.toggle('tapa',e[0].isIntersecting)).observe(b)}
 </script>
-<style>#estBtn{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;font:800 16px Nunito,sans-serif;background:#ffd977;color:#33154a;border:0;border-radius:999px;padding:8px 18px 8px 8px;min-height:52px;cursor:pointer;box-shadow:0 6px 22px #0008}#estBtn.llam{background:#fff6de;outline:4px solid #ffd977}#estBtn svg{width:40px;height:40px}#estD{padding:0;border:0;border-radius:22px;width:min(440px,100vw);height:min(760px,100dvh);max-width:none;max-height:none;overflow:hidden;background:#3d1b50;margin:auto 12px 12px auto}#estD::backdrop{background:#0009}#estD iframe{width:100%;height:calc(100% - 46px);border:0;display:block}#estD button{width:100%;height:46px;border:0;background:#fff6de;color:#33154a;font:800 16px Nunito,sans-serif;cursor:pointer}@media(max-width:600px){#estD{margin:0;width:100vw;height:100dvh;border-radius:0}}</style>
+<style>#estBtn{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;font:800 16px Nunito,sans-serif;background:#ffd977;color:#33154a;border:0;border-radius:999px;padding:8px 18px 8px 8px;min-height:52px;cursor:pointer;box-shadow:0 6px 22px #0008}#estBtn.llam{outline:4px solid #fff6de}#estBtn svg{width:40px;height:40px}#estD{padding:0;border:0;border-radius:22px;width:min(440px,100vw);height:min(760px,100dvh);max-width:none;max-height:none;overflow:hidden;background:#3d1b50;margin:auto 12px 12px auto}#estD::backdrop{background:#0009}#estD iframe{width:100%;height:calc(100% - 46px);border:0;display:block}#estD button{width:100%;height:46px;border:0;background:#fff6de;color:#33154a;font:800 16px Nunito,sans-serif;cursor:pointer}@media(max-width:600px){#estD{margin:0;width:100vw;height:100dvh;border-radius:0}}</style>
 <button id="estBtn" type="button"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 26 121 73 172 79 134 113 145 163 100 137 55 163 66 113 28 79 79 73Z" fill="#fff6de" stroke="#fff6de" stroke-width="24" stroke-linejoin="round"/><ellipse cx="82" cy="94" rx="8" ry="10" fill="#33154a"/><ellipse cx="118" cy="94" rx="8" ry="10" fill="#33154a"/><path d="M80 112Q100 136 120 112Z" fill="#7a2340"/></svg>La Estrella te guía</button><dialog id="estD" aria-label="Asistente Estrella de Belén"><button type="button">Volver a la carta</button></dialog>
 <script>(()=>{const $=i=>document.getElementById(i),d=$('estD'),b=$('estBtn'),txt=b.lastChild;let f=null,tel=false,rel=0;
 // En qué paso va la familia. A la Estrella solo se le manda el número de paso, nunca lo que escriben
