@@ -32,7 +32,7 @@ input{flex:1;min-width:0;font:17px Nunito,sans-serif;padding:11px 18px;border-ra
 .p{margin:0;padding:4px 16px 11px;font-size:13px;color:#ead9f2;background:#2a1140e6;text-align:center}
 #tel{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#7b4694,#3d1b50 60%,#22102f);overflow:auto}
 #tel.on{display:flex}#tel .cara{width:min(210px,46vw)}#tel h2{font-size:36px;margin:8px 0 0}#est{font-size:21px;font-weight:800;color:#ffd977;min-height:1.5em;margin:4px 0 10px}
-#dice{max-width:30em;min-height:5.6em;font-size:19px;white-space:pre-line}#tel .dos{margin:16px 0 0}.fin{background:#fff6de;color:#33154a;border-color:#fff6de}
+#dice{max-width:30em;min-height:5.6em;font-size:19px;white-space:pre-line}#dice a{color:#ffd977;font-weight:900;display:inline-block;padding:12px 0;font-size:21px}#tel .dos{margin:16px 0 0}.fin{background:#fff6de;color:#33154a;border-color:#fff6de}
 .boca{transform-box:fill-box;transform-origin:50% 20%}.habla .boca{animation:b .32s infinite alternate}.oye svg.cara{animation:o 1.4s infinite alternate ease-in-out}
 @keyframes b{to{transform:scaleY(.35)}}@keyframes o{to{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.habla .boca,.oye svg.cara{animation:none}}
@@ -55,13 +55,19 @@ const $=i=>document.getElementById(i),log=$('log'),TTS='speechSynthesis'in windo
 const chips=(ids,on)=>{const d=document.createElement('div');d.className='ch';ids.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=RES[id]?RES[id].t:id;b.onclick=()=>on(id);d.append(b)});return d};
 const correo=q=>['Escribir a una persona','mailto:'+CONTACTO+'?subject='+encodeURIComponent('Ayuda con el Buzón de los Reyes Magos')+'&body='+encodeURIComponent('Hola:\n\nMi duda es: '+(q||'')+'\n\nMi móvil u ordenador es: \n')];
 // Decide la respuesta: {t texto, s sugerencias, l enlace}
-let paso=-1;const SIG=['Listo, siguiente','Repetir el paso','Tengo un problema','Salir de la guía'];
-function guia(n){fallos=0;if(n>=GUIA.length)n=GUIA.length-1;paso=n;const g=GUIA[n],fin=n===GUIA.length-1;if(fin)paso=-1;return{t:g.t+(g.q?'\n\n'+g.q:''),l:g.l,o:fin?null:SIG,s:fin?['otro','descargar','cultura']:null}}
-const vuelve=r=>paso<0?r:{...r,s:null,o:['Seguir con el paso '+(paso+1),'Salir de la guía']};
+let paso=-1;const SIG=['Sí, ya','No me sale','Repetir','Salir de la guía'];
+function guia(n){fallos=0;aparte=false;if(n>=GUIA.length)n=GUIA.length-1;paso=n;const g=GUIA[n],fin=n===GUIA.length-1;if(fin)paso=-1;return{t:g.t+(g.q?'\n\n'+g.q:''),l:g.l,o:fin?null:SIG,s:fin?['otro','descargar','cultura']:null}}
+let aparte=false;const vuelve=r=>paso<0?r:(aparte=true,{...r,t:r.t+'\n\n¿Seguimos con la carta?',s:null,o:['Seguir con el paso '+(paso+1),'Salir de la guía']});
 function pensar(q){ultima=q;const t=limpia(q);
  if(paso>=0){if(/^salir|terminar la guia|ya no quiero/.test(t)){paso=-1;return{t:'De acuerdo. Aquí sigo para lo que necesites.',s:['pasos','correo','cultura','persona']}}
-  if(/repet|repite|otra vez|seguir con el paso|continu(a|emos)|^sigue$/.test(t))return guia(paso);
-  if(/^(ya |si |ok |vale )?(listo|lista|siguiente|hecho|ya|si|ok|vale|ya esta|ya quedo|ya lo (hice|encontre|envie|tengo|vimos)|ya la envi\w+|adelante|lo tengo|perfecto)( siguiente| ya| gracias| estrella)*$/.test(t))return guia(paso+1);
+  if(/repet|repite|otra vez|como dijiste|que dijiste|seguir con el paso|continu(a|emos)|^sigue$/.test(t))return guia(paso);
+  const si=/^(si|ya|listo|lista|ok|vale|hecho|siguiente|adelante|perfecto|claro|aja|correcto|bien|muy bien|exacto|lo tengo)\b/.test(t)||/^(el |la |en )?(globo|zapato|buzon)/.test(t)||/\bya (lo |la |le |los |las |me |se |nos )*(hice|di|puse|llene|marque|envie|mande|encontre|tengo|abri|abrio|vi|vimos|salio|salieron|sale|esta|quedo|guardo|guarde|escribi|escribimos|elegi|elegimos|termine|terminamos|aparecio)/.test(t);
+  const no=/^no\b|\bno (me |le |lo |la |se |nos )*(sale|salio|aparece|deja|llega|llego|encuentro|veo|abre|avanza|guarda|guardo|puedo|entiendo)|todavia no|aun no|^nada/.test(t);
+  const v=buscar(q);
+  if(v in SALTA&&SALTA[v]!==paso)return guia(SALTA[v]);
+  if(no&&!DELICADO.includes(ninoId(q))){fallos=0;return{t:'No te preocupes, lo hacemos juntos.\n'+GUIA[paso].n+'\n\n¿Ya te salió?',o:['Sí, ya','Me salió un aviso','Hablar con una persona','Salir de la guía']}}
+  if(si&&aparte)return guia(paso);
+  if(si&&(!v||t.split(' ').length<6||v in SALTA))return guia(paso+1);
   if(/tengo un problema/.test(t))return{t:'Tranquilo, lo resolvemos. Dime con tus palabras qué pasa. Por ejemplo: «no me llega el correo» o «me salió un aviso».',o:['No me llega el correo','¿Qué hago en esta pantalla?','Me salió un aviso','Seguir con el paso '+(paso+1)]}}
  const k=ninoId(q),id=buscar(q);if(id==='ayuda')return por(id);
  if(DELICADO.includes(k)){fallos=0;return vuelve({t:'Lo siento. A un niño, los Reyes le dirían con cariño:\n«'+KIDS[k]+'»',s:['persona','cultura']})}
@@ -87,16 +93,16 @@ const calla=()=>{turno++;TTS&&speechSynthesis.cancel()};
 $('voz').onclick=()=>{leer=!leer;$('voz').setAttribute('aria-pressed',leer);$('voz').textContent=leer?'No leer':'Leer';if(leer){const a=[...log.querySelectorAll('.a')].pop();if(a)decir(a.firstChild.textContent)}else calla()};
 // Llamada de voz: escucha, contesta y vuelve a escuchar
 let tel=false,rec=null,mudos=0;const T=$('tel'),estado=(t,c)=>{$('est').textContent=t;T.classList.toggle('habla',c==='habla');T.classList.toggle('oye',c==='oye')};
-function habla(t){if(!tel)return;estado('Estrella está hablando',"habla");$('dice').textContent=t;$('hab').textContent='Interrumpir y hablar';decir(t,()=>{if(tel)oye()})}
+function habla(t,l){if(!tel)return;estado('Estrella está hablando',"habla");$('dice').textContent=t;if(l){const a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];$('dice').append('\n',a)}$('hab').textContent='Interrumpir y hablar';decir(t,()=>{if(tel)oye()})}
 function pausa(t){estado(t);$('hab').textContent='Tocar para hablar'}
 function oye(){if(!tel)return;if(!SR){pausa('');$('dice').textContent='Este navegador no me deja oírte. Ábreme en Chrome o Safari, o cuelga y escríbeme.';$('hab').hidden=true;return}
  if(rec)return;const r=rec=new SR();r.lang=voz?voz.lang:'es-ES';let oido='',err='';r.onresult=e=>{oido=e.results[0][0].transcript;r.stop()};r.onerror=e=>err=e.error;
- r.onend=()=>{if(rec===r)rec=null;if(!tel||r.fuera)return;if(oido){mudos=0;add(oido,'u');const x=pensar(oido);da(x);habla(x.t);return}
+ r.onend=()=>{if(rec===r)rec=null;if(!tel||r.fuera)return;if(oido){mudos=0;add(oido,'u');const x=pensar(oido);da(x);habla(x.t,x.l);return}
   if(err==='not-allowed'||err==='service-not-allowed'){pausa('No tengo permiso de micrófono');$('dice').textContent='Permite el micrófono en tu navegador y toca «Tocar para hablar». Si me abriste desde WhatsApp o Facebook, ábreme en Chrome o Safari.';return}
   if(++mudos<3)oye();else{mudos=0;pausa('Aquí sigo');$('dice').textContent='Cuando quieras, toca «Tocar para hablar».'}};
  try{r.start();estado('Te escucho…','oye');$('hab').textContent='Te escucho…'}catch(e){rec=null;pausa('Toca para hablar')}}
 function cuelga(){tel=false;calla();if(rec){rec.fuera=true;rec.abort();rec=null}T.classList.remove('on','habla','oye');document.querySelector('.llama')?.focus()}
-document.querySelectorAll('.llama').forEach(b=>b.onclick=()=>{tel=true;mudos=0;$('hab').hidden=false;T.classList.add('on');$('fin').focus();habla('¡Hola! Soy la Estrella de Belén, tu asistente virtual. Guié a los Reyes hasta Jesús, y ahora te guío a ti. Di «guíame» y vamos paso a paso, o pregúntame lo que quieras.')});
+document.querySelectorAll('.llama').forEach(b=>b.onclick=()=>{tel=true;mudos=0;$('hab').hidden=false;T.classList.add('on');$('fin').focus();habla('¡Hola! Soy la Estrella de Belén, tu asistente virtual. Guié a los Reyes hasta Jesús, y ahora te guío a ti. Di «guíame» y te llevo de la mano, o pregúntame lo que quieras.')});
 $('hab').onclick=()=>{if(rec)return;calla();oye()};$('fin').onclick=cuelga;addEventListener('keydown',e=>e.key==='Escape'&&tel&&cuelga());addEventListener('pagehide',()=>tel&&cuelga());
 // Cielo con estrellas volando
 (()=>{const c=$('cielo'),x=c.getContext('2d');let W,H,S;const n=()=>{W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(90,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,v:Math.random()*.35+.1,f:Math.random()*6}))};n();addEventListener('resize',n);const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let fug=[];
