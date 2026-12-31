@@ -1,0 +1,28 @@
+Buzón de los Reyes Magos · Religión en Libertad
+Versión del 31 de diciembre de 2026 (clips completos)
+
+CÓMO SE SUBE
+1. Copiar esta carpeta completa al servidor. Es HTML estático: no necesita base de datos, PHP ni WordPress.
+2. En index.html, cambiar las dos direcciones de «og:image» por la definitiva (es la imagen que sale al compartir el enlace).
+3. Probar el enlace en un móvil y en un ordenador.
+
+QUÉ HACE
+- La familia escribe la carta, ve la animación, recibe el vídeo de los Reyes y la carta de respuesta.
+- Al final puede enviarla por WhatsApp, recibirla por correo, descargar el vídeo o escribir otra.
+
+PRIVACIDAD
+- No pide correo ni guarda datos. No usa cookies ni almacenamiento local, y no llama a ningún servicio externo.
+- WhatsApp y correo se abren en la aplicación del propio usuario.
+- El enlace compartido lleva el nombre de cariño después del signo #, que el navegador no envía al servidor.
+- Lleva «noindex» para que no aparezca en buscadores. Se quita borrando esa línea en index.html.
+
+VÍDEO DEL SALUDO
+- La app une en el navegador: intro.mp4, los clips que correspondan a lo que eligió la familia y outro.mp4, con el nombre de cariño escrito encima.
+- La lista de clips está en SEG, en index.html. Están los 25 clips (3 vías, 12 gustos y 10 logros), que dan 360 combinaciones, y un saludo general de reserva.
+- Al terminar, la familia guarda el vídeo completo y la cartita. Se crean en su propio dispositivo: no se envía ni se guarda nada en el servidor.
+
+ASISTENTE DE AYUDA
+- asistente.html y asistente-datos.js. Se puede enlazar desde cualquier página o insertar con un iframe con allow="microphone".
+
+AL TERMINAR LA CAMPAÑA
+- Basta con borrar la carpeta.

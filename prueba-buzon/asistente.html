@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Estrella de Belén, asistente del Buzón de los Reyes Magos</title>
+<meta name="description" content="Dudas para escribir la carta a los Reyes Magos. Pregúntale a Estrella de Belén, por texto o por voz. Gratis.">
+<meta property="og:title" content="Pregúntale a Estrella de Belén"><meta property="og:description" content="Dudas para escribir la carta a los Reyes Magos. Te ayuda por texto o por voz. Gratis y a cualquier hora.">
+<style>
+@font-face{font-family:Nunito;src:url(nunito-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:18px/1.45 Nunito,system-ui,sans-serif;color:#fff8ea;background:radial-gradient(circle at 50% 0,#6b3a82,#3d1b50 48%,#22102f);overflow:hidden}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#app{position:relative;z-index:1;height:100%;max-width:720px;margin:auto;display:flex;flex-direction:column}
+button{font:800 17px Nunito,sans-serif;cursor:pointer;border-radius:999px;border:2px solid #ffd97799;background:#3a1a4ecc;color:#fff8ea;padding:10px 18px;min-height:48px}
+button:hover{background:#54296e}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffe7a6;outline-offset:3px}
+.oro{background:#ffd977;color:#33154a;border-color:#ffd977}.oro:hover{background:#ffe59d}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#2a1140e6;border-bottom:1px solid #ffd97744}
+header .cara{width:46px;height:46px;flex:none}header b{font-size:19px;line-height:1.1;flex:1}
+header button{padding:6px 14px;font-size:15px;min-height:44px}
+body.ini header{display:none}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+#ini{text-align:center;display:flex;flex-direction:column;align-items:center;margin:auto 0;padding:4px 0 10px}
+#ini .cara{width:min(128px,27vw)}#ini h1{font-size:clamp(33px,8.6vw,50px);line-height:1.04;margin:4px 0 6px;font-weight:900}#ini h1 em{font-style:normal;color:#ffd977}
+#ini p{margin:0 0 16px;font-size:clamp(18px,4.8vw,22px);max-width:26em}
+.dos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}.dos button{font-size:20px;padding:13px 26px;display:flex;align-items:center;gap:10px}.dos svg{width:24px;height:24px}
+.reyes{width:min(270px,58vw);height:auto;margin:-16px 0 0;display:block;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.rel{margin-top:18px;background:#fff;border-radius:12px;padding:9px 16px}.rel img{height:22px;display:block}
+.ch{display:flex;flex-wrap:wrap;gap:8px}#ini .ch{justify-content:center;max-width:600px}.ch button{font-size:16px;padding:8px 15px}
+.m{max-width:88%;padding:12px 16px;border-radius:20px;white-space:pre-line;overflow-wrap:anywhere}
+.a{background:#fff6de;color:#33154a;align-self:flex-start;border-bottom-left-radius:5px}.u{background:#ffd977;color:#33154a;align-self:flex-end;border-bottom-right-radius:5px;font-weight:700}
+.a a{color:#6a2c86;font-weight:900}
+form{display:flex;gap:8px;padding:12px 14px 6px;background:#2a1140e6}
+input{flex:1;min-width:0;font:17px Nunito,sans-serif;padding:11px 18px;border-radius:999px;border:2px solid #ffd977;background:#fff;color:#33154a}
+.p{margin:0;padding:4px 16px 11px;font-size:13px;color:#ead9f2;background:#2a1140e6;text-align:center}
+#tel{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#7b4694,#3d1b50 60%,#22102f);overflow:auto}
+#tel.on{display:flex}#tel>*{flex-shrink:0}#tel{justify-content:safe center}#tel .cara{width:min(170px,34vw)}#tel h2{font-size:36px;margin:8px 0 0}#est{font-size:21px;font-weight:800;color:#ffd977;min-height:1.5em;margin:4px 0 10px}
+#dice{max-width:30em;min-height:5.6em;font-size:19px;white-space:pre-line}#dice a{color:#ffd977;font-weight:900;display:inline-block;padding:12px 0;font-size:21px}#tel .dos{margin:16px 0 0}.fin{background:#fff6de;color:#33154a;border-color:#fff6de}
+.boca{transform-box:fill-box;transform-origin:50% 20%}.habla .boca{animation:b .32s infinite alternate}.oye svg.cara{animation:o 1.4s infinite alternate ease-in-out}
+@keyframes b{to{transform:scaleY(.35)}}@keyframes o{to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.habla .boca,.oye svg.cara{animation:none}}
+</style></head><body class="ini">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cara" viewBox="0 0 200 200"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="100" fill="url(#g)"/><path d="M100 26 121 73 172 79 134 113 145 163 100 137 55 163 66 113 28 79 79 73Z" fill="#ffd34d" stroke="#ffd34d" stroke-width="24" stroke-linejoin="round"/><path d="M100 33 116 75" stroke="#fff3c4" stroke-width="7" stroke-linecap="round" opacity=".7"/><ellipse cx="82" cy="94" rx="7.5" ry="10" fill="#33154a"/><ellipse cx="118" cy="94" rx="7.5" ry="10" fill="#33154a"/><circle cx="84.500" cy="90" r="2.800" fill="#fff"/><circle cx="120.500" cy="90" r="2.800" fill="#fff"/><circle cx="67" cy="110" r="8" fill="#ff9d6b" opacity=".6"/><circle cx="133" cy="110" r="8" fill="#ff9d6b" opacity=".6"/></symbol></svg>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<div id="app">
+<header><svg class="cara" viewBox="0 0 200 200" aria-hidden="true"><use href="#cara"/><path d="M82 112Q100 134 118 112Z" fill="#7a2340"/></svg><b>Estrella de Belén</b><button id="voz" type="button" aria-pressed="false">Leer</button><button class="oro llama" type="button">Llamar</button></header>
+<main id="log" aria-live="polite"><section id="ini"><svg class="cara" viewBox="0 0 200 200" role="img" aria-label="Estrella sonriente"><use href="#cara"/><path d="M82 112Q100 134 118 112Z" fill="#7a2340"/></svg>
+<img class="reyes" src="reyes-960.webp" alt="Los tres Reyes Magos" width="960" height="602">
+<h1>¡Hola! Soy la<br><em>Estrella de Belén</em></h1><p>¡Qué gusto que sigas la luz de esperanza de mi estrella! ¿Te guío, paso a paso, para escribir tu carta a los Reyes Magos?</p>
+<div class="dos"><button class="oro llama" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15.500 15.500 0 0 0 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg>Llamada de voz</button><button id="esc" type="button">Guíame paso a paso</button></div>
+<div class="ch" id="chi"></div><div class="rel"><img src="logo-rel.webp" alt="Religión en Libertad"></div></section></main>
+<form id="f"><input id="q" autocomplete="off" maxlength="300" placeholder="Escribe tu duda" aria-label="Escribe tu duda"><button class="oro">Enviar</button></form>
+<p class="p">Asistente virtual: respuestas automáticas y gratuitas. No des datos personales de tu hijo. En la llamada, la voz la procesa tu navegador.</p></div>
+<section id="tel" role="dialog" aria-modal="true" aria-label="Llamada con Estrella"><svg class="cara" viewBox="0 0 200 200" aria-hidden="true"><use href="#cara"/><path class="boca" d="M80 112Q100 138 120 112Z" fill="#7a2340"/></svg><h2>Estrella de Belén</h2><div id="est" aria-live="polite"></div><div id="dice"></div><div class="dos"><button id="hab" type="button">Tocar para hablar</button><button class="fin" id="fin" type="button">Colgar</button></div></section>
+<script src="asistente-datos.js"></script>
+<script>
+const $=i=>document.getElementById(i),log=$('log'),TTS='speechSynthesis'in window,SR=window.SpeechRecognition||window.webkitSpeechRecognition;let leer=false,fallos=0,ultima='';
+const chips=(ids,on)=>{const d=document.createElement('div');d.className='ch';ids.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=RES[id]?RES[id].t:id;b.onclick=()=>on(id);d.append(b)});return d};
+const correo=q=>['Escribir a una persona','mailto:'+CONTACTO+'?subject='+encodeURIComponent('Ayuda con el Buzón de los Reyes Magos')+'&body='+encodeURIComponent('Hola:\n\nMi duda es: '+(q||'')+'\n\nMi móvil u ordenador es: \n')];
+// Decide la respuesta: {t texto, s sugerencias, l enlace}
+let paso=-1;const SIG=['Sí, ya','No me sale','Repetir','Salir de la guía'];
+function guia(n){fallos=0;aparte=false;if(n>=GUIA.length)n=GUIA.length-1;paso=n;const g=GUIA[n],fin=n===GUIA.length-1;if(fin)paso=-1;return{t:g.t+(g.q?'\n\n'+g.q:''),l:g.l,o:fin?null:SIG,s:fin?['otro','descargar','cultura']:null}}
+let aparte=false,suPaso=-1;const FUERA=/en=pagina/.test(location.search),DENTRO=parent!==self&&!FUERA;const vuelve=r=>paso<0?r:(aparte=true,{...r,t:r.t+'\n\n¿Seguimos con la carta?',s:null,o:['Seguir con el paso '+(paso+1),'Salir de la guía']});
+function pensar(q){ultima=q;const t=limpia(q);
+ if(paso>=0){if(/^salir|terminar la guia|ya no quiero/.test(t)){paso=-1;return{t:'De acuerdo. Aquí sigo para lo que necesites.',s:['pasos','correo','cultura','persona']}}
+  if(/repet|repite|otra vez|como dijiste|que dijiste|seguir con el paso|continu(a|emos)|^sigue$/.test(t))return guia(paso);
+  const si=/^(si|ya|listo|lista|ok|vale|hecho|siguiente|adelante|perfecto|claro|aja|correcto|bien|muy bien|exacto|lo tengo)\b/.test(t)||/^(el |la |en )?(globo|zapato|buzon)/.test(t)||/\bya (lo |la |le |los |las |me |se |nos )*(hice|di|puse|llene|marque|envie|mande|encontre|tengo|abri|abrio|vi|vimos|salio|salieron|sale|esta|quedo|guardo|guarde|escribi|escribimos|elegi|elegimos|termine|terminamos|aparecio)/.test(t);
+  const no=/^no\b|\bno (me |le |lo |la |se |nos )*(sale|salio|aparece|deja|llega|llego|encuentro|veo|abre|avanza|guarda|guardo|puedo|entiendo)|todavia no|aun no|^nada/.test(t);
+  const v=buscar(q);
+  if(v in SALTA&&SALTA[v]!==paso)return guia(SALTA[v]);
+  if(no&&!DELICADO.includes(ninoId(q))){fallos=0;return{t:'No te preocupes, lo hacemos juntos.\n'+GUIA[paso].n+'\n\n¿Ya te salió?',o:['Sí, ya','Me salió un aviso','Hablar con una persona','Salir de la guía']}}
+  if(si&&aparte)return guia(paso);
+  if(si&&(!v||t.split(' ').length<6||v in SALTA))return guia(paso+1);
+  if(/tengo un problema/.test(t))return{t:'Tranquilo, lo resolvemos. Dime con tus palabras qué pasa. Por ejemplo: «no me llega el correo» o «me salió un aviso».',o:['No me llega el correo','¿Qué hago en esta pantalla?','Me salió un aviso','Seguir con el paso '+(paso+1)]}}
+ const k=ninoId(q),id=buscar(q);if(id==='ayuda')return por(id);
+ if(DELICADO.includes(k)){fallos=0;return vuelve({t:'Lo siento. A un niño, los Reyes le dirían con cariño:\n«'+KIDS[k]+'»',s:['persona','cultura']})}
+ if(k==='hora'&&/lleg|vien|venir/.test(t)&&!/correo|mail|cabalgata/.test(t)||k==='cuantos_regalos'&&/pedir/.test(t)){fallos=0;return vuelve({t:'Los Reyes contestan:\n«'+KIDS[k]+'»',s:['zapatos','ninos']})}
+ if(id==='guia')return guia(DENTRO?Math.max(5,suPaso):FUERA?1:0);if(id)return vuelve(por(id));const n=ninos(q);
+ if(n){fallos=0;return vuelve({t:'Si te lo pregunta tu hijo, los Reyes contestarían:\n«'+n+'»',s:['ninos','cultura']})}
+ fallos++;if(fallos<2)return{t:'Quiero ayudarte bien y no estoy segura de haber entendido. ¿Me lo dices con otras palabras, o es alguna de estas?',s:['pasos','correo','video','cultura','persona']};
+ fallos=0;return{t:'Esta duda es mejor que la vea una persona. Escríbenos y te contestamos por correo.',l:correo(q)}}
+function por(id){fallos=0;if(id==='guia')return guia(DENTRO?Math.max(5,suPaso):FUERA?1:0);const r=RES[id];return{t:r.r,s:r.s,l:id==='persona'?correo(ultima):r.l}}
+function chat(){if(document.body.classList.contains('ini')){document.body.classList.remove('ini');$('ini').remove()}}
+function add(t,c,s,l,o){chat();const m=document.createElement('div');m.className='m '+c;m.textContent=t;if(l){m.append('\n');const a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];m.append(a)}log.append(m);
+ if(s)log.append(chips(s,id=>{add(RES[id].t,'u');da(por(id))}));if(o)log.append(chips(o,x=>{add(x,'u');da(pensar(x))}));m.scrollIntoView({block:c==='a'?'start':'end'})}
+function da(r){add(r.t,'a',r.s,r.l,r.o);if(leer&&!tel)decir(r.t)}
+const INI=['pantalla','gratis','datos','correo','ninos','cultura','persona'];$('chi').replaceWith(Object.assign(chips(INI,id=>{add(RES[id].t,'u');da(por(id))}),{id:'chi'}));
+$('esc').onclick=()=>{add(RES.guia.t,'u');da(guia(DENTRO?Math.max(5,suPaso):FUERA?1:0))};
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').value='';add(q,'u');da(pensar(q))};
+// Voz del propio navegador: sin coste
+let voz=null;const elige=()=>{const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)),p=v=>(/m[oó]nica|paulina|elvira|dalia|helena|sabina|marisol|google/i.test(v.name)?2:0)+(/natural|premium|enhanced|mejorada|neural/i.test(v.name)?3:0);voz=v.sort((a,b)=>p(b)-p(a))[0]||null};
+if(TTS){elige();speechSynthesis.onvoiceschanged=elige}else $('voz').hidden=true;
+let turno=0;function decir(t,fin){const k=++turno;if(!TTS){fin&&fin();return}speechSynthesis.cancel();const fr=t.replace(/[«»]/g,'').replace(/\n\d\. /g,'\n').match(/[^.!?\n]+[.!?]*/g)||[t];let i=0;
+ const s=()=>{if(k!==turno)return;while(i<fr.length&&!fr[i].trim())i++;if(i>=fr.length){fin&&fin();return}const u=new SpeechSynthesisUtterance(fr[i++].trim());u.lang=voz?voz.lang:'es-ES';if(voz)u.voice=voz;u.pitch=1.12;u.onend=u.onerror=s;speechSynthesis.speak(u)};s()}
+const calla=()=>{turno++;TTS&&speechSynthesis.cancel()};
+$('voz').onclick=()=>{leer=!leer;$('voz').setAttribute('aria-pressed',leer);$('voz').textContent=leer?'No leer':'Leer';if(leer){const a=[...log.querySelectorAll('.a')].pop();if(a)decir(a.firstChild.textContent)}else calla()};
+// Llamada de voz: escucha, contesta y vuelve a escuchar
+let tel=false,rec=null,mudos=0;const T=$('tel'),estado=(t,c)=>{$('est').textContent=t;T.classList.toggle('habla',c==='habla');T.classList.toggle('oye',c==='oye')};
+function habla(t,l){if(!tel)return;estado('Estrella está hablando',"habla");$('dice').textContent=t;if(l){const a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];$('dice').append('\n',a)}$('hab').textContent='Interrumpir y hablar';decir(t,()=>{if(tel)oye()})}
+function pausa(t){estado(t);$('hab').textContent='Tocar para hablar'}
+function oye(){if(!tel)return;if(!SR){pausa('');$('dice').textContent='Este navegador no me deja oírte. Ábreme en Chrome o Safari, o cuelga y escríbeme.';$('hab').hidden=true;return}
+ if(rec)return;const r=rec=new SR();r.lang=voz?voz.lang:'es-ES';let oido='',err='';r.onresult=e=>{oido=e.results[0][0].transcript;r.stop()};r.onerror=e=>err=e.error;
+ r.onend=()=>{if(rec===r)rec=null;if(!tel||r.fuera)return;if(oido){mudos=0;add(oido,'u');const x=pensar(oido);da(x);habla(x.t,x.l);return}
+  if(err==='not-allowed'||err==='service-not-allowed'){pausa('No tengo permiso de micrófono');$('dice').textContent='Permite el micrófono en tu navegador y toca «Tocar para hablar». Si me abriste desde WhatsApp o Facebook, ábreme en Chrome o Safari.';return}
+  if(++mudos<3)oye();else{mudos=0;pausa('Aquí sigo');$('dice').textContent='Cuando quieras, toca «Tocar para hablar».'}};
+ try{r.start();estado('Te escucho…','oye');$('hab').textContent='Te escucho…'}catch(e){rec=null;pausa('Toca para hablar')}}
+function cuelga(){tel=false;dile();calla();if(rec){rec.fuera=true;rec.abort();rec=null}T.classList.remove('on','habla','oye');document.querySelector('.llama')?.focus()}
+document.querySelectorAll('.llama').forEach(b=>b.onclick=()=>{tel=true;mudos=0;dile();$('hab').hidden=false;T.classList.add('on');$('fin').focus();if(DENTRO&&suPaso>=5){const g=guia(suPaso);habla('¡Hola! Soy la Estrella de Belén. Ya puedes tocar «Volver a la carta»: yo te sigo hablando mientras escribes. '+g.t,g.l);return}habla('¡Hola! Soy la Estrella de Belén. ¡Qué gusto que sigas la luz de esperanza de mi estrella! Estamos felices por la llegada de los Reyes Magos. Dime, ¿en qué te puedo servir? Si quieres que te lleve de la mano, di «guíame».')});
+$('hab').onclick=()=>{if(rec)return;calla();oye()};$('fin').onclick=cuelga;addEventListener('keydown',e=>e.key==='Escape'&&tel&&cuelga());addEventListener('pagehide',()=>tel&&cuelga());
+// NATIVA: dentro de la app sabe en qué pantalla está la familia (no recibe lo que escriben)
+const VEO={5:'Estás en la portada del Buzón.',6:'¿Ya estás llenando tu carta? ¡Muy bien!',7:'Veo que ya pusiste el nombre de cariño.',9:'¡Vais muy bien! Solo falta la carta.',10:'¡La carta ya está escrita!',11:'¡La carta ya salió!',12:'¡Ya visteis el saludo!'};
+let avisoPrevio='';
+if(DENTRO){addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.de!=='buzon')return;const n=e.data.paso,av=e.data.aviso||'';const antes=suPaso;suPaso=n;
+  if(e.data.auto){if(tel&&av&&av!==avisoPrevio){avisoPrevio=av;corta();habla('Falta una cosita: '+av);return}
+   if(tel&&paso>=0&&n>paso){corta();const g=guia(n);add(g.t,'a',g.s,g.l,g.o);habla('¡Muy bien! '+g.t,g.l)}return}
+  if(tel||n===antes)return;const g=guia(n);avisoPrevio=av;
+  g.t=(antes<0?'¡Hola! ¿Qué tal? Bienvenido. Soy la Estrella de Belén. ':'¡Aquí sigo! ')+(VEO[n]||'')+(av?'\n\nTe salió un aviso: «'+av+'».':'')+'\n\n'+g.t.replace(/^¡(Ya estás dentro|Mirad al cielo)! /,'')+(n<11?'\n\nToca «Volver a la carta», hazlo y vuelve conmigo. O toca «Llamar» y te acompaño por voz mientras escribes.':'');da(g)});parent.postMessage({de:'estrella',lista:1},'*')}
+function corta(){calla();if(rec){rec.fuera=true;rec.abort();rec=null}}
+const dile=()=>parent!==self&&parent.postMessage({de:'estrella',tel},'*');
+// Cielo con estrellas volando
+(()=>{const c=$('cielo'),x=c.getContext('2d');let W,H,S;const n=()=>{W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(90,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,v:Math.random()*.35+.1,f:Math.random()*6}))};n();addEventListener('resize',n);const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let fug=[];
+ const est=(a,b,r)=>{x.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,d=i%2?r*.35:r*2;x.lineTo(a+Math.cos(q)*d,b+Math.sin(q)*d)}x.fill()};
+ const d=t=>{x.clearRect(0,0,W,H);for(const s of S){x.globalAlpha=.35+.45*Math.abs(Math.sin(t/900+s.f));x.fillStyle='#ffe9b0';est(s.x,s.y,s.r);if(!quieto){s.x+=s.v;s.y-=s.v*.5;if(s.x>W+5)s.x=-5;if(s.y<-5)s.y=H+5}}
+  if(!quieto&&Math.random()<.012&&fug.length<3)fug.push({x:Math.random()*W*.7,y:Math.random()*H*.45,l:0});fug=fug.filter(f=>f.l<70);for(const f of fug){f.l++;f.x+=6;f.y+=2.6;const g=x.createLinearGradient(f.x-90,f.y-39,f.x,f.y);g.addColorStop(0,'#ffd97700');g.addColorStop(1,'#fff3c4');x.globalAlpha=1-f.l/70;x.strokeStyle=g;x.lineWidth=2.5;x.beginPath();x.moveTo(f.x-90,f.y-39);x.lineTo(f.x,f.y);x.stroke();x.fillStyle='#fff8dc';est(f.x,f.y,4)}
+  if(!quieto&&!document.hidden)requestAnimationFrame(d)};requestAnimationFrame(d);document.addEventListener('visibilitychange',()=>!document.hidden&&!quieto&&requestAnimationFrame(d))})();
+</script></body></html>
