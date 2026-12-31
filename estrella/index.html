@@ -35,6 +35,7 @@ input{flex:1;min-width:0;font:17px Nunito,sans-serif;padding:11px 18px;border-ra
 #dice{max-width:30em;min-height:5.6em;font-size:19px;white-space:pre-line}#dice a{color:#ffd977;font-weight:900;display:inline-block;padding:12px 0;font-size:21px}#tel .dos{margin:16px 0 0}.fin{background:#fff6de;color:#33154a;border-color:#fff6de}
 .boca{transform-box:fill-box;transform-origin:50% 20%}.habla .boca{animation:b .32s infinite alternate}.oye svg.cara{animation:o 1.4s infinite alternate ease-in-out}
 @keyframes b{to{transform:scaleY(.35)}}@keyframes o{to{transform:scale(1.06)}}
+#cta{position:fixed;right:14px;top:12px;z-index:3;display:flex;align-items:center;gap:9px;background:#ffd977;color:#33154a;font-weight:900;font-size:17px;text-decoration:none;border-radius:999px;padding:9px 18px 9px 13px;min-height:48px;box-shadow:0 6px 20px #0007}#cta:hover{background:#ffe59d}#cta svg{width:27px;height:27px}body:not(.ini) #cta{position:static;align-self:flex-end;margin:10px 14px 0;flex:none}body.dentro #cta{display:none}@media(max-width:899px){body.ini #log{padding-top:66px}#cta{font-size:16px;min-height:44px;padding:7px 15px 7px 11px}}
 /*escritorio*/@media(min-width:900px){#app{max-width:1180px}header{border-radius:0 0 18px 18px}#log{padding:20px 28px}
 #ini{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto auto auto;column-gap:52px;text-align:left;align-items:start;width:100%;margin:auto 0}
 #ini .cara{grid-column:1;grid-row:1/3;width:min(210px,24vh);justify-self:center;align-self:end}#ini .reyes{grid-column:1;grid-row:3/5;width:min(440px,50vh);justify-self:center;margin-top:-26px}#ini .rel{grid-column:1;grid-row:5;justify-self:center;margin:0}
@@ -45,6 +46,7 @@ input{flex:1;min-width:0;font:17px Nunito,sans-serif;padding:11px 18px;border-ra
 </style></head><body class="ini">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cara" viewBox="0 0 200 200"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="100" fill="url(#g)"/><path d="M100 26 121 73 172 79 134 113 145 163 100 137 55 163 66 113 28 79 79 73Z" fill="#ffd34d" stroke="#ffd34d" stroke-width="24" stroke-linejoin="round"/><path d="M100 33 116 75" stroke="#fff3c4" stroke-width="7" stroke-linecap="round" opacity=".7"/><ellipse cx="82" cy="94" rx="7.5" ry="10" fill="#33154a"/><ellipse cx="118" cy="94" rx="7.5" ry="10" fill="#33154a"/><circle cx="84.500" cy="90" r="2.800" fill="#fff"/><circle cx="120.500" cy="90" r="2.800" fill="#fff"/><circle cx="67" cy="110" r="8" fill="#ff9d6b" opacity=".6"/><circle cx="133" cy="110" r="8" fill="#ff9d6b" opacity=".6"/></symbol></svg>
 <canvas id="cielo" aria-hidden="true"></canvas>
+<a id="cta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="#fff6de" stroke="#33154a" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 6 9 7 9-7" fill="none" stroke="#33154a" stroke-width="1.8"/></svg>Haz tu cartita</a>
 <div id="app">
 <header><svg class="cara" viewBox="0 0 200 200" aria-hidden="true"><use href="#cara"/><path d="M82 112Q100 134 118 112Z" fill="#7a2340"/></svg><b>Estrella de Belén</b><button id="voz" type="button" aria-pressed="false">Leer</button><button class="oro llama" type="button">Llamar</button></header>
 <main id="log" aria-live="polite"><section id="ini"><svg class="cara" viewBox="0 0 200 200" role="img" aria-label="Estrella sonriente"><use href="#cara"/><path d="M82 112Q100 134 118 112Z" fill="#7a2340"/></svg>
@@ -83,11 +85,11 @@ function pensar(q){ultima=q;const t=limpia(q);
  fallos++;if(fallos<2)return{t:'Quiero ayudarte bien y no estoy segura de haber entendido. ¿Me lo dices con otras palabras, o es alguna de estas?',s:['pasos','correo','video','cultura','persona']};
  fallos=0;return{t:'Esta duda es mejor que la vea una persona. Escríbenos y te contestamos por correo.',l:correo(q)}}
 function por(id){fallos=0;if(id==='guia')return guia(DENTRO?Math.max(5,suPaso):FUERA?1:0);const r=RES[id];return{t:r.r,s:r.s,l:id==='persona'?correo(ultima):r.l}}
-function chat(){if(document.body.classList.contains('ini')){document.body.classList.remove('ini');$('ini').remove()}}
+function chat(){if(document.body.classList.contains('ini')){document.body.classList.remove('ini');$('ini').remove();document.querySelector('header').after($('cta'))}}
 function add(t,c,s,l,o){chat();const m=document.createElement('div');m.className='m '+c;m.textContent=t;if(l){m.append('\n');const a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];m.append(a)}log.append(m);
  if(s)log.append(chips(s,id=>{add(RES[id].t,'u');da(por(id))}));if(o)log.append(chips(o,x=>{add(x,'u');da(pensar(x))}));m.scrollIntoView({block:c==='a'?'start':'end'})}
 function da(r){add(r.t,'a',r.s,r.l,r.o);if(leer&&!tel)decir(r.t)}
-const INI=['pantalla','gratis','datos','correo','ninos','cultura','persona'];$('chi').replaceWith(Object.assign(chips(INI,id=>{add(RES[id].t,'u');da(por(id))}),{id:'chi'}));
+$('cta').href=INICIO;if(DENTRO)document.body.classList.add('dentro');const INI=['pantalla','gratis','datos','correo','ninos','cultura','persona'];$('chi').replaceWith(Object.assign(chips(INI,id=>{add(RES[id].t,'u');da(por(id))}),{id:'chi'}));
 $('esc').onclick=()=>{add(RES.guia.t,'u');da(guia(DENTRO?Math.max(5,suPaso):FUERA?1:0))};
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').value='';add(q,'u');da(pensar(q))};
 // Voz del propio navegador: sin coste
