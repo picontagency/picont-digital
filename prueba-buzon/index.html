@@ -491,7 +491,7 @@ body[data-p=p-llamada] #estBtn{align-self:center;width:auto!important;min-height
 <script>(()=>{const $=i=>document.getElementById(i),d=$('estD'),b=$('estBtn');let f=null,tel=false,rel=0;
 // A la Estrella solo se le manda el número de pantalla, nunca lo que escriben
 const di=auto=>f&&f.contentWindow.postMessage({de:'buzon',paso:PASO(),aviso:$('err').textContent.trim(),auto},'*');
-b.onclick=()=>{document.querySelectorAll('video').forEach(v=>v.id!=='ce'&&v.id!=='vclip'&&v.pause());if(!f){f=document.createElement('iframe');f.src='asistente.html';f.title='Asistente Estrella de Belén';f.allow='microphone';d.prepend(f)}else di(false);d.showModal()};
+b.onclick=()=>{document.querySelectorAll('video').forEach(v=>v.id!=='ce'&&v.id!=='vclip'&&v.pause());if(!f){f=document.createElement('iframe');f.src='asistente.html?v=5';f.title='Asistente Estrella de Belén';d.prepend(f)}else di(false);d.showModal()};
 $('dudaP').onclick=()=>b.click();d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>{const k=$('ck');if(document.body.classList.contains('habla')&&k.src)k.play().catch(()=>{})});
 addEventListener('message',e=>{if(!f||e.source!==f.contentWindow||!e.data||e.data.de!=='estrella')return;if(e.data.lista)di(false);if('tel'in e.data){tel=e.data.tel;clearInterval(rel);if(tel)rel=setInterval(()=>!d.open&&di(true),900);b.classList.toggle('llam',tel);b.lastElementChild.textContent=tel?'En llamada':'¿Dudas?'}})})()</script>
 

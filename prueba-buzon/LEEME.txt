@@ -15,7 +15,7 @@ QUÉ HACE (una pantalla a la vez, solo avanza con el botón de abajo)
 - El orden y los textos de los botones están en PAN, en index.html.
 
 PRIVACIDAD
-- No pide correo ni guarda datos. No usa cookies ni almacenamiento local, y no llama a ningún servicio externo. El micrófono solo se usa, de forma opcional, en la asistente Estrella de Belén; la voz la procesa el navegador.
+- No pide correo ni guarda datos. No usa cookies ni almacenamiento local, y no llama a ningún servicio externo. Ninguna parte de la app usa el micrófono.
 - WhatsApp y correo se abren en la aplicación del propio usuario.
 - El enlace compartido lleva el nombre de cariño después del signo #, que el navegador no envía al servidor.
 - Lleva «noindex» para que no aparezca en buscadores. Se quita borrando esa línea en index.html.
@@ -26,11 +26,11 @@ VÍDEO DEL SALUDO
 - Al terminar, la familia guarda el vídeo completo y la cartita. Se crean en su propio dispositivo: no se envía ni se guarda nada en el servidor.
 
 ASISTENTE DE AYUDA
-- asistente.html y asistente-datos.js. Se puede enlazar desde cualquier página o insertar con un iframe con allow="microphone".
+- asistente.html y asistente-datos.js. Se puede enlazar desde cualquier página o insertar con un iframe.
 
 AL TERMINAR LA CAMPAÑA
 - Basta con borrar la carpeta.
 
 
 ESTRELLA DE BELÉN (asistente virtual)
-Ya viene integrada: en cada pantalla dice qué hacer y el botón «¿Dudas?» abre asistente.html y asistente-datos.js. No necesita servidor, claves ni pagos. Para la llamada de voz, la página debe servirse por https y permitir el micrófono.
+Ya viene integrada: en cada pantalla dice qué hacer y el botón «¿Dudas?» abre asistente.html y asistente-datos.js. No necesita servidor, claves ni pagos. Contesta solo por escrito.
